@@ -1357,7 +1357,7 @@ function navTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{}
 function topTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{},top=navTopOf(s);return tabOrder(s).filter(key=>tabOn(key,s)&&top.includes(key)).map(key=>ALL_TABS.find(t=>t[0]===key));}
 
 var DEMO_IMG={};
-const APP_VERSION='44';
+const APP_VERSION='1.0';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
 const MIN_SCRIPT=39;   /* so neu muss Code.gs mindestens sein */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -4792,7 +4792,7 @@ function trCatInfo(k,devId){
 /* Katalog-Übung als Gerät sicherstellen und in einen Plan nehmen */
 const catDevReq=c=>({cat:c.k,name:c.n,kind:catKind(c),pads:c.pads,intLabel:catKind(c)==='cardio'?catInt(c):'',note:c.note});
 function trAddCat(c,pi,btn){
-  if(LIVE&&(+S.data.scriptVersion||0)<38){toast('Dafür bitte zuerst Code.gs auf Version 38 bringen.',true);return;}
+  if(LIVE&&(+S.data.scriptVersion||0)<38){toast('Dafür bitte zuerst die neue Code.gs einspielen.',true);return;}
   if(btn)btn.disabled=true;
   call('ensureDevices',[catDevReq(c)]).then(r=>{TRD().devices=r.devices;trAddDev(r.ids[0],pi);}).catch(e=>{if(btn)btn.disabled=false;toast(e.message||String(e),true);});
 }
@@ -4813,7 +4813,7 @@ function trTplHtml(){
 }
 function trTplTake(i,btn){
   const t=TR_TPL[i];if(!t)return;
-  if(LIVE&&(+S.data.scriptVersion||0)<38){toast('Dafür bitte zuerst Code.gs auf Version 38 bringen.',true);return;}
+  if(LIVE&&(+S.data.scriptVersion||0)<38){toast('Dafür bitte zuerst die neue Code.gs einspielen.',true);return;}
   const cs=t[2].map(x=>({c:catOf(x.replace('+','')),sup:x.endsWith('+')}));
   btn.disabled=true;btn.textContent='Wird angelegt …';
   call('ensureDevices',cs.map(x=>catDevReq(x.c))).then(r=>{
@@ -5380,7 +5380,8 @@ function openSettings(){
   ${grp('Geräte & Info')}
   ${sec('ger','PC, Tablet und weitere Geräte','App auch am Computer nutzen',deviceHtml())}
   ${LIVE?sec('con','Verbindung','Mit deinem Google Sheet verbunden',`<button class="btn ghost" data-act="disconnect">Verbindung trennen</button>`):''}
-  <p class="hint">${LIVE?'Daten kommen live aus deinem Google Sheet.':'Vorschau: Änderungen werden nicht gespeichert.'}<br>App-Version ${APP_VERSION}${LIVE?' · Script-Version '+(S.data.scriptVersion||'alt'):''}${mods().training?'<br>Übungsabbildungen: '+CAT_CREDIT:''}</p>
+  <p class="hint">${LIVE?'Daten kommen live aus deinem Google Sheet.':'Vorschau: Änderungen werden nicht gespeichert.'}<br>App-Version ${APP_VERSION}${LIVE?' · Script-Version '+(S.data.scriptRelease||('alt ('+(S.data.scriptVersion||'?')+')')):''}${mods().training?'<br>Übungsabbildungen: '+CAT_CREDIT:''}</p>
+  <button class="linkbtn" data-act="appReload" style="display:block;margin:4px auto 0;font-size:13px">App neu laden (falls etwas veraltet aussieht)</button>
   ${scriptOld()?`<div class="note" style="margin-top:10px"><b>Script veraltet.</b> Im Sheet: Erweiterungen → Apps Script → Code durch die neue Code.gs ersetzen → speichern → Bereitstellen → Bereitstellungen verwalten → Stift → Neue Version.</div>`:''}`);
 }
 /* v44: Wer noch kein eigenes Design gewählt hat, bekommt das Standard-Design des Besitzers */
@@ -5669,6 +5670,9 @@ document.addEventListener('click',ev=>{
   case 'lookColor':S.lookColor=S.lookColor===el.dataset.k?null:el.dataset.k;$('#lookBox').innerHTML=lookHtml();break;
   case 'lookPick':setLook(el.dataset.k,el.dataset.v,true);break;
   case 'lookSet':setLook(el.dataset.k,el.dataset.v===''?'':(isNaN(+el.dataset.v)||el.dataset.k==='font'||el.dataset.k==='head'?el.dataset.v:+el.dataset.v),true);break;
+  case 'appReload':{el.disabled=true;el.textContent='Lädt neu …';
+    Promise.all([navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.map(r=>r.unregister()))):null,window.caches?caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k)))):null].filter(Boolean))
+      .catch(()=>{}).then(()=>{location.replace(location.pathname+'?neu='+Date.now());});break;}
   case 'ddSet':{const st=S.data.settings,t=curTheme(),d=el.dataset.off?null:{theme:t,look:(st.looks||{})[t]||null,zoom:+st.zoom||1};el.disabled=true;
     call('setDefaultDesign',d).then(r=>{S.data.defaultDesign=r.defaultDesign;const b=$('#ddBox');if(b)b.innerHTML=ddHtml();toast(d?'Dein Design ist jetzt der Standard.':'Standard-Design aufgehoben.');}).catch(e=>{el.disabled=false;toast(e.message,true);});break;}
   case 'lookReset':{const st=S.data.settings;st.looks=Object.assign({},st.looks||{});delete st.looks[curTheme()];S.lookColor=null;applyTheme(curTheme(),st.looks);saveLook();$('#lookBox').innerHTML=lookHtml();toast('Design zurückgesetzt.');break;}
