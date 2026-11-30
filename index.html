@@ -1635,9 +1635,6 @@ span.cl-ck{display:flex;align-items:center;justify-content:center;line-height:1}
 @media (min-width:560px){.mr-tops{grid-template-columns:1fr 1fr}.mr-tops .mr-top:first-child{grid-column:span 2}}
 
 /* 1.7: Sprechen / mehreres auf einmal */
-.search .vmic svg{width:21px;height:21px}
-.vmic.rec,.vmore.rec{color:var(--bad);animation:recp 1s infinite}
-.vmic.rec{background:var(--bad-soft)}
 .aibtn.vchip{margin:10px 0 6px}
 .aibtn.vchip>svg{width:22px;height:22px;flex:none;color:var(--brand)}
 .aibtn.vchip small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1683,13 +1680,36 @@ span.cl-ck{display:flex;align-items:center;justify-content:center;line-height:1}
 .vacts .linkbtn{margin:0}
 .vdel{color:var(--bad)}
 .vuse{align-self:flex-start;margin:0;text-align:left}
-.vlive{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14px;color:var(--muted);font-style:italic}
+.vlive{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--soft);font-size:13.5px;line-height:1.45;color:var(--ink);border:1.5px solid var(--bad);overflow-wrap:anywhere}
 .vlive[hidden]{display:none}
 .vmore{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 0}
 .vmore svg{width:18px;height:18px}
+.vmore.rec{background:var(--bad);border-color:var(--bad);color:#fff}
 .vsum{margin:12px 0 2px;font-size:13.5px;color:var(--muted);min-height:1px}
 .vsum b{color:var(--ink)}
-@media (max-width:359px){.search .scanbtn,.search .scanbtn+.scanbtn{width:30px}.search{gap:6px;padding:0 10px}}
+/* Plus-Fenster: schmalere Leiste, kleinere Überschrift, wachsendes Feld, flache Symbolreihe */
+.seg.addseg{padding:2px;margin-bottom:10px;border-radius:10px}
+.seg.addseg button{padding:5px 4px;font-size:12.5px;border-radius:8px}
+.addh.addh2 h2{font-size:clamp(14px,4.3vw,17.5px)}
+.addh.addh2 .minibtn{height:28px;font-size:12px;padding:0 9px;gap:4px}
+.addh.addh2 .minibtn svg{width:14px;height:14px}
+.addh.addh2 .minibtn.mini-ic{padding:0 8px}
+.search.fqbox{box-shadow:none;background:var(--soft);margin:8px 0 0;align-items:flex-start;padding:0 10px 0 12px}
+.search.fqbox>svg{margin-top:11px;flex:none}
+.search.fqbox .sclear{margin-top:7px}
+#fq{flex:1;min-width:0;border:0;outline:0;background:transparent;resize:none;font:inherit;font-size:14px;line-height:1.4;padding:10px 0;height:39px;max-height:190px;overflow-y:auto;color:var(--ink);display:block}
+#fq.ios{font-size:16px}
+#fq::placeholder{color:var(--faint)}
+.addtools{display:flex;gap:6px;margin:7px 0 2px}
+.atb{flex:1;height:32px;border:0;border-radius:9px;background:var(--soft);color:var(--brand);display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;padding:0;font:inherit}
+.atb svg{width:19px;height:19px}
+.atb.kibar{font-size:17px;line-height:1}
+.atb.vmic{background:var(--brand-soft)}
+.atb.vmic.rec{flex:2.2;background:var(--bad);color:#fff;font-weight:650;font-size:13.5px}
+.atb.vmic.rec svg{width:15px;height:15px;animation:recp 1.2s infinite}
+@media (hover:hover){.atb:hover{filter:brightness(.97)}}
+@media (max-width:359px){.addh.addh2 .minibtn:not(.mini-ic) svg{display:none}.addh.addh2{gap:5px}.addh.addh2 .minibtn{padding:0 7px;font-size:11.5px;gap:3px}.addh.addh2 .minibtn.mini-ic{padding:0 6px}.addh.addh2 h2{font-size:14px;letter-spacing:-.01em}}
+.search.fqbox.rec{box-shadow:inset 0 0 0 1.5px var(--bad)}
 </style>
 </head>
 <body>
@@ -1782,7 +1802,7 @@ function navTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{}
 function topTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{},top=navTopOf(s);return tabOrder(s).filter(key=>tabOn(key,s)&&top.includes(key)).map(key=>ALL_TABS.find(t=>t[0]===key));}
 
 var DEMO_IMG={};
-const APP_VERSION='1.7';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
+const APP_VERSION='1.8';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
 const MIN_SCRIPT=43;   /* so neu muss Code.gs mindestens sein */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -4361,14 +4381,14 @@ document.addEventListener('change',ev=>{
 /* v33: ✕ in jedem Suchfeld – leert die Suche (löst dasselbe aus wie Tippen) */
 (function(){
   let raf=0;
-  const deco=()=>{document.querySelectorAll('.search').forEach(s=>{const i=s.querySelector('input');if(!i)return;
+  const deco=()=>{document.querySelectorAll('.search').forEach(s=>{const i=s.querySelector('input,textarea');if(!i)return;
     if(!s.querySelector('.sclear')){const b=document.createElement('button');b.type='button';b.className='sclear';b.tabIndex=-1;b.setAttribute('aria-label','Suche löschen');b.textContent='✕';s.insertBefore(b,i.nextSibling);}
     s.classList.toggle('has',!!i.value);});};
   /* v38 Akku: nur reagieren, wenn wirklich neue Elemente (mit Suchfeld) dazukommen – nicht bei Zahlen-/Textänderungen */
   new MutationObserver(rs=>{if(document.hidden)return;for(const m of rs)for(const n of m.addedNodes)if(n.nodeType===1&&(n.classList.contains('search')||n.querySelector&&n.querySelector('.search'))){cancelAnimationFrame(raf);raf=requestAnimationFrame(deco);return;}}).observe(document.body,{childList:true,subtree:true});
   document.addEventListener('input',e=>{const s=e.target.closest&&e.target.closest('.search');if(s)s.classList.toggle('has',!!e.target.value);});
   document.addEventListener('click',e=>{const b=e.target.closest('.sclear');if(!b)return;e.preventDefault();e.stopPropagation();
-    const s=b.closest('.search'),i=s&&s.querySelector('input');if(!i)return;i.value='';s.classList.remove('has');
+    const s=b.closest('.search'),i=s&&s.querySelector('input,textarea');if(!i)return;i.value='';if(typeof fqGrow==='function')fqGrow(i);s.classList.remove('has');
     i.dispatchEvent(new Event('input',{bubbles:true}));try{i.focus();}catch(_){}},true);
 })();
 /* ================= Ziel-Rechner (Vorschlag, v22) =================
@@ -6589,31 +6609,69 @@ function vEstimate(){
     }).catch(()=>{r.busy=false;if(S.add===A&&A.step==='voice')vDraw();});
   });
 }
-/* Mikrofon: einmal tippen, sprechen, Pause = fertig (nochmal tippen beendet sofort) */
+/* Mikrofon: antippen = zuhören, bis man „Fertig“ drückt. Beendet der Browser die Erkennung selbst (Pause, Android),
+ * startet sie sofort neu und der Text wird angehängt. Sicherheit: nach 2 Minuten ohne neue Wörter ist Schluss. */
+const V_STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></svg>';
+/* Android liefert Ergebnisse manchmal aufaddiert („drei“, „drei Karotten“): nur anhängen, was neu ist */
+function vMerge(a,b){a=String(a||'').trim();b=String(b||'').trim();if(!b)return a;if(!a)return b;const na=a.toLowerCase(),nb=b.toLowerCase();
+  if(nb.startsWith(na))return b;if(na.endsWith(nb))return a;return a+' '+b;}
+function vRecText(L){return vMerge(vMerge(L.base,L.sess),L.tmp).replace(/\s+/g,' ').trim();}
+function vRecShow(L){
+  const t=vRecText(L);
+  if(L.append){const v=$('#vLive');if(v){v.hidden=false;v.textContent=t||'Ich höre zu …';}}
+  else{const i=$('#fq');if(i){i.value=t;fqGrow(i);}}
+}
+function vRecUi(L,on){
+  const b=L.btn;if(!b||!b.isConnected){const nb=document.querySelector(L.append?'[data-act=vMicMore]':'.atb.vmic');if(nb)L.btn=nb;}
+  const btn=L.btn;if(!btn)return;
+  btn.classList.toggle('rec',on);
+  if(L.append)btn.innerHTML=on?V_STOP+'Fertig':V_MIC+'Noch etwas sagen';else btn.innerHTML=on?V_STOP+'<span>Fertig</span>':V_MIC;
+  btn.setAttribute('aria-label',on?'Fertig':'Sprechen');
+  const i=!L.append&&$('#fq');if(i){const bx=i.closest('.search');if(bx)bx.classList.toggle('rec',on);if(on){L.ph=i.placeholder;i.placeholder='Ich höre zu … sag einfach alles, dann „Fertig“';}else if(L.ph)i.placeholder=L.ph;}
+  if(L.append&&!on){const v=$('#vLive');if(v)v.hidden=true;}
+}
 function vMic(btn,append){
   const SR=vSR();
   if(!SR){const i=$('#fq');if(i)i.focus();toast('Sprechen geht hier nicht direkt. Tipp ins Suchfeld und nutz das Mikrofon der Tastatur, z. B. „2 Eier, 1 Brötchen“, dann Enter.');return;}
-  if(S.recog){try{S.recog.stop();}catch(e){}return;}
-  const r=new SR();r.lang='de-DE';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
-  S.recog=r;btn.classList.add('rec');let fin='',tmp='';
-  const inp=append?null:$('#fq'),ph=inp&&inp.placeholder,live=append?$('#vLive'):null;
-  if(inp){inp.value='';inp.placeholder='Ich höre zu …';}if(live){live.hidden=false;live.textContent='Ich höre zu …';}
-  r.onresult=e=>{fin='';tmp='';for(let i=0;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t+' ';else tmp+=t+' ';}
-    const cur=(fin+tmp).replace(/\s+/g,' ').trim();if(inp)inp.value=cur;if(live)live.textContent=cur||'Ich höre zu …';};
-  r.onerror=e=>{r._err=e.error;
-    if(e.error==='not-allowed'||e.error==='service-not-allowed')toast('Bitte das Mikrofon für die App erlauben (oder Text tippen bzw. über die Tastatur diktieren).',true);
-    else if(e.error==='network')toast('Für die Spracherkennung braucht es Internet.',true);
-    else if(e.error==='audio-capture')toast('Kein Mikrofon gefunden.',true);};
-  r.onend=()=>{
-    if(S.recog===r)S.recog=null;btn.classList.remove('rec');if(inp)inp.placeholder=ph;if(live)live.hidden=true;
-    const text=(fin+' '+tmp).replace(/\s+/g,' ').trim();
-    if(r._cancel||!S.add||!$('#sheet.on'))return;
-    if(!text){if(!r._err||r._err==='no-speech')toast('Nichts gehört. Nochmal tippen und sprechen.');return;}
-    if(append){if(S.add.step==='voice')vAppend(text);}else if(S.add.step==='search'){vStart(text,true);}
-  };
-  try{r.start();vibe(8);}catch(e){S.recog=null;btn.classList.remove('rec');if(inp)inp.placeholder=ph;toast('Das Mikrofon lässt sich gerade nicht starten. Text tippen geht immer.',true);}
+  if(S.vrec){vRecStop();return;}
+  if(S.recog){try{S.recog.stop();}catch(e){}}
+  const L=S.vrec={btn,append,base:append?'':'',sess:'',tmp:'',fails:0,active:false,done:false,cancel:false,err:null};
+  if(!append){const i=$('#fq');if(i){i.value='';fqGrow(i);}}
+  vRecUi(L,true);vRecShow(L);vibe(8);vRecStart(L,SR);
 }
-
+function vRecStart(L,SR){
+  SR=SR||vSR();const r=new SR();r.lang='de-DE';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
+  L.r=r;S.recog=r;L.t0=Date.now();
+  const wd=()=>{clearTimeout(L.wd);L.wd=setTimeout(()=>{if(S.vrec===L)vRecStop();},120000);};wd();
+  r.onresult=e=>{let acc='',tmp='';for(let i=0;i<e.results.length;i++){const t=String(e.results[i][0].transcript||'').trim();if(!t)continue;if(e.results[i].isFinal)acc=vMerge(acc,t);else tmp=tmp?tmp+' '+t:t;}
+    L.sess=acc;L.tmp=tmp;L.got=true;wd();vRecShow(L);};
+  r.onerror=e=>{L.err=e.error;
+    if(e.error==='not-allowed'||e.error==='service-not-allowed'){L.done=true;toast('Bitte das Mikrofon für die App erlauben (oder Text tippen bzw. über die Tastatur diktieren).',true);}
+    else if(e.error==='audio-capture'){L.done=true;toast('Kein Mikrofon gefunden.',true);}
+    else if(e.error==='network'){L.done=true;toast('Für die Spracherkennung braucht es Internet. Bis hierher wird übernommen.',true);}};
+  r.onend=()=>{
+    L.active=false;if(S.recog===r)S.recog=null;
+    L.base=vMerge(L.base,vMerge(L.sess,L.tmp));L.sess='';L.tmp='';
+    if(L.cancel||S.vrec!==L)return;
+    if(!L.done&&!document.hidden&&$('#sheet.on')){
+      if(Date.now()-L.t0<1200)L.fails++;else L.fails=0;
+      if(L.fails<6){setTimeout(()=>{if(S.vrec===L&&!L.done&&!L.cancel){try{vRecStart(L);}catch(e){vRecFinish(L);}}},L.fails?400:120);return;}
+    }
+    vRecFinish(L);
+  };
+  try{r.start();L.active=true;}catch(e){L.active=false;if(!L.base){S.vrec=null;vRecUi(L,false);toast('Das Mikrofon lässt sich gerade nicht starten. Text tippen geht immer.',true);}else vRecFinish(L);}
+}
+/* „Fertig“: zuhören beenden und auswerten */
+function vRecStop(){const L=S.vrec;if(!L)return;L.done=true;if(L.active){try{L.r.stop();}catch(e){vRecFinish(L);}}else vRecFinish(L);}
+function vRecFinish(L){
+  if(L.fin)return;L.fin=true;clearTimeout(L.wd);if(S.vrec===L)S.vrec=null;vRecUi(L,false);
+  const text=vRecText(L);
+  if(!S.add||!$('#sheet.on'))return;
+  if(!text){const i=!L.append&&$('#fq');if(i){i.value=S.add.q||'';fqGrow(i);}if(!L.err||L.err==='no-speech'||L.err==='aborted')toast('Nichts gehört. Nochmal tippen und sprechen.');return;}
+  if(L.append){if(S.add.step==='voice')vAppend(text);}else if(S.add.step==='search')vStart(text,true);
+}
+/* Fenster zu oder anderer Schritt: zuhören abbrechen, nichts auswerten */
+function vRecCancel(){const L=S.vrec;if(!L)return;L.cancel=true;S.vrec=null;clearTimeout(L.wd);try{L.r&&L.r.abort();}catch(e){}vRecUi(L,false);}
 /* ---------- 6. Anzeige ---------- */
 const vDest=r=>!r.on?'aus':r.dest;
 function vBtnTxt(){
@@ -7346,14 +7404,15 @@ document.addEventListener('click',ev=>{
 
 /* ================= Sheets (Overlays) ================= */
 function openSheet(html,o){
-  if(typeof stopScan==='function')stopScan();   /* v38 Akku: Kamera nie im Hintergrund weiterlaufen lassen */
+  if(typeof stopScan==='function')stopScan();
+  if(S.vrec&&typeof vRecCancel==='function')vRecCancel();   /* 1.7: Mikrofon nie im Hintergrund weiterlaufen lassen */   /* v38 Akku: Kamera nie im Hintergrund weiterlaufen lassen */
   $('#toast').className='toast';
   const sh=$('#sheet');sh.classList.toggle('wide',!!(o&&o.wide));sh.classList.toggle('hashead',!!(o&&o.head));
   sh.innerHTML='<div class="grabzone"><div class="grab"></div>'+(o&&o.head?'<div class="shead">'+o.head+'</div>':'')+'<button class="xbtn" data-act="close" aria-label="Schließen">×</button></div>'+html;
   sh.style.transform='';sh.scrollTop=0;$('#ov').classList.add('on');sh.classList.add('on');
   if(!S.sheetOpen){S.sheetOpen=true;if(!S.histPushed){histPush();S.histPushed=true;}}
 }
-function closeSheet(){stopScan();S.sheetOpen=false;const sh=$('#sheet');sh.querySelectorAll('iframe').forEach(f=>f.remove());sh.style.transform='';$('#ov').classList.remove('on');sh.classList.remove('on');if(document.activeElement)document.activeElement.blur();}
+function closeSheet(){stopScan();if(S.vrec&&typeof vRecCancel==='function')vRecCancel();S.sheetOpen=false;const sh=$('#sheet');sh.querySelectorAll('iframe').forEach(f=>f.remove());sh.style.transform='';$('#ov').classList.remove('on');sh.classList.remove('on');if(document.activeElement)document.activeElement.blur();}
 /* Zurück-Taste von Android schließt das Fenster */
 function histPush(){try{history.pushState({s:1},'');}catch(e){}}
 function onBack(){S.histPushed=false;if(S.sheetOpen)closeSheet();}
@@ -7388,18 +7447,22 @@ function openAdd(meal){
 }
 function segHtml(){
   const segs=[['essen','Essen']];if(mods().rezepte)segs.push(['rezept','Rezept']);if(mods().gewicht)segs.push(['gewicht','Gewicht']);if(mods().beschwerden)segs.push(['beschwerde','Beschwerde']);
-  if(segs.length>1)return `<div class="seg">${segs.map(([k2,l])=>`<button data-act="seg" data-seg="${k2}" class="${S.add.seg===k2?'on':''}">${l}</button>`).join('')}</div>`;
+  if(segs.length>1)return `<div class="seg addseg">${segs.map(([k2,l])=>`<button data-act="seg" data-seg="${k2}" class="${S.add.seg===k2?'on':''}">${l}</button>`).join('')}</div>`;
   if(!mods().beschwerden)return '';
-  return `<div class="seg"><button data-act="seg" data-seg="essen" class="${S.add.seg==='essen'?'on':''}">Essen</button><button data-act="seg" data-seg="beschwerde" class="${S.add.seg==='beschwerde'?'on':''}">Beschwerde</button></div>`;
+  return `<div class="seg addseg"><button data-act="seg" data-seg="essen" class="${S.add.seg==='essen'?'on':''}">Essen</button><button data-act="seg" data-seg="beschwerde" class="${S.add.seg==='beschwerde'?'on':''}">Beschwerde</button></div>`;
 }
+/* 1.7: Suchfeld wächst mit dem Text (getippt oder gesprochen) */
+function fqGrow(el){el=el||$('#fq');if(!el||el.tagName!=='TEXTAREA')return;el.style.height='auto';el.style.height=Math.min(el.scrollHeight+2,190)+'px';}
 function drawAdd(){
   const A=S.add;
   if(A.seg==='beschwerde'){openSheet(segHtml()+complaintForm());return;}
   if(A.seg==='gewicht'){openSheet(segHtml()+`<h2>Gewicht eintragen</h2><p class="sub">Mit Plus und Minus in 0,1-kg-Schritten vom letzten Wert aus.</p>`+weightForm('aKg'));return;}
   if(A.step==='search'){
-    openSheet(segHtml()+`<div class="addh"><h2>Was hast du gegessen?</h2><button class="minibtn mini-ic" data-act="addstep" data-step="copy" aria-label="Von einer anderen Mahlzeit kopieren" title="Kopieren von …">${ICON.copy}</button>${(S.data.recipes||[]).length?`<button class="minibtn" data-act="addstep" data-step="recipes">${ICON.rezepte}Aus Rezept</button>`:''}</div>
-      <div class="search" style="box-shadow:none;background:var(--soft);margin:8px 0 0">${ICON.search}<input id="fq" type="search" placeholder="z. B. Magerquark, Banane, Ehrmann" value="${esc(A.q)}" autocomplete="off" enterkeyhint="go">${typeof vSR==='function'&&vSR()?`<button class="scanbtn vmic" data-act="vMic" aria-label="Sprechen" title="Sprechen: auch mehreres auf einmal">${V_MIC}</button>`:''}${kiOn()?`<button class="scanbtn kibar" data-act="kiBar" aria-label="Mit KI eintragen" title="Mit KI eintragen">✨</button>`:''}<button class="scanbtn" data-act="addstep" data-step="${geminiPrimary()?'ai':'photo'}" aria-label="Foto an die KI">${ICON.camera}</button><button class="scanbtn" data-act="scan" aria-label="Barcode scannen">${ICON.barcode}</button></div>
+    openSheet(segHtml()+`<div class="addh addh2"><h2>Was hast du gegessen?</h2><button class="minibtn mini-ic" data-act="addstep" data-step="copy" aria-label="Von einer anderen Mahlzeit kopieren" title="Kopieren von …">${ICON.copy}</button>${(S.data.recipes||[]).length?`<button class="minibtn" data-act="addstep" data-step="recipes">${ICON.rezepte}Aus Rezept</button>`:''}</div>
+      <div class="search fqbox">${ICON.search}<textarea id="fq" rows="1" class="${IS_IOS?'ios':''}" placeholder="z. B. Magerquark, Banane" autocomplete="off" autocapitalize="sentences" enterkeyhint="search">${esc(A.q)}</textarea></div>
+      <div class="addtools">${typeof vSR==='function'&&vSR()?`<button class="atb vmic" data-act="vMic" aria-label="Sprechen" title="Sprechen, auch mehreres auf einmal">${V_MIC}</button>`:''}${kiOn()?`<button class="atb kibar" data-act="kiBar" aria-label="Mit KI eintragen" title="Mit KI eintragen">✨</button>`:''}<button class="atb" data-act="addstep" data-step="${geminiPrimary()?'ai':'photo'}" aria-label="Foto an die KI" title="Foto an die KI">${ICON.camera}</button><button class="atb" data-act="scan" aria-label="Barcode scannen" title="Barcode scannen">${ICON.barcode}</button></div>
       <div id="fres">${resultsHtml()}</div>`);
+    fqGrow();
   } else if(A.step==='copy'){openSheet(copyStep());
   } else if(A.step==='photo'){openSheet(photoHtml());
   } else if(A.step==='recipe'){openSheet(recipeStep());
@@ -7974,7 +8037,7 @@ document.addEventListener('input',ev=>{
   if((t.id==='fg'||t.id==='rAmt')&&S.add&&(t.id==='fg'?S.add.uf:S.add.ur)){uInput(t);return;}
   if(t.id==='rAmt'&&S.add&&S.add.rbase){const v=parseFloat(t.value.replace(',','.'));const A=S.add;A.factor=v>0?v/A.rbase.base:1;$('#rnut').innerHTML=miniNut(A.recent.kcal,A.recent.p,A.factor);
     document.querySelectorAll('.facts button').forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.f-A.factor)<0.001));return;}
-  if(t.id==='fq'){S.add.q=t.value;clearTimeout(t._h);t._h=setTimeout(()=>{const f=$('#fres');if(f)f.innerHTML=resultsHtml();},150);}   /* 1.7: Enter kann schon weiter sein */
+  if(t.id==='fq'){fqGrow(t);S.add.q=t.value;clearTimeout(t._h);t._h=setTimeout(()=>{const f=$('#fres');if(f)f.innerHTML=resultsHtml();},150);}   /* 1.7: Enter kann schon weiter sein */
   if(t.id==='fg'){const g=parseFloat(t.value.replace(',','.'))||0;S.add.g=g;$('#fnut').innerHTML=nutHtml(S.add.food,g);S.add.portion='';document.querySelectorAll('.portions button').forEach(b=>b.classList.remove('on'));}
   if(t.id==='eAmt'){const rows=itemsOf(S.sel);$('#enut').innerHTML=miniNut(rows.reduce((a,e)=>a+e.kcal,0),rows.reduce((a,e)=>a+e.p,0),editFactor());}
   if(t.id==='wKg'||t.id==='aKgKg'){S.wDraft=t.value;}
