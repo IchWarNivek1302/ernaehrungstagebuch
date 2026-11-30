@@ -1505,6 +1505,84 @@ body.dnd-on .card.meal:not(.dz-src) .empty::after{content:' · hierher ziehen';c
 .wr-sus .linkbtn{align-self:flex-start;margin:2px 0 0}
 .wr-share{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px}
 .wr-share svg{width:18px;height:18px}
+/* ================= 1.4: Getränke, Uhrzeit-Wähler ================= */
+.mealpick button:nth-child(5):last-child,.cmeal button:nth-child(5):last-child{grid-column:span 2}
+/* Getränke-Karte */
+.drinks .meal-h .caf{font-size:12px;color:var(--muted)}
+.wline{display:flex;align-items:center;gap:8px;padding:2px 14px 12px 14px}
+.wdrop{color:color-mix(in srgb,var(--mc) 55%,var(--line));display:flex;flex:none;transition:color .2s}
+.wline.has .wdrop{color:var(--mc)}
+.wlbl{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;text-align:left;padding:4px 0}
+.wlbl b{font-size:15px;font-weight:600}.wlbl span{font-size:17px;font-weight:700;color:var(--ink)}
+.wline:not(.has) .wlbl span{color:var(--faint)}
+.wbtn{flex:none;min-width:40px;height:38px;border-radius:12px;background:var(--soft);font-size:19px;font-weight:600;color:var(--muted);display:flex;align-items:center;justify-content:center;padding:0 10px}
+.wbtn.plus{background:color-mix(in srgb,var(--mc) 18%,var(--card));color:color-mix(in srgb,var(--mc) 70%,var(--ink));font-size:14.5px;font-weight:700;padding:0 14px}
+.wbtn:disabled{opacity:.35}
+.wbtn:active{transform:scale(.95)}
+.drinks .items{border-top:1px solid var(--line)}
+.drow{display:flex;align-items:stretch}
+.drow>.swr{flex:1;min-width:0}
+.drep{display:flex;align-items:center;gap:6px;padding:0 12px 0 4px;flex:none}
+.drep button{width:34px;height:34px;border-radius:11px;background:var(--soft);font-size:17px;font-weight:700;color:var(--muted)}
+.drep button:last-child{background:color-mix(in srgb,var(--mc) 16%,var(--card));color:color-mix(in srgb,var(--mc) 70%,var(--ink))}
+.dchips{display:flex;gap:7px;overflow-x:auto;padding:4px 14px 14px;scrollbar-width:none}.dchips::-webkit-scrollbar{display:none}
+.drinks .items+.dchips{padding-top:10px}
+.dchip{flex:none;display:flex;align-items:center;gap:5px;border:1.5px solid var(--line);border-radius:18px;padding:6px 11px;font-size:13px;font-weight:600;white-space:nowrap}
+.dchip b{color:var(--mc)}.dchip small{color:var(--muted);font-weight:500;font-size:11.5px}
+/* Uhrzeit-Wähler */
+.tpb{text-align:left;font-size:16px;font-weight:600;cursor:pointer}
+.tpw{margin:-4px 0 12px}
+.tpw-in{background:var(--soft);border-radius:16px;padding:10px 12px 12px}
+.tcols{display:flex;align-items:center;justify-content:center;gap:6px}
+.tcol{display:flex;flex-direction:column;align-items:center;width:84px}
+.tarr{width:100%;height:30px;border-radius:10px;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.tarr:active{background:var(--card)}
+.twheel{position:relative;height:132px;width:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;padding:44px 0;
+  -webkit-mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent);
+  background:linear-gradient(transparent 44px,var(--card) 44px,var(--card) 88px,transparent 88px);border-radius:12px;touch-action:pan-y}
+.twheel::-webkit-scrollbar{display:none}
+.ti{height:44px;line-height:44px;text-align:center;font-size:26px;font-weight:600;color:var(--muted);scroll-snap-align:center;font-variant-numeric:tabular-nums;cursor:pointer;user-select:none}
+.ti.on{color:var(--ink);font-weight:750}
+.tsep{font-size:26px;font-weight:700;color:var(--muted)}
+.tchips{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:10px}
+.tchips>button:not(.pbtn){background:var(--card);border-radius:16px;padding:7px 12px;font-size:13px;font-weight:600}
+.tchips .pbtn{margin-left:auto}
+.tpall{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;color:var(--muted);margin:-2px 0 14px;line-height:1.35}
+.tpall input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:var(--brand)}
+
+/* iPhone: langes Drücken soll auswählen, nicht Text markieren oder das Safari-Menü öffnen */
+#view .item,.pitem,.addmini,.trx-h,.wbtn,.drep button,.dchip,.ti,.tarr{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* Foto: Kamera / Galerie */
+.ph-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}
+.ph-two .ph-pick{margin:0;height:130px}
+.ph-pick.ph-sm{height:auto;min-height:64px;padding:12px;flex-direction:row;gap:10px;font-weight:600}
+.ph-pick.ph-sm svg{width:24px;height:24px}
+.ph-two.ph-sm{margin:4px 0 12px}
+.ph-cap{font-size:12.5px;color:var(--muted);font-weight:600;margin:6px 0 2px}
+.ph-galink{display:inline-flex;align-items:center;gap:6px;margin:-4px 0 12px;font-size:13.5px;cursor:pointer}
+.ph-galink svg{width:17px;height:17px}
+div.f{display:block;margin-bottom:12px}div.f > span{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.tpb{display:block;width:100%;min-height:48px}
+/* ================= 1.5: KI einrichten ================= */
+.aiplans{display:flex;flex-direction:column;gap:9px}
+.aiplan{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1.5px solid var(--line);border-radius:16px;padding:13px 15px;background:var(--card)}
+.aiplan b{font-size:16px}.aiplan span{font-size:13.5px;color:var(--muted);line-height:1.4}.aiplan small{font-size:12px;color:var(--brand);font-weight:650}
+.aiplan.on{border-color:var(--brand);background:var(--brand-soft)}
+.aiplanh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;font-size:14px}
+.cl-d{margin:4px 0 8px;font-size:.92em;line-height:1.45;color:var(--muted)}.cl-d ol{margin:6px 0 4px;padding-left:20px}.cl-d li{margin:3px 0}.cl-d p{margin:6px 0 0}
+.cl-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cl-acts:empty{display:none}.cl-acts .pbtn{text-decoration:none}
+.cl-acts label.f{flex-basis:100%}
+.cl-fin{margin-top:9px}
+.cl-ok{border:1.5px solid var(--brand);color:var(--brand);border-radius:12px;padding:7px 14px;font-weight:700;font-size:13.5px;background:var(--card)}
+.cl-ok:active{background:var(--brand-soft)}
+.cl-undo{font-size:12.5px}.cl-auto{font-size:12.5px;color:var(--muted)}
+ol.cl li.opt .cl-ck{border-style:dashed}
+ol.cl li.done .cl-acts{display:none}ol.cl li.done .cl-d{display:none}
+.gsupd{border:1.5px solid var(--brand);border-radius:14px;padding:12px 14px;margin:0 0 12px;background:var(--brand-soft)}.gsupd ol{margin:8px 0;padding-left:20px;font-size:13.5px}.gsupd li{margin:5px 0}
+ol.cl .cl-d ol li,.gsupd ol li{display:list-item;padding:0;border:0;border-radius:0;background:none;gap:0;opacity:1}
+span.cl-ck{display:flex;align-items:center;justify-content:center;line-height:1}
+.aiplanh .linkbtn,.cl-fin .linkbtn{display:inline;margin:0;width:auto;padding:0}
+.cl-acts .linkbtn{display:inline;margin:0;width:auto}
 </style>
 </head>
 <body>
@@ -1533,9 +1611,10 @@ body.dnd-on .card.meal:not(.dz-src) .empty::after{content:' · hierher ziehen';c
 
 <script>
 /* ================= Grundlagen ================= */
-const MEALS=['Frühstück','Mittagessen','Abendessen','Snacks / Sonstiges'];
-const MEAL_SHORT={'Frühstück':'Frühstück','Mittagessen':'Mittag','Abendessen':'Abend','Snacks / Sonstiges':'Snacks'};
-const MEAL_COLOR={'Frühstück':'var(--m1)','Mittagessen':'var(--m2)','Abendessen':'var(--m3)','Snacks / Sonstiges':'var(--m4)'};
+const MEALS=['Frühstück','Mittagessen','Abendessen','Snacks / Sonstiges','Getränke'];
+const DRINK_MEAL='Getränke',PLAN_MEALS=MEALS.slice(0,4);   /* 1.4: Getränke = über den Tag getrunken; Wochenplan bleibt bei 4 Mahlzeiten */
+const MEAL_SHORT={'Frühstück':'Frühstück','Mittagessen':'Mittag','Abendessen':'Abend','Snacks / Sonstiges':'Snacks','Getränke':'Getränke'};
+const MEAL_COLOR={'Frühstück':'var(--m1)','Mittagessen':'var(--m2)','Abendessen':'var(--m3)','Snacks / Sonstiges':'var(--m4)','Getränke':'var(--m5,#5FAFC0)'};
 const DAYS=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
 const DS=['Mo','Di','Mi','Do','Fr','Sa','So'];
 const MONTHS=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
@@ -1596,8 +1675,8 @@ function navTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{}
 function topTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{},top=navTopOf(s);return tabOrder(s).filter(key=>tabOn(key,s)&&top.includes(key)).map(key=>ALL_TABS.find(t=>t[0]===key));}
 
 var DEMO_IMG={};
-const APP_VERSION='1.3';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
-const MIN_SCRIPT=41;   /* so neu muss Code.gs mindestens sein */
+const APP_VERSION='1.5';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
+const MIN_SCRIPT=43;   /* so neu muss Code.gs mindestens sein */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf0=new Intl.NumberFormat('de-DE',{maximumFractionDigits:0});
@@ -1884,6 +1963,7 @@ function vHeute(){
   h+=planToday();
   let mh='',ch='';
   MEALS.forEach(m=>{
+    if(m===DRINK_MEAL){mh+=drinksCard(d);return;}
     const md=d.meals[m];
     mh+=`<div class="card meal" data-meal="${m}" style="--mc:${MEAL_COLOR[m]}"><div class="meal-h"><span class="dot"></span><b>${m}</b>
       <span class="sum">${md?`<strong class="num">${k(md.kcal)}</strong> kcal<br><span class="num">${g1(md.p)} g Eiweiß</span>`:''}</span>
@@ -1981,13 +2061,14 @@ function goalHistMerge(hist,cur,g,heute){
 }
 /* Lokale Änderungen am Datenstand (gleiche Logik wie im Script) */
 const L={
-  addEntries(rows){const temp=rows.map(r=>{const id=newTmp('t');S.data.diary.push([id].concat(r));return id;});return {temp};},
-  repeatRows(rows,date,time,meal,f){f=f||1;const temp=[];
+  addEntries(rows){if(typeof tMemRows==='function')tMemRows(rows);const temp=rows.map(r=>{const id=newTmp('t');S.data.diary.push([id].concat(r));return id;});return {temp};},
+  repeatRows(rows,date,time,meal,f){f=f||1;const temp=[];if(typeof tMemRows==='function')tMemRows([[date,time,meal]]);
     rows.forEach(id=>{const src=findRow(id);if(!src)return;const n=src.slice();n[0]=newTmp('t');n[1]=date;n[2]=time;n[3]=meal;
       if(f!==1){NUMI.forEach(i=>n[i]=scl(n[i],i,f));n[5]=scaleAmount(n[5],f);}S.data.diary.push(n);temp.push(n[0]);});
     return {temp};},
   updateRows(items,f,meal,date,time){items.forEach(it=>{const r=findRow(it.row);if(!r)return;if(date)r[1]=date;if(time)r[2]=time;if(meal)r[3]=meal;
     if(f&&f!==1){NUMI.forEach(i=>r[i]=scl(r[i],i,f));r[5]=scaleAmount(r[5],f);}});return {};},
+  setAmount(items,amount,f){items.forEach(it=>{const r=findRow(it.row);if(!r)return;r[5]=amount;if(f&&f!==1)NUMI.forEach(i=>r[i]=scl(r[i],i,f));});return {};},
   deleteRows(items){
     const ids=new Set(items.map(it=>{const r=findRow(it.row);return r?r[0]:null;}));
     const nums=[...ids].filter(x=>typeof x==='number').sort((a,b)=>a-b);
@@ -2052,6 +2133,10 @@ function commit(fn,args){
   index();render();
   if(LIVE){
     if(qfn==='saveSettingsPatch'&&!Object.keys(qargs[0]).length)return out;
+    /* 1.4: Mehrmals schnell ＋/− (Wasser, „nochmal“) → eine Änderung im Warteschlange statt vieler */
+    const last=Q.q[Q.q.length-1];
+    if(qfn==='setAmount'&&last&&last.fn==='setAmount'&&!(Q.busy&&Q.q.length===1)&&JSON.stringify(last.args[0])===JSON.stringify(qargs[0])){
+      last.args[1]=qargs[1];last.args[2]=Math.round((+last.args[2]||1)*(+qargs[2]||1)*1e6)/1e6;Q.ver++;qSave();store.set(CACHE,{t:Date.now(),d:S.data});pump();return out;}
     Q.q.push({fn:qfn,args:qargs,temp:out.temp||null});Q.ver++;qSave();
     store.set(CACHE,{t:Date.now(),d:S.data});
     pump();
@@ -2062,7 +2147,7 @@ function resolveArgs(op){
   const a=JSON.parse(JSON.stringify(op.args));
   const must=v=>{const r=resolveId(v);if(r===null||r===undefined)throw new Error('Eintrag wurde nicht gespeichert.');return r;};
   if(op.fn==='repeatRows')a[0]=a[0].map(must);
-  if(op.fn==='updateRows'||op.fn==='deleteRows')a[0]=a[0].map(it=>Object.assign({},it,{row:must(it.row)}));
+  if(op.fn==='updateRows'||op.fn==='deleteRows'||op.fn==='setAmount')a[0]=a[0].map(it=>Object.assign({},it,{row:must(it.row)}));
   if(op.fn==='updateInbox'||op.fn==='deleteInbox')a[0]=must(a[0]);
   if(op.fn==='deleteWeight')a[0]=Object.assign({},a[0],{row:must(a[0].row)});
   return a;
@@ -2493,7 +2578,7 @@ function scanHtml(){
   return `<button class="back" data-act="addback">${ICON.back}Zurück</button><h2>Barcode scannen</h2>
     ${can?`<div class="scanbox"><video id="scanVid" playsinline muted></video><div class="scanframe"></div><div class="scanmsg" id="scanMsg">Kamera wird gestartet …</div></div>`:
       `<p class="sub">Dein Browser kann hier keine Barcodes live lesen (z. B. Safari auf dem iPhone). ${typeof hasAI==='function'&&hasAI()?'Fotografier den Strichcode, die KI liest die Nummer, oder tipp sie ein.':'Gib die Nummer unter dem Strichcode einfach ein.'}</p>
-      ${typeof hasAI==='function'&&hasAI()?`<label class="ph-pick" style="padding:12px">${ICON.camera}<span>Strichcode fotografieren</span><input type="file" accept="image/*" capture="environment" id="eanFoto" hidden></label>`:''}`}
+      ${typeof hasAI==='function'&&hasAI()?picBtns('eanFoto','Strichcode fotografieren',true):''}`}
     <label class="f" style="margin-top:12px"><span>Oder Nummer eingeben</span><div class="gramrow"><input class="in-t num" id="eanIn" inputmode="numeric" placeholder="z. B. 4001234567890" style="font-size:16px;text-align:left"><button class="btn" style="width:auto;padding:12px 16px" data-act="eanGo">Suchen</button></div></label>`;
 }
 function startScan(){
@@ -2803,7 +2888,7 @@ function photoHtml(){
   const P=S.photo||{};
   return `<button class="back" data-act="addback">${ICON.back}Zurück</button>
     <h2>📷 Foto an die KI</h2><p class="sub">Teller, Verpackung oder Nährwerttabelle fotografieren. Die KI (Claude) erkennt das Essen und trägt es ein.</p>
-    ${P.url?`<div class="ph-prev" style="background-image:url('${P.url}')"></div>`:`<label class="ph-pick">${ICON.camera}<span>Foto aufnehmen oder auswählen</span><input type="file" accept="image/*" id="phFile" hidden></label>`}
+    ${P.url?`<div class="ph-prev" style="background-image:url('${P.url}')"></div>`:picBtns('phFile')}
     <label class="f"><span>Hinweis für die KI (optional)</span><input class="in-t" id="phNote" value="${esc(P.note||'')}" placeholder="z. B. halbe Portion, ohne Soße"></label>
     ${mealPick(S.add.meal)}
     ${P.url?`<button class="btn" data-act="phShare">An Claude teilen</button><button class="linkbtn" data-act="phReset" style="display:block;margin:10px auto 0">Anderes Foto</button>
@@ -3077,7 +3162,7 @@ function vWochenplan(){
     <div class="psum-a"><button class="pbtn" data-act="planShop">${ICON.cart}Einkaufsliste${nShop?` <small>${nShop}</small>`:''}</button>
       ${prevN?`<button class="pbtn" data-act="planCopyPrev">${ICON.copy}Vorwoche übernehmen</button>`:''}
       ${fineMouse()?'<span class="phint">Tipp: Gerichte mit der Maus auf andere Tage ziehen</span>':''}</div></div>
-  <div class="pboard">${MEALS.map((m,j)=>`<div class="pslot" style="--r:${j+2};--mc:${MEAL_COLOR[m]}"><i></i>${MEAL_SHORT[m]}</div>`).join('')}`;
+  <div class="pboard">${PLAN_MEALS.map((m,j)=>`<div class="pslot" style="--r:${j+2};--mc:${MEAL_COLOR[m]}"><i></i>${MEAL_SHORT[m]}</div>`).join('')}`;
   const drag=fineMouse()?' draggable="true"':'';
   let bar='';
   const tgt0=S.ptarget||cur,tgt=mon<tgt0?tgt0:null;
@@ -3087,12 +3172,12 @@ function vWochenplan(){
       <button class="pbtn" data-act="planCopyAll" data-to="${tgt}">Alle übernehmen</button></div>`;}
   h=h.replace('<div class="pboard">',bar+'<div class="pboard">');
   days.forEach(({d,i,its,v})=>{
-    const gd=goalOn(d).kcalDay,over=v.kcal>gd,pct=gd?Math.min(100,v.kcal/gd*100):0,emptyM=MEALS.filter(m=>!its.some(x=>x.meal===m));
+    const gd=goalOn(d).kcalDay,over=v.kcal>gd,pct=gd?Math.min(100,v.kcal/gd*100):0,emptyM=PLAN_MEALS.filter(m=>!its.some(x=>x.meal===m));
     h+=`<div class="pday ${d===t?'today':''} ${d<t?'past':''}" style="--c:${i+2}">
       <div class="phead" style="--r:1"><div class="pd"><b>${DS[i]}</b><span>${shortDate(d)}</span>${d===t?'<em>Heute</em>':''}</div>
         <div class="pv">${its.length?`<span><b class="num ${over?'over':''}">${k(v.kcal)}</b> kcal</span> <span class="pvp num">${g1(v.p)} g E</span>`:'<span class="faint">nichts geplant</span>'}</div>
         <div class="bar ${over?'over':''}"><i style="width:${pct}%"></i></div></div>`;
-    MEALS.forEach((m,j)=>{
+    PLAN_MEALS.forEach((m,j)=>{
       const list=its.filter(x=>x.meal===m);
       h+=`<div class="pcell ${list.length?'':'empty'}" data-drop="${d}|${m}" style="--r:${j+2};--mc:${MEAL_COLOR[m]}">
         <div class="pcl"><i></i>${MEAL_SHORT[m]}</div>
@@ -3130,7 +3215,7 @@ function openPlanItem(d,id,keep){
     const cp=S.pmove==='copy',mon=S.pmoveWeek||monday(d),sel=x=>cp?S.pcopyDays.has(x):x===(S.pmoveDay||d),nSel=cp?S.pcopyDays.size:1;
     h+=`<div class="pmove"><div class="pmhead"><b>${cp?'Kopieren nach':'Verschieben nach'}</b><span class="pmwk"><button data-act="planMoveWk" data-n="-7" aria-label="Woche zurück">‹</button><small>KW ${isoWeek(mon)}</small><button data-act="planMoveWk" data-n="7" aria-label="Woche vor">›</button></span></div>
       ${cp?'<p class="hint" style="margin:0 0 6px">Mehrere Tage antippen geht auch.</p>':''}
-      <div class="pdays">${[0,1,2,3,4,5,6].map(i=>{const x=addDays(mon,i);return `<button class="${sel(x)?'on':''} ${x===d?'src':''}" data-act="planMoveDay" data-d="${x}"><b>${DS[i]}</b><small>${shortDate(x)}</small></button>`;}).join('')}</div>${mealPick(S.pmoveMeal||it.meal)}
+      <div class="pdays">${[0,1,2,3,4,5,6].map(i=>{const x=addDays(mon,i);return `<button class="${sel(x)?'on':''} ${x===d?'src':''}" data-act="planMoveDay" data-d="${x}"><b>${DS[i]}</b><small>${shortDate(x)}</small></button>`;}).join('')}</div>${mealPick(S.pmoveMeal||it.meal,PLAN_MEALS)}
       <div class="pmacts"><button class="btn" data-act="planMoveSave" ${cp&&!nSel?'disabled':''}>${cp?(nSel>1?'Auf '+nSel+' Tage kopieren':'Kopieren'):'Verschieben'}</button><button class="btn ghost" data-act="planMoveCancel">Abbrechen</button></div></div>`;
   }else{
     h+=it.done?`<div class="banner">${ICON.check}<div class="small"><b>Schon ins Tagebuch eingetragen.</b></div></div><button class="btn ghost" data-act="planEat">Nochmal eintragen</button>`
@@ -3161,7 +3246,7 @@ function drawPlanAdd(){
   const tabs=[['rez','Rezepte'],['tpl','Vorlagen'],['txt','Eigener Eintrag']];
   let h=`<h2>Planen</h2><p class="sub">Tag und Mahlzeit wählen, dann ein Gericht antippen.</p>
     <div class="pdays">${[0,1,2,3,4,5,6].map(i=>{const x=addDays(mon,i);return `<button class="${x===P.d?'on':''}" data-act="planAddDay" data-d="${x}"><b>${DS[i]}</b><small>${shortDate(x)}</small></button>`;}).join('')}</div>
-    ${mealPick(P.m)}
+    ${mealPick(P.m,PLAN_MEALS)}
     <div class="seg">${tabs.map(([key,l])=>`<button class="${P.tab===key?'on':''}" data-act="planTab" data-t="${key}">${l}</button>`).join('')}</div>`;
   if(P.tab==='txt'){
     h+=`<label class="f"><span>Was gibt es?</span><input class="in-t" id="ptName" placeholder="z. B. Essen bei Oma, Kantine"></label>
@@ -3268,7 +3353,7 @@ function reImgHtml(){
   const R=S.redit,src=R.pick?R.pick.url:R.img,ai=typeof canImg35==='function'&&canImg35();
   return `<div class="reimg">${src?`<div class="reimg-pv" style="background-image:url('${src}')">${R.pick?`<small class="rcred">Foto: ${esc(R.pick.credit)}</small>`:''}</div>`:`<div class="reimg-pv empty">${R.picBusy?'<span class="sp"></span>':ICON.camera}</div>`}
     <div class="reimg-a">${ai?`<button class="btn ghost" data-act="reImgAlt" ${R.picBusy?'disabled':''}>✨ ${src?'Anderes Foto':'Foto suchen lassen'}</button>`:''}
-      <label class="btn ghost">${src?'Eigenes Foto':'Eigenes Foto wählen'}<input type="file" accept="image/*" id="reFile" hidden></label>
+      ${picBtns('reFile',src?'Eigenes Foto':'Eigenes Foto wählen',true)}
       ${src?'<button class="linkbtn" data-act="reImgDel" style="color:var(--bad)">Bild entfernen</button>':(ai||aiMain()==='claude'?`<label class="chk"><input type="checkbox" id="reAiImg" ${R.aiImg!==false?'checked':''}><i>${ICON.check}</i><span>✨ Foto beim Speichern von der KI suchen lassen</span></label>`:'')}</div></div>`;
 }
 function reSumHtml(){
@@ -3462,7 +3547,7 @@ document.addEventListener('change',ev=>{
   const t=ev.target;
   if(t.dataset&&t.dataset.link!==undefined&&t.value){commit('linkInstruction',[t.dataset.link,t.value]);toast('Anleitung gehört jetzt zu „'+t.value+'“.');return;}
   if(t.id==='pTarget'){S.ptarget=t.value;render();return;}
-  if(t.id==='reFile'&&t.files&&t.files[0]){const f=t.files[0];shrinkImage(f,720,0.8).then(u=>{S.redit.file=f;S.redit.img=u;S.redit.want=false;S.redit.pick=null;$('#reImg').innerHTML=reImgHtml();}).catch(e=>toast(e.message,true));return;}
+  if(picIs(t,'reFile')&&t.files&&t.files[0]){const f=t.files[0];shrinkImage(f,720,0.8).then(u=>{S.redit.file=f;S.redit.img=u;S.redit.want=false;S.redit.pick=null;$('#reImg').innerHTML=reImgHtml();}).catch(e=>toast(e.message,true));return;}
   if(t.id==='reWant'){S.redit.want=t.checked;return;}
   if(!t.dataset||t.dataset.shop===undefined)return;
   const got=store.get(shopKey(S.pweek))||{};if(t.checked)got[t.dataset.shop]=1;else delete got[t.dataset.shop];store.set(shopKey(S.pweek),got);
@@ -3497,14 +3582,16 @@ function planMenuHtml(d,id){const it=findPlan(d,id);if(!it)return '';
     <button class="item" data-act="planItem" data-d="${d}" data-id="${id}"><span class="pmi">›</span><div class="it-main"><div class="it-name">Öffnen</div><div class="it-sub">Zutaten, Portionen, Anleitung</div></div></button>
     <button class="item bad" data-act="planDel"><span class="pmi">✕</span><div class="it-main"><div class="it-name">Entfernen</div></div></button></div>`;}
 (function(){
-  let t=null,sx=0,sy=0,fired=0;
-  const open=b=>{fired=Date.now();S.pitem={d:b.dataset.d,id:b.dataset.id};S.pmove=false;vibe(20);openSheet(planMenuHtml(b.dataset.d,b.dataset.id));};
-  document.addEventListener('touchstart',e=>{const b=e.target.closest('.pitem[data-act=planItem]');clearTimeout(t);t=null;if(!b||S.sheetOpen)return;
+  let t=null,sx=0,sy=0,fired=0,eat=false;
+  const open=b=>{if(Date.now()-fired<900)return;fired=Date.now();eat=true;S.pitem={d:b.dataset.d,id:b.dataset.id};S.pmove=false;vibe(20);openSheet(planMenuHtml(b.dataset.d,b.dataset.id));};
+  document.addEventListener('touchstart',e=>{eat=false;const b=e.target.closest('.pitem[data-act=planItem]');clearTimeout(t);t=null;if(!b||S.sheetOpen)return;
     sx=e.touches[0].clientX;sy=e.touches[0].clientY;t=setTimeout(()=>{t=null;const w=b.closest('.swr');if(w&&w.dataset.open)return;open(b);},480);},{passive:true});
   document.addEventListener('touchmove',e=>{if(t&&(Math.abs(e.touches[0].clientX-sx)>8||Math.abs(e.touches[0].clientY-sy)>8)){clearTimeout(t);t=null;}},{passive:true});
   document.addEventListener('touchend',()=>{if(t){clearTimeout(t);t=null;}},{passive:true});
-  document.addEventListener('contextmenu',e=>{const b=e.target.closest('.pitem[data-act=planItem]');if(!b)return;e.preventDefault();if(Date.now()-fired<1500)return;open(b);});
-  document.addEventListener('click',e=>{if(fired&&Date.now()-fired<600&&e.target.closest('.pitem')){fired=0;e.stopPropagation();e.preventDefault();}},true);
+  document.addEventListener('contextmenu',e=>{const b=e.target.closest('.pitem[data-act=planItem]');if(!b)return;e.preventDefault();if(t){clearTimeout(t);t=null;}open(b);});
+  document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')eat=false;},true);
+  /* Loslassen nach langem Drücken darf das Gericht nicht zusätzlich öffnen (Android schickt contextmenu und Klick) */
+  document.addEventListener('click',e=>{if(eat&&Date.now()-fired<4000&&e.target.closest('.pitem')){eat=false;e.stopPropagation();e.preventDefault();}},true);
 })();
 
 /* ================= PC und Tablet =================
@@ -3612,7 +3699,7 @@ function renderSide(){
     ${pages.length?`<div class="side-h">Mehr</div><nav class="side-nav">${pages.map(x=>link(x.key,x.title,true)).join('')}</nav>`:''}
     <nav class="side-nav side-low"><button class="sl" data-act="openExport">${ICON.report}<span>Bericht und Export</span></button>
       ${kiCount()?`<button class="sl" data-act="kiHub"><span class="aistar">✨</span><span>Für die KI</span><b class="sbadge">${kiCount()}</b></button>`:''}
-      ${geminiPrimary()?`<button class="sl sl-ai"><span class="aistar">✨</span><span>Mit KI eintragen</span></button>`:`<a class="sl" href="https://claude.ai/new" target="_blank" rel="noopener"><span class="aistar">✨</span><span>Mit KI eintragen</span></a>`}
+      ${aiMain()==='none'?'':geminiPrimary()?`<button class="sl sl-ai"><span class="aistar">✨</span><span>Mit KI eintragen</span></button>`:`<a class="sl" href="https://claude.ai/new" target="_blank" rel="noopener"><span class="aistar">✨</span><span>Mit KI eintragen</span></a>`}
       <button class="sl" data-act="sideSettings">${ICON.settings}<span>Einstellungen</span></button></nav>
     <div class="side-keys"><kbd>←</kbd><kbd>→</kbd> blättern · <kbd>T</kbd> heute · <kbd>Esc</kbd> schließen</div></div>`;
 }
@@ -3696,10 +3783,17 @@ document.addEventListener('change',ev=>{if(ev.target.dataset&&ev.target.dataset.
 
 /* ================= Personen (nur Besitzer): anlegen, verbinden, Schlüssel, entfernen ================= */
 const canPersons=()=>S.data&&S.data.isOwner&&(!LIVE||(+S.data.scriptVersion||0)>=17);
+/* 1.5: KI-Stand einer Person (Wahl + erledigte Schritte), wie in ihrer Checkliste gezählt */
+function persAiSteps(p){const ai=p.ai||{},d=ai.done||{},cl=!!p.claude,c=['app','files','conn','sk1'].map(k=>cl||!!d[k]).concat([cl]),g=[!!d.gkey,!!ai.key,!!d.gtest];
+  return ai.plan==='claude'?c:ai.plan==='gemini'?g:ai.plan==='both'?c.concat(g):null;}
+const persAiOk=p=>{const s=persAiSteps(p);return (p.ai&&p.ai.plan==='none')||(!!s&&s.every(Boolean))||(!s&&!!p.claude);};
+function persAi(p){const ai=p.ai||{},s=persAiSteps(p),nm={claude:'Claude',gemini:'Gemini',both:'Claude + Gemini'}[ai.plan];
+  if(ai.plan==='none')return 'Keine KI gewählt';if(!s)return p.claude?'Claude eingerichtet ✓':'KI noch nicht gewählt';
+  const n=s.filter(Boolean).length;return n===s.length?nm+' eingerichtet ✓':nm+': '+n+' von '+s.length+' erledigt';}
 function personsHtml(){
   const ps=S.data.persons||[],arm=S.persArm||{};
   return `<p class="sub" style="margin-top:0">Für Familie oder Freunde: Jede Person bekommt ihre eigene Tabelle (in deinem Drive, Ordner „Ernährungstagebuch Personen“, für sie freigegeben) und verbindet ihr Handy per QR-Code oder Link. Updates bekommt sie automatisch mit. Du hast technisch Zugriff auf ihre Daten.</p>
-  ${ps.length?`<div class="plist">${ps.map(p=>`<div class="prs"><div class="prs-n"><b>${esc(p.name)}</b><small>${esc(p.email||'eigene Tabelle')}</small><small class="${p.claude?'cl-on':'cl-off'}">${p.claude?'Claude eingerichtet ✓':'Claude noch nicht eingerichtet'}</small></div>
+  ${ps.length?`<div class="plist">${ps.map(p=>`<div class="prs"><div class="prs-n"><b>${esc(p.name)}</b><small>${esc(p.email||'eigene Tabelle')}</small><small class="${persAiOk(p)?'cl-on':'cl-off'}">${esc(persAi(p))}</small></div>
     <div class="prs-a"><button class="pbtn" data-act="persConnect" data-id="${p.id}">Verbinden</button>
       <a class="linkbtn" href="${esc(p.sheetUrl)}" target="_blank" rel="noopener">Tabelle</a>
       <button class="linkbtn" data-act="persRenew" data-id="${p.id}">${arm['r'+p.id]?'Wirklich? Altes Handy wird getrennt':'Neuer Schlüssel'}</button>
@@ -3751,11 +3845,15 @@ document.addEventListener('click',ev=>{
     call('setOwnerName',n).then(r=>{S.data.myName=r.name;toast('Gespeichert: „'+r.name+'“.');}).catch(e=>toast(e.message,true));return;}
   if(a==='persCopy'){copyText(S.persLink.link).then(()=>toast('Link kopiert.'),()=>toast('Kopieren nicht möglich.',true));return;}
 });
-/* ================= Claude einrichten: Checkliste mit Direktlinks (v17) ================= */
+/* ================= KI einrichten (1.5): Wahl Claude / Gemini / beide / keine + Checkliste =================
+ * settings.aiPlan = 'claude' | 'gemini' | 'both' | 'none'; settings.aiDone = {Schritt:true} (geräteübergreifend, der Besitzer sieht den Stand).
+ * Abgehakt wird nur mit „Erledigt“ (Link öffnen hakt nicht ab). Automatisch: Claude-Test (Anweisungen!C1), Gemini-Schlüssel gespeichert, Gemini-Test (aiPing). */
+const STORE_CLAUDE=IS_IOS?'https://apps.apple.com/de/app/claude-by-anthropic/id6473753684':'https://play.google.com/store/apps/details?id=com.anthropic.claude';
+const STORE_GEMINI=IS_IOS?'https://apps.apple.com/de/app/google-gemini/id6477489729':'https://play.google.com/store/apps/details?id=com.google.android.apps.bard';
 const CL_STEPS=[
   {k:'app',t:'Claude-App und Konto',
-   d:'Installiere die App <b>Claude</b> aus dem Play Store. Öffne sie und tippe auf <b>Mit Google fortfahren</b>. Das kostenlose Konto reicht.',
-   b:'Play Store öffnen',href:'https://play.google.com/store/apps/details?id=com.anthropic.claude'},
+   d:`Installiere die App <b>Claude</b> aus dem ${IS_IOS?'App Store':'Play Store'}. Öffne sie und tippe auf <b>Mit Google fortfahren</b>. Das kostenlose Konto reicht.`,
+   b:IS_IOS?'App Store öffnen':'Play Store öffnen',href:STORE_CLAUDE},
   {k:'files',t:'„Dateien erstellen“ prüfen',
    d:'Meist ist er schon an. Auf der Seite, die sich öffnet, prüfen: Der Schalter <b>Dateien erstellen und bearbeiten</b> muss an sein (heißt manchmal <i>Code-Ausführung und Dateierstellung</i>). Dann hierher zurückkommen.',
    b:'Einstellung öffnen',href:'https://claude.ai/settings/capabilities'},
@@ -3763,18 +3861,63 @@ const CL_STEPS=[
    d:'Bei <b>Google Drive</b> auf <b>Verbinden</b> tippen, dein Google-Konto wählen und <b>Zulassen</b> tippen. Danach genauso bei <b>Google Sheets</b>. Stehen sie nicht in der Liste: auf <b>Durchsuchen</b> tippen und „Google“ suchen.',
    b:'Verbindungen öffnen',href:'https://claude.ai/customize/connectors'},
   {k:'sk1',t:'Skill „Ernährungstagebuch“',
-   d:'Das geht nur auf der <b>Webseite</b>, nicht in der Claude-App. Der Knopf öffnet deshalb Chrome. Falls nötig, dort einmal mit demselben Google-Konto anmelden. Claude legt den Skill an und sagt dir, wo du tippen musst: am Ende auf <b>Speichern</b> (<i>Save skill</i>). Danach läuft alles wieder in der App.',
+   d:'Das geht nur auf der <b>Webseite</b>, nicht in der Claude-App. Der Knopf öffnet deshalb den Browser. Falls nötig, dort einmal mit demselben Google-Konto anmelden. Claude legt den Skill an und sagt dir, wo du tippen musst: am Ende auf <b>Speichern</b> (<i>Save skill</i>).',
    b:'Im Browser anlegen',q:'sk1',web:1},
-  {k:'test',t:'Test',
-   d:'Claude liest deine Tabelle und schreibt einen Haken hinein. Fragt Claude nach Erlaubnis, tippe <b>Immer erlauben</b> (<i>Always allow</i>). Dann fragt es nie wieder. Dieser Schritt hakt sich von selbst ab.',
+  {k:'test',t:'Test',auto:1,
+   d:'Claude liest deine Tabelle und schreibt einen Haken hinein. Fragt Claude nach Erlaubnis, tippe <b>Immer erlauben</b> (<i>Always allow</i>). Dann fragt es nie wieder. Zurück in der App hakt sich dieser Schritt von selbst ab.',
    b:'Test starten',q:'test'}
 ];
+const GM_STEPS=[
+  {k:'gkey',t:'Kostenlosen Schlüssel bei Google holen',
+   d:`<ol class="aisteps"><li>Unten auf <b>Google AI Studio öffnen</b> tippen und mit deinem Google-Konto anmelden.</li>
+     <li>Beim ersten Mal: den Bedingungen zustimmen (Häkchen setzen, <b>Weiter</b>).</li>
+     <li>Steht schon ein Schlüssel da, ist er fertig. Sonst <b>API-Schlüssel erstellen</b> tippen (englisch <i>Create API key</i>).</li>
+     <li>Beim Schlüssel auf das <b>Kopieren</b>-Symbol tippen. Er beginnt mit <b>AQ.</b> oder <b>AIza</b>.</li></ol>`,
+   b:'Google AI Studio öffnen',href:'https://aistudio.google.com/apikey'},
+  {k:'gins',t:'Schlüssel hier einfügen',auto:1,d:'',ins:1},
+  {k:'gtest',t:'Test',auto:1,d:'Die App fragt Gemini einmal kurz an. Klappt es, hakt sich der Schritt von selbst ab.',b:'Test starten',act:'gmPing'}
+];
+const GM_APP={k:'gapp',t:'Gemini-App mit Skill',opt:1,
+  d:`Brauchst du nur, wenn du auch direkt in der <b>Gemini-App</b> eintragen willst, zum Beispiel per Sprache mit <b>Gemini Live</b>. Für diese App hier reicht der Schlüssel.
+   <ol class="aisteps"><li><b>Skill herunterladen</b> tippen. Die Datei <i>ernaehrungstagebuch.zip</i> ist schon auf deine Tabelle eingestellt${IS_IOS?' – im Menü <b>In Dateien sichern</b> wählen':' und landet in deinen Downloads'}.</li>
+     <li>Gemini öffnen und mit deinem <b>privaten</b> Google-Konto anmelden (mit Arbeits- oder Schulkonten gehen Skills noch nicht).</li>
+     <li>Zahnrad bzw. <b>Einstellungen</b> → <b>Skills</b>. Steht dort noch „Gems“: auf <b>Gems</b> → „Deine Gems sind jetzt Skills“ → <b>Skills ansehen</b>.</li>
+     <li>Oben <b>Erstellen</b> → <b>Hochladen</b> → <i>ernaehrungstagebuch.zip</i> wählen → <b>Erstellen</b>.</li>
+     <li>Test in Gemini: „Wie viel kcal habe ich heute noch übrig?“ Fragt Gemini nach Zugriff auf Google Drive oder Sheets: erlauben.</li></ol>
+   <p class="small">Gibt es den Skill schon (neue Version): beim Skill auf <b>⋮</b> → <b>Skill ersetzen</b> → die neue Datei wählen.</p>`};
+const AI_PLANS={claude:['Claude','Chat-App von Anthropic. Sehr gut beim Nachrechnen und bei Rezepten. Kostenlos mit Tageslimit.','ca. 10 Minuten'],
+  gemini:['Gemini','Kostenloser Schlüssel von Google. Trägt direkt hier in der App ein, auch per Foto, sofort. Auf Wunsch auch per Sprache in der Gemini-App.','ca. 5 Minuten'],
+  both:['Beide','Claude ist die Haupt-KI. Gemini springt ein, wenn Claude ausgelastet ist, und liest Packungsfotos.','ca. 15 Minuten'],
+  none:['Keine','Alles von Hand: suchen, scannen, Rezepte. Die KI-Knöpfe verschwinden. Lässt sich jederzeit ändern.','sofort fertig']};
 const clGet=()=>{try{return JSON.parse(localStorage.getItem('et-cl')||'{}')}catch(e){return {}}};
-const clPut=d=>{try{localStorage.setItem('et-cl',JSON.stringify(d))}catch(e){}};
 const clOk=()=>!!(S.data&&S.data.claudeOk);
 const clBase=()=>location.origin+location.pathname.replace(/[^/]*$/,'');
-function clIsDone(k){return clOk()||!!clGet()[k];}
-function clCount(){return CL_STEPS.filter(s=>clIsDone(s.k)).length;}
+const aiDoneMap=()=>(S.data&&S.data.settings&&S.data.settings.aiDone)||{};
+/* Gewählter Weg; ohne Wahl: aus dem bisherigen Stand ableiten (Claude schon eingerichtet → claude), sonst '' = noch fragen */
+function aiPlan(){
+  const st=S.data&&S.data.settings||{};if(st.aiPlan)return st.aiPlan;
+  if(S.data&&S.data.isOwner)return S.data.aiKey?(aiMain()==='gemini'?(aiFallback()?'both':'gemini'):'both'):'claude';
+  if(clOk())return 'claude';
+  return '';
+}
+function aiSteps(plan){plan=plan===undefined?aiPlan():plan;return plan==='claude'?CL_STEPS:plan==='gemini'?GM_STEPS:plan==='both'?CL_STEPS.concat(GM_STEPS):[];}
+function clIsDone(k){
+  if(k==='test')return clOk();
+  if(k==='gins')return !!(S.data&&S.data.aiKey);
+  if(['app','files','conn','sk1'].includes(k)&&clOk())return true;
+  return !!aiDoneMap()[k];
+}
+function clCount(){return aiSteps().filter(s=>clIsDone(s.k)).length;}
+const aiAllDone=()=>{const s=aiSteps();return !!s.length&&s.every(x=>clIsDone(x.k));};
+function aiDoneSet(k,v){
+  const s=JSON.parse(JSON.stringify(S.data.settings));s.aiDone=Object.assign({},s.aiDone||{});if(v)s.aiDone[k]=true;else delete s.aiDone[k];
+  commit('saveSettings',[s]);refreshCl();
+}
+/* einmalig: Häkchen aus der alten Checkliste (nur auf diesem Gerät gespeichert) übernehmen */
+function clMigrate(){
+  if(!S.data||!S.data.settings||S.data.settings.aiDone)return;const o=clGet(),ks=Object.keys(o).filter(k=>o[k]);if(!ks.length)return;
+  const s=JSON.parse(JSON.stringify(S.data.settings));s.aiDone={};ks.forEach(k=>s.aiDone[k]=true);commit('saveSettings',[s]);
+}
 function clPrompt(q){
   const n=S.data&&S.data.myName,hi=n?`Hallo, ich bin ${n}. `:'';
   const skill=(id,nm)=>`${hi}Bitte lege mir einen neuen Skill namens „${id}“ an. Ruf dazu diese Adresse ab: ${clBase()}skills/${id}.json – im Feld „dateien“ stehen alle Dateien des Skills mit Pfad (SKILL.md und references/…). Lege den Skill mit genau diesen Dateien an, ohne etwas zu ändern oder zu kürzen (auch den Kopf mit name und description). Geht nur eine Datei: nimm das Feld „inhalt“ als SKILL.md. Ich kenne mich damit nicht aus: Sag mir danach in einfachen, kurzen Worten, worauf ich tippen muss, damit der Skill „${nm}“ gespeichert ist.`;
@@ -3782,52 +3925,142 @@ function clPrompt(q){
   const d=new Date().toLocaleDateString('de-DE');
   return `${hi}Ich richte gerade mein Ernährungstagebuch ein. Erklär mir bitte zuerst in einem Satz: Gleich kann eine Frage nach Erlaubnis kommen, dann soll ich „Immer erlauben“ (Always allow) tippen, damit du nicht jedes Mal fragst. Dann mach den Test: Such in Google Drive meine Tabelle, deren Name mit „Ernährungstagebuch“ beginnt (auch unter „Geteilt mit mir“; Dateien mit „Backup“ oder „Vorlage“ im Namen ignorieren). Lies den Tab Status und sag mir kurz, wie viel ich heute schon gegessen habe. Schreib danach in derselben Tabelle in den Tab Anweisungen in Zelle C1 genau: Claude verbunden am ${d}. Sag mir zum Schluss, dass alles geklappt hat und ich zurück in die App gehen kann.`;
 }
+
+/* ---------- Gemini-Skill: Baukasten laden, Name + Tabelle einsetzen, Zip im Browser packen ---------- */
+let GSK=null;
+function gSkillTpl(){return GSK?Promise.resolve(GSK):fetch(clBase()+'skills/gemini.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Skill nicht gefunden ('+r.status+').');return r.json();}).then(j=>(GSK=j));}
+function gSkillFill(t){
+  const n=(S.data&&S.data.myName)||'',id=S.data&&S.data.sheetId;
+  const v={WER:n||t.neutral.WER,NAME:n||t.neutral.NAME,TABELLE:id?'Tabelle: Spreadsheet-ID '+id+' (Locale de_DE).':t.neutral.TABELLE};
+  const out={};Object.keys(t.dateien).forEach(f=>{let c=t.dateien[f];Object.keys(v).forEach(k=>{c=c.split('{{'+k+'}}').join(v[k]);});out[f]=c;});return out;
+}
+const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC_T[(c^b[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+/* Zip ohne Komprimierung (reicht für ein paar Textdateien), Dateinamen in UTF-8 */
+function makeZip(files){
+  const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  const u16=n=>[n&255,(n>>>8)&255],u32=n=>[n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];
+  Object.keys(files).forEach(name=>{
+    const nm=enc.encode(name),data=enc.encode(files[name]),crc=crc32(data);
+    const head=[].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(data.length),u32(data.length),u16(nm.length),u16(0));
+    parts.push(new Uint8Array(head),nm,data);
+    cen.push(new Uint8Array([].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(data.length),u32(data.length),u16(nm.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off))),nm);
+    off+=head.length+nm.length+data.length;
+  });
+  const cs=cen.reduce((a,x)=>a+x.length,0),n=Object.keys(files).length;
+  return new Blob(parts.concat(cen,[new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(n),u16(n),u32(cs),u32(off),u16(0)))]),{type:'application/zip'});
+}
+async function gSkillDownload(btn){
+  if(btn){btn.disabled=true;btn.textContent='Wird gebaut …';}
+  try{
+    const t=await gSkillTpl(),blob=makeZip(gSkillFill(t)),fn='ernaehrungstagebuch.zip';
+    let shared=false;
+    if(IS_IOS&&navigator.canShare){try{const f=new File([blob],fn,{type:'application/zip'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});shared=true;}}catch(e){if(e&&e.name==='AbortError')shared=true;}}
+    if(!shared){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove();},4000);}
+    const s=JSON.parse(JSON.stringify(S.data.settings));s.gSkillGot=t.v;commit('saveSettings',[s]);
+    toast(IS_IOS?'Skill bereit. Jetzt in Gemini hochladen.':'Skill heruntergeladen (Downloads). Jetzt in Gemini hochladen.');
+  }catch(e){toast('Skill konnte nicht gebaut werden: '+(e.message||e),true);}
+  if(btn){btn.disabled=false;btn.textContent='Skill herunterladen';}
+  refreshCl();
+}
+/* Neue Skill-Version: wer den Gemini-Skill eingerichtet hat (gapp) und eine ältere Version eingespielt hat */
+const gSkillNew=()=>!!(GSK&&aiDoneMap().gapp&&(S.data.settings.gSkillIn||'')!==GSK.v);
+function gSkillUpdHtml(){
+  if(!gSkillNew())return '';const got=S.data.settings.gSkillGot===GSK.v;
+  return `<div class="gsupd"><b>✨ Neuer Gemini-Skill da</b><ol class="aisteps"><li><button class="pbtn" data-act="gsDown">Skill herunterladen</button>${got?' ✓':''}</li>
+    <li>In Gemini: Einstellungen → <b>Skills</b> → beim Skill „ernaehrungstagebuch“ auf <b>⋮</b> → <b>Skill ersetzen</b> → die neue Datei wählen. <a class="linkbtn" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini öffnen</a></li></ol>
+    <button class="btn ghost" data-act="gsIn">✓ Erledigt, ist in Gemini</button></div>`;
+}
+
+/* ---------- Ansicht ---------- */
+function aiChooseHtml(){
+  const cur=(S.data.settings||{}).aiPlan||'';
+  return `<p class="sub" style="margin-top:0">Eine KI kann für dich eintragen, Werte nachschlagen und Rezepte ausrechnen. Die App selbst (suchen, scannen, Rezepte) geht immer, auch ohne KI.</p>
+  <div class="aiplans">${Object.keys(AI_PLANS).map(p=>{const [t,d,z]=AI_PLANS[p];return `<button class="aiplan ${cur===p?'on':''}" data-act="aiPlanSet" data-v="${p}"><b>${t}</b><span>${d}</span><small>${z}</small></button>`;}).join('')}</div>`;
+}
+function clStepHtml(s,i){
+  const dn=clIsDone(s.k);
+  let acts='';
+  if(s.ins)acts=S.data.aiKey?'':`<label class="f" style="margin:6px 0 8px"><span>Dein Schlüssel</span><input class="in-t" id="aiKey" autocomplete="off" placeholder="AQ.… oder AIza…" spellcheck="false"></label><button class="pbtn" data-act="aiKeySave">Speichern</button>`;
+  else if(s.k==='gapp')acts=`<button class="pbtn" data-act="gsDown">Skill herunterladen</button><a class="pbtn" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini öffnen</a><a class="linkbtn" href="${STORE_GEMINI}" target="_blank" rel="noopener">Gemini-App installieren</a>`;
+  else if(s.href)acts=`<a class="pbtn" href="${s.href}" target="_blank" rel="noopener">${s.b}</a>`;
+  else if(s.q)acts=`<button class="pbtn" data-act="clGo" data-k="${s.k}" data-q="${s.q}">${s.b}</button>`;
+  else if(s.act)acts=dn?'':s.k==='gtest'&&!S.data.aiKey?'<span class="small muted">Erst den Schlüssel einfügen.</span>':`<button class="pbtn" data-act="${s.act}">${s.b}</button>`;
+  const done=s.auto?(dn?'<span class="cl-auto">✓ erledigt</span>':'<span class="cl-auto">hakt sich von selbst ab</span>')
+    :dn?`<button class="linkbtn cl-undo" data-act="clTick" data-k="${s.k}">Doch nicht erledigt</button>`:`<button class="cl-ok" data-act="clTick" data-k="${s.k}">✓ Erledigt</button>`;
+  return `<li class="${dn?'done':''}${s.opt?' opt':''}"><span class="cl-ck" aria-hidden="true">${dn?'✓':s.opt?'+':i+1}</span>
+    <div class="cl-b"><b>${s.t}${s.opt?' <small class="muted">(optional)</small>':''}</b>${s.d?`<div class="cl-d">${s.d}</div>`:''}
+      ${s.ins&&S.data.aiKey?'<p class="small"><b>✓ Schlüssel gespeichert.</b></p>':''}
+      <div class="cl-acts">${acts}</div><div class="cl-fin">${done}</div></div></li>`;
+}
 function clHtml(){
-  const ok=clOk(),c=clCount(),base=clBase();
-  return `<p class="sub" style="margin-top:0">${ok?'<b>Fertig. Claude ist eingerichtet.</b> Ab jetzt einfach in Claude schreiben oder sprechen, z. B. „Trag ein: ein Brötchen mit Käse“.':'Damit Claude für dich eintragen, nachrechnen und Rezepte vorschlagen kann. Dauert etwa 10 Minuten. Jeder Knopf öffnet direkt die richtige Stelle, du musst nur noch tippen und zustimmen.'}</p>
-  <div class="clbar"><i style="width:${Math.round(c/CL_STEPS.length*100)}%"></i></div><div class="small muted" style="margin:4px 0 10px">${c} von ${CL_STEPS.length} erledigt</div>
-  <ol class="cl">${CL_STEPS.map((s,i)=>{const dn=clIsDone(s.k);return `<li class="${dn?'done':''}">
-    <button class="cl-ck" data-act="clTick" data-k="${s.k}" ${s.k==='test'||ok?'disabled':''} aria-label="${dn?'Nicht erledigt':'Erledigt'}">${dn?'✓':i+1}</button>
-    <div class="cl-b"><b>${s.t}</b><p>${s.d}</p>
-      ${s.href?`<a class="pbtn" href="${s.href}" target="_blank" rel="noopener" data-act="clGo" data-k="${s.k}">${s.b}</a>`:`<button class="pbtn" data-act="clGo" data-k="${s.k}" data-q="${s.q}">${s.b}</button>`}</div></li>`}).join('')}</ol>
-  <details class="clb"><summary>Klappt ein Skill nicht?</summary><p class="small">Dann am PC <b>claude.ai/customize/skills</b> öffnen, auf <b>+</b> bzw. <b>Skill hochladen</b> tippen und diese Datei wählen (nicht entpacken):<br>
-    <a href="${base}skills/ernaehrungstagebuch.zip" download>ernaehrungstagebuch.zip</a></p></details>`;
+  const plan=aiPlan();
+  if(!plan||S.aiChoose)return aiChooseHtml();
+  if(plan==='none')return `<p class="sub" style="margin-top:0"><b>Keine KI.</b> Alles läuft von Hand: suchen, scannen, Rezepte.</p><button class="btn ghost" data-act="aiChoose">Doch eine KI nutzen</button>`;
+  const st=aiSteps(),c=clCount(),all=aiAllDone(),gm=plan==='gemini'||plan==='both';
+  let n=0;const li=s=>clStepHtml(s,n++);
+  const grp=(h,arr)=>`${plan==='both'?`<div class="rfh">${h}</div>`:''}<ol class="cl">${arr.map(li).join('')}</ol>`;
+  return `<div class="aiplanh"><span>Gewählt: <b>${AI_PLANS[plan][0]}</b></span><button class="linkbtn" data-act="aiChoose">ändern</button></div>
+  ${all?`<p class="sub"><b>Fertig, die KI ist eingerichtet.</b> ${plan==='gemini'?'Im Plus-Menü „✨ Mit KI eintragen“ oder einfach suchen: Was die Suche nicht findet, regelt die KI.':'Ab jetzt einfach in Claude schreiben oder sprechen, z. B. „Trag ein: ein Brötchen mit Käse“.'}</p>`:`<p class="sub">Jeder Knopf öffnet direkt die richtige Stelle. Wenn ein Schritt erledigt ist, tippe auf <b>✓ Erledigt</b>.</p>`}
+  <div class="clbar"><i style="width:${st.length?Math.round(c/st.length*100):0}%"></i></div><div class="small muted" style="margin:4px 0 10px">${c} von ${st.length} erledigt</div>
+  ${gSkillUpdHtml()}
+  ${plan==='both'?grp('Claude',CL_STEPS)+grp('Gemini',GM_STEPS):grp('',st)}
+  ${gm?`<div class="rfh">Gemini-App (optional)</div><ol class="cl">${clStepHtml(GM_APP,0)}</ol>`:''}
+  ${plan!=='gemini'?`<details class="clb"><summary>Klappt der Claude-Skill nicht?</summary><p class="small">Dann am PC <b>claude.ai/customize/skills</b> öffnen, auf <b>+</b> bzw. <b>Skill hochladen</b> tippen und diese Datei wählen (nicht entpacken):<br>
+    <a href="${clBase()}skills/ernaehrungstagebuch.zip" download>ernaehrungstagebuch.zip</a></p></details>`:''}`;
 }
 function openClaudeSetup(){
   try{localStorage.removeItem('et-cl-open')}catch(e){}
-  openSheet(`<h2>Claude einrichten</h2><div id="clBox">${clHtml()}</div>`);
+  S.aiChoose=false;openSheet(`<h2>KI einrichten</h2><div id="clBox">${clHtml()}</div>`);
+  gSkillTpl().then(()=>{if(gSkillNew())refreshCl();}).catch(()=>{});
 }
-function refreshCl(){const b=$('#clBox');if(b)b.innerHTML=clHtml();const s=document.querySelector('[data-sec=cl] .sec-b');if(s)s.innerHTML=clHtml();
-  const sm=document.querySelector('[data-sec=cl] summary small');if(sm)sm.textContent=clSub();}
-const clSub=()=>clOk()?'Eingerichtet ✓':clCount()+' von '+CL_STEPS.length+' erledigt';
-/* dezenter Hinweis auf „Heute“ für weitere Personen, bis Claude eingerichtet ist */
+function refreshCl(){const b=$('#clBox');if(b)b.innerHTML=clHtml();const sm=document.querySelector('[data-sec=cl] summary small');if(sm)sm.textContent=clSub();}
+const clSub=()=>{const p=aiPlan();if(!p)return 'noch nicht gewählt';if(p==='none')return 'keine KI';return AI_PLANS[p][0]+' · '+(aiAllDone()?'eingerichtet ✓':clCount()+' von '+aiSteps().length);};
+/* kurzer Eintrag in den Einstellungen: öffnet das Fenster „KI einrichten“ */
+function clSecHtml(){return `<p class="small muted" style="margin-top:0">${esc(clSub())}</p><button class="btn ghost" data-act="clOpen">KI einrichten öffnen</button>`;}
+/* dezenter Hinweis auf „Heute“ für weitere Personen, bis die KI eingerichtet ist (oder „keine“ gewählt) */
 function clBanner(){
-  if(!S.data||S.data.isOwner||clOk())return '';
+  if(!S.data||S.data.isOwner)return '';
+  const p=aiPlan(),upd=GSK&&gSkillNew();
+  if(!upd&&(p==='none'||aiAllDone()))return '';
   let hide='';try{hide=localStorage.getItem('et-cl-hide')||''}catch(e){}
-  if(hide===today())return '';
-  return `<div class="clban"><button class="clban-m" data-act="clOpen">${ICON.claude}<span><b>Claude einrichten</b> · ${clCount()} von ${CL_STEPS.length}</span></button><button class="clban-x" data-act="clHide" aria-label="Heute ausblenden">×</button></div>`;
+  if(hide===today()&&!upd)return '';
+  return `<div class="clban"><button class="clban-m" data-act="clOpen">${ICON.claude}<span><b>${upd?'Neuer Gemini-Skill da':'KI einrichten'}</b>${upd?'':' · '+(p?clCount()+' von '+aiSteps().length:'welche KI?')}</span></button><button class="clban-x" data-act="clHide" aria-label="Heute ausblenden">×</button></div>`;
 }
-/* nach dem Verbindungslink oder beim ersten Start einer weiteren Person einmal automatisch öffnen */
+/* nach dem Verbindungslink bzw. beim ersten Start einer weiteren Person einmal automatisch öffnen */
 function clAutoOpen(){
-  if(!S.data||S.data.isOwner||clOk()||S.clChecked)return;S.clChecked=true;
+  if(!S.data||S.clChecked)return;S.clChecked=true;clMigrate();
+  gSkillTpl().then(()=>{if(gSkillNew()&&S.view==='heute')render();}).catch(()=>{});
+  if(S.data.isOwner||aiAllDone()||aiPlan()==='none')return;
   let o=null;try{o=localStorage.getItem('et-cl-open')}catch(e){}
-  if(o==='1')setTimeout(()=>{if(!$('#sheet.open'))openClaudeSetup();},900);
+  if(o==='1')setTimeout(()=>{if(!$('#sheet.on'))openClaudeSetup();},900);
+}
+function aiPlanSet(p){
+  const s=JSON.parse(JSON.stringify(S.data.settings));s.aiPlan=p;
+  s.aiMain=p==='gemini'?'gemini':p==='none'?'none':'claude';s.aiFallback=p==='both';
+  commit('saveSettings',[s]);S.aiChoose=false;refreshCl();if(typeof aiRefresh==='function')aiRefresh();render();
+  toast(p==='none'?'Keine KI. Lässt sich unter Zahnrad → KI einrichten jederzeit ändern.':AI_PLANS[p][0]+' gewählt. Jetzt Schritt für Schritt einrichten.');
 }
 document.addEventListener('click',ev=>{
   const el=ev.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
   if(a==='clOpen'){openClaudeSetup();return;}
   if(a==='clHide'){try{localStorage.setItem('et-cl-hide',today())}catch(e){}render();return;}
-  if(a==='clTick'){const d=clGet();d[el.dataset.k]=!d[el.dataset.k];clPut(d);refreshCl();return;}
+  if(a==='clTick'){aiDoneSet(el.dataset.k,!clIsDone(el.dataset.k));vibe(8);return;}
+  if(a==='aiChoose'){S.aiChoose=true;refreshCl();return;}
+  if(a==='aiPlanSet'){aiPlanSet(el.dataset.v);return;}
+  if(a==='gsDown'){gSkillDownload(el);return;}
+  if(a==='gsIn'){const s=JSON.parse(JSON.stringify(S.data.settings));s.gSkillIn=GSK&&GSK.v;commit('saveSettings',[s]);refreshCl();render();toast('Gemini-Skill ist aktuell ✓');return;}
+  if(a==='gmPing'){el.disabled=true;el.textContent='Gemini wird gefragt …';
+    callT(60000,'aiPing').then(r=>{if(r.ok||r.limit){aiDoneSet('gtest',true);toast(r.ok?'Gemini antwortet ✓':r.msg);}else{el.disabled=false;el.textContent='Test starten';toast('Test hat nicht geklappt: '+(r.msg||'keine Antwort')+' Schlüssel prüfen und nochmal.',true);}})
+      .catch(e=>{el.disabled=false;el.textContent='Test starten';toast(e.message||String(e),true);});return;}
   if(a==='clGo'){
-    const d=clGet();
-    if(el.dataset.q){ev.preventDefault();const u='https://claude.ai/new?q='+encodeURIComponent(clPrompt(el.dataset.q));
-      /* Skills lassen sich nur auf der Webseite anlegen: bewusst im Browser öffnen, nicht in der App */
-      if(CL_STEPS.find(s=>s.k===el.dataset.k&&s.web))window.__open(u,'_blank','noopener');else window.open(u,'_blank','noopener');}
-    if(el.dataset.k!=='test'){d[el.dataset.k]=true;clPut(d);setTimeout(refreshCl,400);}
+    ev.preventDefault();const u='https://claude.ai/new?q='+encodeURIComponent(clPrompt(el.dataset.q));
+    /* Skills lassen sich nur auf der Webseite anlegen: bewusst im Browser öffnen, nicht in der App */
+    if(CL_STEPS.find(s=>s.k===el.dataset.k&&s.web))window.__open(u,'_blank','noopener');else window.open(u,'_blank','noopener');
     return;}
 });
-/* zurück in der App: neu laden, damit der Test-Haken erscheint */
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&LIVE&&S.data&&!clOk()&&clGet().sk1&&typeof resync==='function')setTimeout(()=>{try{resync().then(()=>{refreshCl();if(clOk())toast('Claude ist eingerichtet ✓');})}catch(e){}},600);});
+/* zurück in der App: neu laden, damit der Claude-Test-Haken erscheint */
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&LIVE&&S.data&&!clOk()&&(aiPlan()==='claude'||aiPlan()==='both')&&typeof resync==='function')setTimeout(()=>{try{resync().then(()=>{refreshCl();if(clOk())toast('Claude ist eingerichtet ✓');})}catch(e){}},600);});
 /* ================= Rezepte an andere schicken (v18, Script ab 19) =================
    Teilen-Fenster: oben „Direkt schicken“ an Personen, die an deinem Script hängen,
    darunter WhatsApp & Co. mit Übernahme-Link (#rezept=ID). Ohne KI: das Script kopiert Tabelle → Tabelle. */
@@ -4277,15 +4510,17 @@ function geminiReset(){try{const now=new Date(),la=new Date(now.toLocaleString('
   const r=new Date(now.getTime()+ms);return (r.toDateString()===now.toDateString()?'heute':'morgen')+' ab ca. '+String(r.getHours()).padStart(2,'0')+':00 Uhr';}catch(e){return 'morgen';}}
 function aiSetHtml(){
   const m=aiMain();
+  if(m==='none')return `<p class="sub" style="margin-top:0"><b>Keine KI gewählt.</b> Alles läuft von Hand.</p><button class="btn ghost" data-act="clOpen">KI einrichten</button>`;
   return `<p class="sub" style="margin-top:0">Wer soll Freitext und Fotos eintragen? Die App selbst (suchen, scannen, Rezepte) geht immer, auch ganz ohne KI.</p>
     <div class="seg2"><button class="${m==='claude'?'on':''}" data-act="aiMainSet" data-v="claude">Claude</button><button class="${m==='gemini'?'on':''}" data-act="aiMainSet" data-v="gemini">Gemini</button></div>
-    ${m==='gemini'?geminiKeyHtml():'<p class="small muted">Claude läuft in der Claude-App mit Skill und deiner Tabelle (siehe „Claude einrichten“). Was die KI erledigen soll, wartet unter „Wartet auf KI“.</p>'}
+    ${m==='gemini'?geminiKeyHtml():'<p class="small muted">Claude läuft in der Claude-App mit Skill und deiner Tabelle (siehe „KI einrichten“). Was die KI erledigen soll, wartet unter „Wartet auf KI“.</p>'}
     <label class="sw"><div><b>${m==='claude'?'Gemini':'Claude'} als Ausweich</b><span>${m==='claude'?'Ist Claude ausgelastet, kannst du den Eingang mit Gemini abarbeiten (braucht einen Gemini-Schlüssel).':'Ist Gemini ausgelastet, fragt die App, ob es an Claude gehen soll (Claude muss eingerichtet sein).'}</span></div><span class="tg"><input type="checkbox" data-ai-fb="1" ${aiFallback()?'checked':''}><i></i></span></label>
     ${m==='claude'?`<div class="rfh" style="margin-top:14px">Gemini-Schlüssel (optional)</div><p class="small muted" style="margin:0 0 4px">Lohnt sich auch mit Claude: Packungsfotos und Strichcode-Fotos werden damit sofort gelesen. Nötig, wenn Gemini als Ausweich einspringen soll.</p>${geminiKeyHtml()}`:''}`;
 }
 function geminiKeyHtml(){
   if(S.data.aiKey)return `<p class="small" style="margin:10px 0 6px"><b>✓ Gemini-Schlüssel eingerichtet.</b> Ist dein Tageskontingent aufgebraucht, fragt die App, was passieren soll.</p>
-    <button class="btn ghost" data-act="aiKeyDel">Schlüssel entfernen</button>`;
+    <div class="rfh" style="margin-top:12px">Gemini-App (für Gemini Live)</div><p class="small muted" style="margin:0 0 6px">Den Skill brauchst du nur, wenn du auch in der Gemini-App eintragen willst. Die Datei ist auf deine Tabelle eingestellt.</p><button class="btn ghost" data-act="gsDown">Gemini-Skill herunterladen</button> <button class="linkbtn" data-act="clOpen">So spielst du ihn ein</button>
+    <button class="btn ghost" data-act="aiKeyDel" style="margin-top:10px">Schlüssel entfernen</button>`;
   return `<p class="small" style="margin:10px 0 6px">Für Gemini brauchst du einen eigenen, kostenlosen Schlüssel von Google (etwa 2 Minuten):</p>
     <ol class="aisteps"><li>Unten auf <b>Schlüssel bei Google holen</b> tippen und mit deinem Google-Konto anmelden.</li><li>Dort <b>API-Schlüssel erstellen</b> (englisch: <i>Create API key</i>) tippen und den Schlüssel kopieren.</li><li>Hier einfügen und speichern.</li></ol>
     <a class="btn ghost" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Schlüssel bei Google holen</a>
@@ -4306,7 +4541,7 @@ function aiHtml(){
   return `<button class="back" data-act="addback">${ICON.back}Zurück</button><h2>${rec?'Rezept mit KI anlegen':'Mit KI eintragen'}</h2>
     <p class="sub">${rec?'Zutaten mit Mengen und Portionen hinschreiben, oder ein Foto vom Rezept. Du siehst erst eine Vorschau, dann speicherst du.':'Schreib einfach, was du gegessen hast, gern mit Mengen. Oder wähl ein Foto. Die KI sucht zuerst in deinen Lebensmitteln und Rezepten.'}</p>
     <label class="f"><span>${rec?'Rezept':'Was hast du gegessen?'}</span><textarea class="in-t" id="aiText" rows="${rec?5:3}" placeholder="${rec?'z. B. Chili, 6 Portionen: 500 g Rinderhack, 2 Dosen Kidneybohnen, 1 Dose Mais, 2 Paprika, 1 Zwiebel':'z. B. 2 Scheiben Vollkornbrot mit Butter und Gouda, 1 Kaffee mit Milch'}">${esc(A.aiText!==undefined?A.aiText:A.q)}</textarea></label>
-    ${P?`<div class="ph-prev" style="background-image:url('${P}');height:160px"></div><button class="linkbtn" data-act="aiImgDel">Foto entfernen</button>`:`<label class="ph-pick" style="padding:12px">${ICON.camera}<span>Foto dazu (optional)</span><input type="file" accept="image/*" id="aiFile" hidden></label>`}
+    ${P?`<div class="ph-prev" style="background-image:url('${P}');height:160px"></div><button class="linkbtn" data-act="aiImgDel">Foto entfernen</button>`:picBtns('aiFile','Foto dazu (optional)',true)}
     ${rec?`<label class="sw" style="margin-top:6px"><div><b>Gleich 1 Portion eintragen</b><span>Nach dem Speichern als gegessen ins Tagebuch</span></div><span class="tg"><input type="checkbox" id="aiEat" ${A.aiEat?'checked':''}><i></i></span></label>`:''}
     ${mealPick(A.meal)}${whenFields(A.date,A.time,'ai')}
     <button class="btn" data-act="aiGo" id="aiGo">${rec?'✨ Rezept erstellen':'✨ Eintragen lassen'}</button>`;
@@ -4342,13 +4577,13 @@ document.addEventListener('click',ev=>{
   const el=ev.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
   if(a==='aiKeySave'){const k2=val('aiKey').trim();if(!k2){toast('Bitte den Schlüssel einfügen.',true);return;}
     el.disabled=true;el.textContent='Wird geprüft …';
-    callT(60000,'setGeminiKey',k2).then(r=>{S.data.aiKey=r.aiKey;aiRefresh();vibe();toast(r.warn?'Gespeichert, aber der Test hat nicht geklappt: '+r.warn+' Probier „Mit KI eintragen“ einfach aus.':'Gespeichert. „Mit KI eintragen“ ist jetzt im Plus-Menü.',!!r.warn);const b=document.querySelector('[data-sec=ai] .sec-b');if(b)b.innerHTML=aiSetHtml();const sm=document.querySelector('[data-sec=ai] summary small');if(sm)sm.textContent=aiSub();})
+    callT(60000,'setGeminiKey',k2).then(r=>{S.data.aiKey=r.aiKey;aiRefresh();if(typeof refreshCl==='function')refreshCl();vibe();toast(r.warn?'Gespeichert, aber der Test hat nicht geklappt: '+r.warn+' Probier „Mit KI eintragen“ einfach aus.':'Gespeichert. „Mit KI eintragen“ ist jetzt im Plus-Menü.',!!r.warn);const b=document.querySelector('[data-sec=ai] .sec-b');if(b)b.innerHTML=aiSetHtml();const sm=document.querySelector('[data-sec=ai] summary small');if(sm)sm.textContent=aiSub();})
       .catch(e=>{el.disabled=false;el.textContent='Speichern';toast(e.message||String(e),true);});return;}
   if(a==='aiKeyDel'){call('setGeminiKey','').then(r=>{S.data.aiKey=r.aiKey;aiRefresh();toast('Schlüssel entfernt.');const b=document.querySelector('[data-sec=ai] .sec-b');if(b)b.innerHTML=aiSetHtml();const sm=document.querySelector('[data-sec=ai] summary small');if(sm)sm.textContent=aiSub();}).catch(e=>toast(e.message,true));return;}
   if(a==='aiGo'){aiGo(el);return;}
   if(a==='aiImgDel'){S.add.aiText=val('aiText');S.add.aiImg=null;openSheet(aiHtml());return;}
 });
-document.addEventListener('change',ev=>{const t=ev.target;if(t.id!=='aiFile'||!t.files||!t.files[0])return;
+document.addEventListener('change',ev=>{const t=ev.target;if(!picIs(t,'aiFile')||!t.files||!t.files[0])return;
   S.add.aiText=val('aiText');shrinkImage(t.files[0],1024,0.82).then(u=>{S.add.aiImg=u;openSheet(aiHtml());}).catch(()=>toast('Das Bild ließ sich nicht öffnen.',true));});
 
 document.addEventListener('click',ev=>{if(!ev.target.closest('#btnUndo'))return;const u=S.lastUndo;if(!u)return;setUndo(null);const t=$('#toast');t.className='toast';u.fn();vibe(12);});
@@ -4356,7 +4591,7 @@ document.addEventListener('input',ev=>{const t=ev.target;if(!t.dataset||!t.datas
 document.addEventListener('change',ev=>{const t=ev.target;if(!t.dataset||!t.dataset.optUndo)return;const s=JSON.parse(JSON.stringify(S.data.settings));s.undoSec=+t.value;commit('saveSettings',[s]);toast('Rückgängig wird '+t.value+' Sekunden angezeigt.');});
 
 /* Mit Gemini-Schlüssel: der runde Knopf neben dem Plus öffnet „Mit KI eintragen“ statt Claude */
-function renderAiBtn(){const c=$('#cbtn');if(!c||!S.data)return;const ai=geminiPrimary();
+function renderAiBtn(){const c=$('#cbtn');if(!c||!S.data)return;const ai=geminiPrimary();c.hidden=aiMain()==='none';
   if(ai&&c.dataset.ai!=='1'){c.dataset.ai='1';c.innerHTML='<span class="aistar">✨</span>';c.setAttribute('aria-label','Mit KI eintragen');c.title='Mit KI eintragen';c.removeAttribute('href');c.removeAttribute('target');c.setAttribute('role','button');}
   else if(!ai&&c.dataset.ai!=='0'){c.dataset.ai='0';c.innerHTML='<span class="aistar">✨</span>';c.setAttribute('aria-label','Mit KI eintragen (öffnet Claude)');c.title='Mit KI eintragen';c.href='https://claude.ai/new';c.target='_blank';c.removeAttribute('role');}}
 /* nach jeder Änderung an KI-Einstellung oder Schlüssel sofort umschalten */
@@ -4399,7 +4634,7 @@ document.addEventListener('click',ev=>{
 document.addEventListener('change',ev=>{const t=ev.target;if(!t.dataset||!t.dataset.aiFb)return;const s=JSON.parse(JSON.stringify(S.data.settings));s.aiFallback=t.checked;commit('saveSettings',[s]);
   const b=document.querySelector('[data-sec=ai] .sec-b');if(b)b.innerHTML=aiSetHtml();const sm=document.querySelector('[data-sec=ai] summary small');if(sm)sm.textContent=aiSub();});
 /* ---------- Barcode per Foto (iPhone: Safari kann keine Barcodes live lesen) ---------- */
-document.addEventListener('change',ev=>{const t=ev.target;if(t.id!=='eanFoto'||!t.files||!t.files[0])return;
+document.addEventListener('change',ev=>{const t=ev.target;if(!picIs(t,'eanFoto')||!t.files||!t.files[0])return;
   toast('✨ KI liest die Nummer …');shrinkImage(t.files[0],1200,0.85).then(u=>{const m=u.match(/^data:([^;]+);base64,(.*)$/);return callT(70000,'aiBarcode',{mime:m[1],b64:m[2]});})
     .then(r=>{if(r.limit){toast('Die KI ist ausgelastet, wieder '+geminiReset()+'. Bitte die Nummer eintippen.',true);return;}const i=$('#eanIn');if(i)i.value=r.ean;lookupEan(r.ean);})
     .catch(e=>toast(e.message||String(e),true));});
@@ -4503,7 +4738,7 @@ async function aiLabelRead(file,hint){
 }
 document.addEventListener('change',async ev=>{
   const t=ev.target;if(!t.files||!t.files[0])return;
-  if(t.id==='lblFile'){const f=t.files[0];t.value='';
+  if(picIs(t,'lblFile')){const f=t.files[0];t.value='';
     try{const food=await aiLabelRead(f,val('mWhat'));if(!food)return;const A=S.add;
       A.food=food;A.scanNew='label';A.portion=food[9]?portLbl(1,food[8]):'';A.portN=1;A.uf=null;A.g=food[9]||100;A.step='food';drawAdd();
       toast('Abgelesen: '+food[0]+' · '+k(food[2])+' kcal/100 g. Menge wählen, dann wird es auch in deinen Lebensmitteln gespeichert.');}
@@ -5111,7 +5346,7 @@ function trDevHtml(){
     <div class="rfh">Foto</div>
     ${!D.imgUrl&&D.cat&&catImg(catOf(D.cat))?`<div class="tdcat">${catThumb(catImg(catOf(D.cat)))}<small>Abbildung aus dem Katalog · ${CAT_CREDIT}<br>Ein eigenes Foto ersetzt sie.</small></div>`:''}
     ${D.imgUrl?`<div class="ph-prev" style="background-image:url('${D.imgUrl}');height:150px"></div><button class="linkbtn" data-act="tdImgDel">Foto entfernen</button>`
-      :`<label class="ph-pick" style="padding:12px">${ICON.camera}<span>Foto aufnehmen oder auswählen (optional)</span><input type="file" accept="image/*" id="tdFile" hidden></label>`}
+      :picBtns('tdFile','Foto (optional)',true)}
     <button class="btn" data-act="tdSave" style="margin-top:12px">${D.id?'Speichern':'Anlegen und hinzufügen'}</button>
     ${D.id?`<button class="linkbtn" style="color:var(--bad);display:block;margin:10px auto 0" data-act="tdDel">Gerät für alle löschen</button>`:''}`;
 }
@@ -5266,7 +5501,7 @@ document.addEventListener('change',ev=>{
   if(t.dataset&&t.dataset.trname!==undefined){const p=TRD().plans[+t.dataset.trname],nv=t.value.trim()||'Plan';TRS().ren=null;if(p&&p.name!==nv){p.name=nv;trSavePlans();}render();return;}
   if(t.dataset&&t.dataset.trnote){const [pi,xi]=t.dataset.trnote.split('|').map(Number),it=TRD().plans[pi]&&TRD().plans[pi].items[xi];if(!it)return;const nv=t.value.trim();
     if((it.note||'')!==nv){if(nv)it.note=nv;else delete it.note;trSavePlans();const el=$('#trSave');if(el)el.textContent='✓ Notiz gespeichert';}return;}
-  if(t.id==='tdFile'&&t.files&&t.files[0]){tdRead();shrinkImage(t.files[0],900,0.82).then(u=>{S.trDev.file=u;S.trDev.imgUrl=u;S.trDev.dropImg=false;openSheet(trDevHtml());}).catch(()=>toast('Das Bild ließ sich nicht öffnen.',true));}
+  if(picIs(t,'tdFile')&&t.files&&t.files[0]){tdRead();shrinkImage(t.files[0],900,0.82).then(u=>{S.trDev.file=u;S.trDev.imgUrl=u;S.trDev.dropImg=false;openSheet(trDevHtml());}).catch(()=>toast('Das Bild ließ sich nicht öffnen.',true));}
   if(t.dataset&&t.dataset.trOpt){const s=JSON.parse(JSON.stringify(S.data.settings)),o=Object.assign({},trOpt());const k2=t.dataset.trOpt;
     o[k2]=t.type==='checkbox'?t.checked:(k2==='step'||k2==='timerSec'?+t.value:t.value);s.training=o;commit('saveSettings',[s]);
     const b=document.querySelector('[data-sec=train] .sec-b');if(b)b.innerHTML=trSetHtml();}
@@ -5314,7 +5549,7 @@ function ytOpen(u,title){
    Fehlt das Gewicht für 1 Stück / 1 Portion, schätzt es die KI (Gemini-Schlüssel) und
    speichert es beim Lebensmittel; ohne Schlüssel trägt man es einmal selbst ein. */
 const UNIT_L={g:'g',ml:'ml',st:'Stück',po:'Portion'};
-const DRINK_END=/(saft|nektar|schorle|limonade|limo|(?<!ru)cola|bier|(?<!sch)wein|sekt|schaumwein|likör|schnaps|tee|wasser|milch|drink|smoothie|shake|kefir|kaffee|espresso|cappuccino|latte|macchiato|sirup|radler|eistee|ayran|brühe|bouillon|whisky|wodka|cider|getränk|zero|light)$/i;
+const DRINK_END=/(saft|nektar|schorle|limonade|limo|cola|bier|wein|sekt|schaumwein|likör|schnaps|tee|wasser|milch|drink|smoothie|shake|kefir|kaffee|espresso|cappuccino|latte|macchiato|sirup|radler|eistee|ayran|brühe|bouillon|whisky|wodka|cider|getränk|zero|light)$/i;
 /* Getränk? Am Kopf des Namens erkennen („Kaffee (Getränk) mit Milch“ ja, „Porridge mit Milch“ nein) */
 function isDrink(name,label){
   name=String(name||'');
@@ -5323,7 +5558,7 @@ function isDrink(name,label){
   if(/\(Getränk\)/i.test(name))return true;
   const head=name.split(/,| mit | im | in | aus | nach | \(| mind\.| ohne /)[0];
   const ws=head.split(/[\s/]+/).filter(Boolean);
-  return ws.some(w=>DRINK_END.test(w))&&!/^(zero|light)$/i.test(ws[0]||'');
+  return ws.some(w=>DRINK_END.test(w)&&!/(rucola|schwein)$/i.test(w))&&!/^(zero|light)$/i.test(ws[0]||'');   /* ohne Lookbehind: ältere iPhones (vor iOS 16.4) können das nicht */
 }
 const fdDrink=fd=>!!fd&&isDrink(fd[0],fd[8]);
 const gU=src=>src&&src.drink?'ml':'g';
@@ -5451,6 +5686,208 @@ document.addEventListener('input',ev=>{
   const ctx=t.id.slice(3),src=uSrc(ctx),g=parseFloat(String(t.value).replace(',','.'));
   if(g>0){src.w[src.u]=g;uNut(ctx);}
 });
+/* ================= 1.4: Getränke, Uhrzeit beim Nachtragen, Uhrzeit-Wähler =================
+ * Getränke = eigene „Mahlzeit“ für das, was über den Tag getrunken wird (Getränke zum Essen bleiben bei der Mahlzeit).
+ * Wasser steht immer mit 0 l da; ＋ 0,2 l / − ändern EINE Zeile „Wasser · 1,4 l“ (setAmount, im Queue zusammengefasst).
+ * Andere Getränke: ＋ = nochmal („2× 250 ml“), Schnell-Chips mit den häufigsten Getränken. */
+const W_STEP=200;
+/* ml aus einer Menge: „0,4 l“, „250 ml“, „1 Glas (200 ml)“, „3× 250 ml“ */
+function amtMl(a){
+  a=String(a||'');const m=a.match(/^(\d+)\s*×\s*(.+)$/),n=m?+m[1]:1,b=m?m[2]:a;
+  const x=b.match(/(\d+(?:[.,]\d+)?)\s*(l|ml)\b/i);if(!x)return 0;
+  const v=parseFloat(x[1].replace(',','.'));return n*(x[2].toLowerCase()==='l'?v*1000:v);
+}
+const isWater=e=>!!e&&/^wasser\b/i.test(e.name||'')&&!e.recipe&&(+e.kcal||0)<5&&amtMl(e.amount)>0;
+const isWaterMain=e=>isWater(e)&&/^\d+(?:,\d+)?\s*l$/i.test(String(e.amount).trim());
+const litTxt=ml=>String(Math.round(ml/100)/10).replace('.',',')+' l';
+const repOf=a=>{const m=String(a||'').match(/^(\d+)\s*×\s*(.+)$/);return m?{n:+m[1],base:m[2]}:{n:1,base:String(a||'')};};
+const dRef=e=>({row:e.row,date:e.date,name:e.name});
+function waterOf(d){
+  const its=d&&d.meals&&d.meals[DRINK_MEAL]?d.meals[DRINK_MEAL].items:[],w=its.filter(isWater);
+  return {ml:w.reduce((a,e)=>a+amtMl(e.amount),0),main:w.filter(isWaterMain).pop()||null};
+}
+const DROP_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3.2C9.3 7 6.5 10.3 6.5 13.8a5.5 5.5 0 0 0 11 0C17.5 10.3 14.7 7 12 3.2Z" fill="currentColor" opacity=".9"/></svg>';
+
+/* Häufigste Getränke der letzten 45 Tage (nur aus „Getränke“, Getränke zum Essen zählen nicht) */
+function drinkFavs(){
+  const from=addDays(today(),-45),cnt=new Map();
+  for(const r of S.data.diary){
+    const e=toEntry(r);if(e.meal!==DRINK_MEAL||e.date<from||e.recipe||isWater(e)||!e.name)continue;
+    const key=norm(e.name),o=cnt.get(key)||{n:0,e:null,r:null,last:''};o.n++;
+    if(!o.e||(e.date+e.time)>o.last){o.e=e;o.r=r;o.last=e.date+e.time;}cnt.set(key,o);
+  }
+  return [...cnt.values()].sort((a,b)=>b.n-a.n||b.last.localeCompare(a.last)).slice(0,4)
+    .map(o=>{const p=repOf(o.e.amount);return {name:o.e.name,amount:p.base,n:p.n,r:o.r};});
+}
+function drinkRepHtml(e){
+  const p=repOf(e.amount);
+  return `<span class="drep">${p.n>1?`<button data-act="drinkRep" data-row="${esc(String(e.row))}" data-d="-1" aria-label="Einmal weniger">−</button>`:''}<button data-act="drinkRep" data-row="${esc(String(e.row))}" data-d="1" aria-label="Nochmal">＋</button></span>`;
+}
+/* Karte „Getränke“ unter Heute */
+function drinksCard(d){
+  const m=DRINK_MEAL,md=d.meals[m],its=md?md.items:[],w=waterOf(d),other=its.filter(e=>!isWater(e));
+  const caf=MEALS.flatMap(x=>d.meals[x]?d.meals[x].items:[]).reduce((a,e)=>a+(+e.caffeine||0),0);
+  const kc=other.reduce((a,e)=>a+(+e.kcal||0),0);
+  let lid='';if(w.main){lid='i'+(itemSeq++);S.items[lid]={single:w.main,time:w.main.time};}
+  let h=`<div class="card meal drinks" data-meal="${m}" style="--mc:${MEAL_COLOR[m]}"><div class="meal-h"><span class="dot"></span><b>${m}</b>
+    <span class="sum">${kc>=1?`<strong class="num">${k(kc)}</strong> kcal`:''}${caf>0?`${kc>=1?'<br>':''}<span class="num caf">☕ ${k(caf)} mg Koffein</span>`:''}</span>
+    <button class="addmini" data-act="add" data-meal="${m}" aria-label="Getränk eintragen">+</button></div>
+    <div class="wline${w.ml?' has':''}"><span class="wdrop">${DROP_SVG}</span><button class="wlbl" ${lid?`data-act="item" data-id="${lid}"`:'tabindex="-1"'}><b>Wasser</b><span class="num">${litTxt(w.ml)}</span></button>
+      <button class="wbtn" data-act="water" data-d="-1" ${w.main?'':'disabled'} aria-label="0,2 l weniger">−</button><button class="wbtn plus" data-act="water" data-d="1" aria-label="0,2 l mehr">＋ 0,2 l</button></div>`;
+  if(other.length)h+='<div class="items">'+groupItems(other).map(x=>`<div class="drow">${itemRow(x)}${x.single?drinkRepHtml(x.single):''}</div>`).join('')+'</div>';
+  const fav=S.drinkFavs=drinkFavs();
+  if(fav.length)h+=`<div class="dchips">${fav.map((f,i)=>`<button class="dchip" data-act="drinkFav" data-i="${i}"><b>＋</b> ${esc(f.name.length>24?f.name.slice(0,23)+'…':f.name)}<small>${esc(f.amount)}</small></button>`).join('')}</div>`;
+  return h+'</div>';
+}
+function drinkTime(){return S.day===today()?nowHM():mealDefTime(S.day,DRINK_MEAL);}
+function waterStep(dir){
+  const w=waterOf(day(S.day));
+  if(dir>0){
+    if(!w.main)commit('addEntries',[[[S.day,drinkTime(),DRINK_MEAL,'Wasser','0,2 l',0,0,0,0,'',0,0,0,'nein',0,0]]]);
+    else commit('setAmount',[[dRef(w.main)],litTxt(amtMl(w.main.amount)+W_STEP),1]);
+  }else{
+    if(!w.main)return;const ml=amtMl(w.main.amount)-W_STEP;
+    if(ml<=0)commit('deleteRows',[[dRef(w.main)]]);else commit('setAmount',[[dRef(w.main)],litTxt(ml),1]);
+  }
+  vibe(8);
+}
+function drinkRep(e,dir){
+  const p=repOf(e.amount),nn=p.n+dir;if(nn<1)return;
+  commit('setAmount',[[dRef(e)],nn===1?p.base:nn+'× '+p.base,nn/p.n]);vibe(8);
+}
+function drinkFav(f){
+  const d=day(S.day),its=d.meals[DRINK_MEAL]?d.meals[DRINK_MEAL].items:[];
+  const ex=its.filter(e=>!e.recipe&&!isWater(e)&&norm(e.name)===norm(f.name)).pop();
+  if(ex){drinkRep(ex,1);toast(f.name+': '+(repOf(ex.amount).n+1)+'×');return;}
+  const row=f.r.slice(1,17);while(row.length<16)row.push('');
+  if(f.n>1)[5,6,7,8,10,11,12,14,15].forEach(i=>{const v=row[i];if(v!==''&&v!==null&&!isNaN(+v))row[i]=i===5?Math.round(+v/f.n):r1(+v/f.n);});
+  row[0]=S.day;row[1]=drinkTime();row[2]=DRINK_MEAL;row[4]=f.amount;
+  doneAdd(commit('addEntries',[[row]]),S.day,'Eingetragen: '+f.name);
+}
+
+/* ---------- Uhrzeit beim Nachtragen ---------- */
+const hmMin=s=>{const m=String(s||'').match(/^(\d{1,2}):(\d{2})/);return m?+m[1]*60+(+m[2]):null;};
+const minHm=n=>pad(Math.floor(((n%1440)+1440)%1440/60))+':'+pad(((n%60)+60)%60);
+/* Übliche Zeit einer Mahlzeit: Median der ersten Uhrzeit je Tag aus den letzten 30 Tagen (auf 5 Minuten gerundet) */
+function mealUsualTime(meal){
+  const from=addDays(today(),-30),by={};
+  for(const r of S.data.diary){const e=toEntry(r);if(e.meal!==meal||e.date<from||e.date>=today()||hmMin(e.time)===null)continue;if(!by[e.date]||e.time<by[e.date])by[e.date]=e.time;}
+  const ts=Object.values(by).map(hmMin).sort((a,b)=>a-b);
+  if(ts.length<3)return PLAN_TIME[meal]||'12:00';
+  return minHm(Math.round(ts[Math.floor(ts.length/2)]/5)*5);
+}
+/* Gemerkte Uhrzeiten je Tag + Mahlzeit (beim Nachtragen einmal ändern, gilt für alle weiteren Zutaten) */
+function tMem(){if(!S.tmem){try{S.tmem=JSON.parse(localStorage.getItem('et-tmem')||'{}')||{};}catch(e){S.tmem={};}}return S.tmem;}
+function tMemSet(date,meal,t){const m=tMem(),lim=addDays(today(),-7);m[date+'|'+meal]=t;Object.keys(m).forEach(key=>{if(key.slice(0,10)<lim)delete m[key];});try{localStorage.setItem('et-tmem',JSON.stringify(m));}catch(e){}}
+function mealDefTime(date,meal){
+  const mem=tMem()[date+'|'+meal];if(mem)return mem;
+  const d=day(date),md=d&&d.meals?d.meals[meal]:null,spread=meal===DRINK_MEAL||meal==='Snacks / Sonstiges';
+  if(md&&md.items.length&&!spread){const ts=md.items.map(e=>e.time).filter(x=>hmMin(x)!==null).sort();if(ts.length)return ts[ts.length-1];}
+  const now=nowHM();
+  if(date===today()&&(spread||meal===mealByTime(now)))return now;
+  return mealUsualTime(meal);
+}
+/* Beim Eintragen mit selbst gewählter Uhrzeit: für Tag + Mahlzeit merken (aufgerufen aus L.addEntries / L.repeatRows) */
+function tMemRows(rows){if(!S.add||!S.add.timeManual)return;rows.forEach(r=>{if(r&&r[0]&&r[1]&&r[2])tMemSet(String(r[0]),r[2],r[1]);});}
+/* Andere Einträge derselben Mahlzeit am selben Tag (für „Uhrzeit für alle übernehmen“) */
+function sameMealOthers(rows){
+  const e0=rows[0];if(!e0)return [];const ids=new Set(rows.map(e=>String(e.row))),md=day(e0.date).meals[e0.meal];
+  return md?md.items.filter(e=>!ids.has(String(e.row))):[];
+}
+
+/* ---------- Uhrzeit-Wähler: zwei Zahlenräder zum Wischen, Pfeile, Schnellknöpfe ---------- */
+const TP_UP='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const TP_DN='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const TP_ADD=['f','r','m','a','ai','p','t'];   /* Eintragen-Fenster: dort wird die gewählte Zeit je Tag + Mahlzeit gemerkt */
+function tpMeal(){const b=$('#sheet .mealpick button.on');return b?b.dataset.meal:(S.add&&S.add.meal)||'';}
+function tpHtml(p){
+  const v=val(p+'Time')||nowHM(),h=+v.slice(0,2),m=+v.slice(3,5),date=val(p+'Date')||today(),meal=tpMeal();
+  const ms=[...Array(12).keys()].map(i=>i*5);if(!ms.includes(m)){ms.push(m);ms.sort((a,b)=>a-b);}
+  const col=(key,arr,cur,lbl)=>`<div class="tcol"><button type="button" class="tarr" data-act="tpStep" data-k="${key}" data-d="-1" aria-label="${lbl} früher">${TP_UP}</button>
+    <div class="twheel" data-k="${key}" data-p="${p}">${arr.map(x=>`<div class="ti${x===cur?' on':''}" data-v="${x}">${pad(x)}</div>`).join('')}</div>
+    <button type="button" class="tarr" data-act="tpStep" data-k="${key}" data-d="1" aria-label="${lbl} später">${TP_DN}</button></div>`;
+  const us=meal&&MEALS.includes(meal)?mealUsualTime(meal):'';
+  return `<div class="tpw-in"><div class="tcols">${col('h',[...Array(24).keys()],h,'Stunde')}<b class="tsep">:</b>${col('m',ms,m,'Minute')}</div>
+    <div class="tchips">${date===today()?`<button type="button" data-act="tpSet" data-p="${p}" data-v="now">Jetzt</button>`:''}${us?`<button type="button" data-act="tpSet" data-p="${p}" data-v="${us}">${esc(MEAL_SHORT[meal]||meal)} üblich · ${us}</button>`:''}
+    <button type="button" class="pbtn" data-act="tpClose" data-p="${p}">Fertig</button></div></div>`;
+}
+function tpCenter(wh,smooth){
+  const on=wh.querySelector('.ti.on');if(!on)return;
+  const top=on.offsetTop-(wh.clientHeight-on.offsetHeight)/2;
+  wh._prog=Date.now();if(smooth&&wh.scrollTo)wh.scrollTo({top,behavior:'smooth'});else wh.scrollTop=top;
+}
+function tpOpen(p){
+  const w=$('#'+p+'Tp');if(!w)return;
+  if(!w.hidden){w.hidden=true;return;}
+  w.innerHTML=tpHtml(p);w.hidden=false;
+  w.querySelectorAll('.twheel').forEach(wh=>{tpCenter(wh,false);wh.addEventListener('scroll',()=>{clearTimeout(wh._t);wh._t=setTimeout(()=>tpSettle(wh),90);},{passive:true});});
+  setTimeout(()=>{const r=w.getBoundingClientRect(),sh=$('#sheet');if(sh&&r.bottom>window.innerHeight-8)w.scrollIntoView({block:'nearest',behavior:'smooth'});},30);
+}
+/* Nach dem Wischen: das Element in der Mitte übernehmen */
+function tpSettle(wh){
+  const r=wh.getBoundingClientRect(),cy=r.top+r.height/2;let best=null,bd=1e9;
+  wh.querySelectorAll('.ti').forEach(t=>{const b=t.getBoundingClientRect(),dd=Math.abs(b.top+b.height/2-cy);if(dd<bd){bd=dd;best=t;}});
+  if(!best||best.classList.contains('on'))return;
+  wh.querySelectorAll('.ti.on').forEach(t=>t.classList.remove('on'));best.classList.add('on');
+  tpFromWheels(wh.dataset.p,true);vibe(4);
+}
+function tpFromWheels(p,manual){
+  const w=$('#'+p+'Tp');if(!w)return;
+  const g=key=>{const t=w.querySelector(`.twheel[data-k="${key}"] .ti.on`);return t?+t.dataset.v:0;};
+  tpApply(p,pad(g('h'))+':'+pad(g('m')),manual);
+}
+function tpApply(p,v,manual){
+  const inp=$('#'+p+'Time'),b=$('#'+p+'TimeB');if(!inp)return;
+  if(inp.value===v&&!manual)return;
+  inp.value=v;if(b)b.textContent=v;
+  if(manual&&S.add&&TP_ADD.includes(p)&&$('#sheet .mealpick')){S.add.time=v;S.add.timeManual=true;}   /* gemerkt wird beim Eintragen (tMemRows) */
+}
+function tpSetTo(p,v,manual){
+  tpApply(p,v,manual);
+  const w=$('#'+p+'Tp');if(!w||w.hidden)return;
+  const h=+v.slice(0,2),m=+v.slice(3,5);
+  const wm=w.querySelector('.twheel[data-k="m"]');
+  if(wm&&!wm.querySelector(`.ti[data-v="${m}"]`)){w.innerHTML=tpHtml(p);w.querySelectorAll('.twheel').forEach(wh=>{tpCenter(wh,false);wh.addEventListener('scroll',()=>{clearTimeout(wh._t);wh._t=setTimeout(()=>tpSettle(wh),90);},{passive:true});});return;}
+  [['h',h],['m',m]].forEach(([key,x])=>{const wh=w.querySelector(`.twheel[data-k="${key}"]`);if(!wh)return;wh.querySelectorAll('.ti').forEach(t=>t.classList.toggle('on',+t.dataset.v===x));tpCenter(wh,true);});
+}
+/* Mahlzeit oder Datum geändert, Zeit nicht von Hand gewählt → passende Zeit vorschlagen */
+function tpAuto(meal){
+  if(!S.add||S.add.timeManual)return;
+  const inp=[...document.querySelectorAll('#sheet input[type=hidden][id$="Time"]')].find(x=>TP_ADD.includes(x.id.slice(0,-4)));if(!inp)return;
+  const p=inp.id.slice(0,-4),date=val(p+'Date')||S.add.date||today(),v=mealDefTime(date,meal||tpMeal());
+  S.add.time=v;tpSetTo(p,v,false);
+}
+
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
+  if(a==='water'){waterStep(+el.dataset.d);return;}
+  if(a==='drinkRep'){const md=day(S.day).meals[DRINK_MEAL],e=md&&md.items.find(x=>String(x.row)===el.dataset.row);if(e)drinkRep(e,+el.dataset.d);return;}
+  if(a==='drinkFav'){const f=(S.drinkFavs||[])[+el.dataset.i];if(f)drinkFav(f);return;}
+  if(a==='tpOpen'){tpOpen(el.dataset.p);return;}
+  if(a==='tpClose'){const w=$('#'+el.dataset.p+'Tp');if(w)w.hidden=true;return;}
+  if(a==='tpSet'){tpSetTo(el.dataset.p,el.dataset.v==='now'?nowHM():el.dataset.v,true);return;}
+  if(a==='tpStep'){const wh=el.parentNode.querySelector('.twheel'),on=wh&&wh.querySelector('.ti.on');if(!on)return;
+    const nx=+el.dataset.d>0?on.nextElementSibling:on.previousElementSibling;if(!nx)return;
+    on.classList.remove('on');nx.classList.add('on');tpCenter(wh,true);tpFromWheels(wh.dataset.p,true);vibe(4);return;}
+  if(a==='pickmeal'&&S.add){S.add.meal=el.dataset.meal;tpAuto(el.dataset.meal);}
+});
+/* Zahl im Rad antippen = auswählen */
+document.addEventListener('click',ev=>{const t=ev.target.closest('.twheel .ti');if(!t)return;const wh=t.parentNode;
+  wh.querySelectorAll('.ti.on').forEach(x=>x.classList.remove('on'));t.classList.add('on');tpCenter(wh,true);tpFromWheels(wh.dataset.p,true);});
+document.addEventListener('change',ev=>{const t=ev.target;if(t&&t.type==='date'&&/Date$/.test(t.id)&&S.add&&TP_ADD.includes(t.id.slice(0,-4))){S.add.date=t.value;tpAuto();}});
+
+/* ---------- Foto: Kamera ODER Galerie ----------
+ * Neuere Android-Versionen zeigen bei <input accept="image/*"> nur noch die Galerie (ohne Kamera).
+ * Deshalb am Handy zwei Knöpfe: Kamera (capture) und Galerie. Am PC einer. Beide melden sich unter derselben ID (picIs). */
+const coarse=()=>{try{return matchMedia('(pointer:coarse)').matches;}catch(e){return true;}};
+const GAL_ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8.5 8.5"/></svg>';
+const picIs=(t,id)=>!!t&&(t.id===id||(t.dataset&&t.dataset.pic===id));
+/* cap = Überschrift (optional), small = kompakte Knöpfe statt großer Fläche */
+function picBtns(id,cap,small){
+  const c=small?' ph-sm':'';
+  if(!coarse())return `${cap?`<div class="ph-cap">${cap}</div>`:''}<label class="ph-pick${c}">${GAL_ICO}<span>Foto auswählen</span><input type="file" accept="image/*" id="${id}" hidden></label>`;
+  return `${cap?`<div class="ph-cap">${cap}</div>`:''}<div class="ph-two${c}"><label class="ph-pick${c}">${ICON.camera}<span>Kamera</span><input type="file" accept="image/*" capture="environment" id="${id}" hidden></label><label class="ph-pick${c}">${GAL_ICO}<span>Galerie</span><input type="file" accept="image/*" data-pic="${id}" hidden></label></div>`;
+}
 /* ================= v42: Ziehen mit der Maus (nur PC) =================
    1) Rezepte: Karte ziehen → unten erscheint die Wochenplan-Leiste (7 Tage × 4 Mahlzeiten), dort ablegen.
       Über ‹ › kurz verweilen blättert die Woche.
@@ -5466,7 +5903,7 @@ function dockHtml(){
   const mon=ddWeek(),t=today();
   let g='<div></div>';
   for(let i=0;i<7;i++){const d=addDays(mon,i);g+=`<div class="dd-day ${d===t?'today':''}">${DS[i]} ${shortDate(d)}</div>`;}
-  MEALS.forEach(m=>{
+  PLAN_MEALS.forEach(m=>{
     g+=`<div class="dd-meal" style="--mc:${MEAL_COLOR[m]}"><i></i>${MEAL_SHORT[m]}</div>`;
     for(let i=0;i<7;i++){const d=addDays(mon,i),its=planOf(d).filter(x=>x.meal===m),past=d<t;
       g+=`<div class="dd-c ${past?'past':''}" ${past?'':`data-dd-d="${d}" data-dd-m="${m}"`}>${its.length?esc(its[0].name.length>22?its[0].name.slice(0,21)+'…':its[0].name)+(its.length>1?' +'+(its.length-1):''):''}</div>`;}
@@ -5645,6 +6082,7 @@ function wrHtml(mon){
   tiles.push(['Ø Eiweiß pro Tag',x.used.length?g1(x.avgP)+' g':'–']);
   if(x.w0!==null&&x.w1!==null&&mods().gewicht)tiles.push(['Gewicht',nf1.format(x.w1)+' kg',sgn(x.w1-x.w0)+' diese Woche']);
   if(x.trained!==null)tiles.push(['Training',x.trained+'×','trainiert']);
+  {const wd=x.days.map(s=>typeof waterOf==='function'?waterOf(day(s)).ml:0).filter(v=>v>0);if(wd.length)tiles.push(['Ø Wasser pro Tag',litTxt(wd.reduce((a,b)=>a+b,0)/wd.length),wd.length+' von 7 Tagen eingetragen']);}
   const st=fun().streak?streakTo(addDays(sun,1)):0,stT=fun().streak?trackTo(sun):0;
   const best=x.used.slice().sort((a,b)=>{const sc=s=>(inGoal(s)?1:0)+(S.by[s].p>=goalOn(s).proteinDay?1:0)-Math.abs(S.by[s].kcal-goalOn(s).kcalDay*.95)/goalOn(s).kcalDay;return sc(b)-sc(a);})[0];
   const topP=x.used.length?topSources(x.used,'p',1)[0]:null;
@@ -5874,16 +6312,17 @@ window.addEventListener('popstate',onBack);
     if(d.dy>110||(d.dy>35&&Date.now()-d.t<260))closeSheet();else sh.style.transform='';d=null;
   });
 })();
-function mealPick(sel){return `<div class="mealpick">${MEALS.map(m=>`<button type="button" class="${m===sel?'on':''}" style="--mc:${MEAL_COLOR[m]}" data-act="pickmeal" data-meal="${m}"><i></i>${MEAL_SHORT[m]}</button>`).join('')}</div>`;}
+function mealPick(sel,list){return `<div class="mealpick">${(list||MEALS).map(m=>`<button type="button" class="${m===sel?'on':''}" style="--mc:${MEAL_COLOR[m]}" data-act="pickmeal" data-meal="${m}"><i></i>${MEAL_SHORT[m]}</button>`).join('')}</div>`;}
 function pickedMeal(){const b=$('#sheet .mealpick button.on');return b?b.dataset.meal:MEALS[3];}
 const val=id=>{const el=document.getElementById(id);return el?el.value.trim():'';};
 const numv=id=>{const v=val(id).replace(',','.');return v===''?'':Number(v);};
-const whenFields=(d,t,p)=>`<div class="row2"><label class="f"><span>Datum</span><input class="in-t" type="date" id="${p}Date" value="${d}" max="${today()}"></label><label class="f"><span>Uhrzeit</span><input class="in-t" type="time" id="${p}Time" value="${t}"></label></div>`;
+const whenFields=(d,t,p)=>`<div class="row2"><label class="f"><span>Datum</span><input class="in-t" type="date" id="${p}Date" value="${d}" max="${today()}"></label><div class="f"><span>Uhrzeit</span><button type="button" class="in-t tpb num" data-act="tpOpen" data-p="${p}" id="${p}TimeB" aria-label="Uhrzeit ändern">${esc(t)}</button><input type="hidden" id="${p}Time" value="${esc(t)}"></div></div><div class="tpw" id="${p}Tp" hidden></div>`;   /* 1.4: eigener Uhrzeit-Wähler (p_drink.js) statt Android-Uhr */
 
 /* ---- Eintragen: Suche → Lebensmittel / schon gegessen / selbst / an Claude ---- */
 function openAdd(meal){
   const t=nowHM();
-  S.add={step:'search',q:'',meal:meal||mealByTime(t),date:S.view==='heute'?S.day:today(),time:t,seg:'essen'};
+  const m0=meal||mealByTime(t),d0=S.view==='heute'?S.day:today();
+  S.add={step:'search',q:'',meal:m0,date:d0,time:mealDefTime(d0,m0),seg:'essen'};   /* 1.4: Zeit der Mahlzeit bzw. übliche Zeit statt immer „jetzt“ */
   drawAdd();
   loadFoods().then(()=>{if(S.add.step==='search'&&$('#fres'))$('#fres').innerHTML=resultsHtml();}).catch(e=>toast('Lebensmittel nicht geladen: '+(e.message||e),true));
 }
@@ -5934,7 +6373,7 @@ function drawAdd(){
   } else if(A.step==='manual'){
     openSheet(`<button class="back" data-act="addback">${ICON.back}Zurück</button>
       <h2>Selbst eintragen</h2><p class="sub">Für Sachen mit bekannten Werten, z. B. von der Verpackung.</p>
-      ${typeof canAI32==='function'&&canAI32()?`<label class="aibtn top" style="cursor:pointer">📷<span><b>Nährwerttabelle fotografieren</b><small>Die KI liest die Werte ab und speichert das Produkt</small></span><input type="file" accept="image/*" capture="environment" id="lblFile" hidden></label>`:''}
+      ${typeof canAI32==='function'&&canAI32()?`<label class="aibtn top" style="cursor:pointer">📷<span><b>Nährwerttabelle fotografieren</b><small>Die KI liest die Werte ab und speichert das Produkt</small></span><input type="file" accept="image/*" capture="environment" id="lblFile" hidden></label>${coarse()?`<label class="linkbtn ph-galink">${GAL_ICO}oder Foto aus der Galerie<input type="file" accept="image/*" data-pic="lblFile" hidden></label>`:''}`:''}
       <label class="f"><span>Was</span><input class="in-t" id="mWhat" value="${esc(A.q)}"></label>
       <label class="f"><span>Menge</span><input class="in-t" id="mAmt" placeholder="z. B. 1 Riegel (45 g)"></label>
       <div class="row4"><label class="f"><span>kcal</span><input class="in-t" inputmode="decimal" id="mK"></label><label class="f"><span>Eiweiß</span><input class="in-t" inputmode="decimal" id="mP"></label>
@@ -5977,7 +6416,7 @@ function resultsHtml(){
   if(q){
     if(!S.foods)h+=`<div class="res-h">Lebensmittel</div><div class="empty" style="padding:10px 2px">Lade Lebensmittel-Datenbank …</div>`;
     else{
-      const fs=searchFoods(q);S.add.foodList=fs;
+      let fs=searchFoods(q);if(S.add.meal===DRINK_MEAL)fs=fs.filter(fdDrink).concat(fs.filter(f=>!fdDrink(f)));S.add.foodList=fs;
       h+=`<div class="res-h">Lebensmittel (pro 100 ${fs.some(fdDrink)?'g bzw. ml':'g'})</div>`+(fs.length?`<div class="res">${fs.map((f,i)=>`<button class="item" data-act="pickFood" data-i="${i}"><div class="it-main"><div class="it-name">${esc(f[0])}</div><div class="it-sub">${f[1]?esc(f[1])+' · ':''}${fdDrink(f)?'pro 100 ml · ':''}${g1(f[3])} g E · ${g1(f[4])} g KH · ${g1(f[6])} g F</div></div><div class="it-val"><b class="num">${k(f[2])}</b><small class="faint">kcal</small></div></button>`).join('')}</div>`:'<div class="empty" style="padding:10px 2px">Nichts in der Datenbank gefunden.</div>');
     }
     /* v36: Eine KI. Nichts gefunden → „KI regelt“ steht oben (nicht unter der Tastatur), sonst am Ende der Liste */
@@ -6017,7 +6456,7 @@ function openEdit(){
   const amount=S.edit.base!==null?`<label class="f"><span>Menge${pm?' (Portionen von '+pm[2]+')':''}</span><div class="gramrow"><input class="in-t num" id="eAmt" inputmode="decimal" value="${String(S.edit.base).replace('.',',')}"><span>${S.edit.unit==='Portionen'?'Port.':S.edit.unit}</span></div></label>`:factorHtml(1);
   openSheet(`<button class="back" data-act="itemback">${ICON.back}Zurück</button><h2>Ändern</h2><p class="sub">${esc(x.single?e0.name:x.recipe)} · ${esc(x.single?e0.amount:x.amount)}</p>
     ${amount}<div class="nut" id="enut">${miniNut(rows.reduce((a,e)=>a+e.kcal,0),rows.reduce((a,e)=>a+e.p,0),1)}</div>
-    ${mealPick(e0.meal)}${whenFields(e0.date,e0.time,'e')}
+    ${mealPick(e0.meal)}${whenFields(e0.date,e0.time,'e')}${(()=>{const o=sameMealOthers(rows);return o.length?`<label class="tpall"><input type="checkbox" id="eAllT"><span>Uhrzeit auch für ${o.length===1?'den anderen Eintrag':'die anderen '+o.length+' Einträge'} vom ${esc(MEAL_SHORT[e0.meal]||e0.meal)} übernehmen</span></label>`:'';})()}
     <button class="btn" data-act="saveEdit">Speichern</button><p class="hint">Bei geänderter Menge werden alle Werte anteilig umgerechnet.</p>`);
 }
 function editFactor(){
@@ -6086,7 +6525,7 @@ function openSettings(){
   <input type="range" class="crange" min="2" max="12" step="1" value="${undoSec()}" data-opt-undo="1" aria-label="Sekunden">
   <button class="btn ghost" data-act="introShow" style="margin-top:12px">Einführung nochmal zeigen</button>`)}
   ${grp('Familie & KI')}
-  ${S.data.isOwner||!claudeOn()?'':sec('cl','Claude einrichten',clSub(),clHtml())}
+  ${sec('cl','KI einrichten',clSub(),clSecHtml())}
   ${S.data.isOwner&&canFB()?sec('fb','Rückmeldungen',fbSub(),fbAdminHtml()):''}
   ${canPersons()?sec('pers','Personen',(S.data.persons||[]).length?(S.data.persons||[]).map(p=>p.name).join(', '):'Familie oder Freunde dazuholen',personsHtml()):''}
   ${grp('Geräte & Info')}
@@ -6264,7 +6703,10 @@ document.addEventListener('click',ev=>{
   case 'del':delWithUndo([S.sel]);break;
   case 'saveEdit':{
     const f=editFactor();
-    commit('updateRows',[refs(S.sel),Math.round(f*10000)/10000,pickedMeal(),val('eDate'),val('eTime')]);done('Gespeichert.');break;}
+    const oth=$('#eAllT')&&$('#eAllT').checked?sameMealOthers(itemsOf(S.sel)):[];
+    commit('updateRows',[refs(S.sel),Math.round(f*10000)/10000,pickedMeal(),val('eDate'),val('eTime')]);
+    if(oth.length&&val('eTime'))commit('updateRows',[oth.map(e=>({row:e.row,date:e.date,name:e.name})),1,'','',val('eTime')]);
+    done(oth.length?'Gespeichert, '+(oth.length+1)+' Einträge auf '+val('eTime')+'.':'Gespeichert.');break;}
   case 'factor':
     el.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el));
     if(S.add&&S.add.step==='tpl'&&$('#tnut')){A.factor=+el.dataset.f;const t=S.data.templates[A.tpl];$('#tnut').innerHTML=miniNut(t.rows.reduce((a,r)=>a+(+r[5]||0),0),t.rows.reduce((a,r)=>a+(+r[6]||0),0),A.factor);}
@@ -6445,7 +6887,7 @@ document.addEventListener('change',ev=>{
   if(t.dataset&&t.dataset.look&&t.dataset.look!=='radius'){setLook(t.dataset.look,t.value,false);return;}
   if(t.dataset&&t.dataset.wtr){const c=wCfg(),k2=t.dataset.wtr;const tr=t.checked?W_TRENDS.map(x=>x[0]).filter(x=>x===k2||c.trends.includes(x)):c.trends.filter(x=>x!==k2);wCfgSave({trends:tr});const sm=document.querySelector('[data-sec=wtr] summary small');if(sm)sm.textContent=tr.length+' Trends ausgewählt';return;}
   if(t.dataset&&t.dataset.wcfg){wCfgSave({[t.dataset.wcfg]:Number(t.value)});return;}
-  if(t.id==='phFile'&&t.files){photoPick(t.files[0]);return;}
+  if(picIs(t,'phFile')&&t.files){photoPick(t.files[0]);return;}
   if(t.dataset&&t.dataset.rimg!==undefined&&t.files){pickRecipeImage(t.dataset.rimg,t.files[0]);t.value='';return;}
   if((t.id==='expFrom'||t.id==='expTo')&&S.exp){S.exp.range='eigen';S.exp[t.id==='expFrom'?'from':'to']=t.value;document.querySelectorAll('[data-act=expRange]').forEach(b=>b.classList.toggle('on',b.dataset.r==='eigen'));}
   if(t.dataset&&t.dataset.opt){
@@ -6536,9 +6978,14 @@ const Demo=(()=>{
     };
     const times={'Frühstück':'07:30','Mittagessen':'12:30','Abendessen':'18:45','Snacks / Sonstiges':'15:30'};
     const diary=[];let row=2;const t=today();
-    for(let i=45;i>=0;i--){const d=addDays(t,-i);MEALS.forEach(m=>{if(i===0&&m!=='Frühstück')return;if(m==='Snacks / Sonstiges'&&rnd()<.35)return;
+    for(let i=45;i>=0;i--){const d=addDays(t,-i);PLAN_MEALS.forEach(m=>{if(i===0&&m!=='Frühstück')return;if(m==='Snacks / Sonstiges'&&rnd()<.35)return;
       const list=F[m],n=m==='Snacks / Sonstiges'?1:2+Math.floor(rnd()*2),used=new Set();
       for(let j=0;j<n;j++){let f;do{f=list[Math.floor(rnd()*list.length)];}while(used.has(f[0]));used.add(f[0]);diary.push([row++,d,times[m],m,f[0],f[1],f[2],f[3],f[4],f[5],'',r1(f[4]*.2),r1(f[4]*.08),0.3,'nein',0,0]);}});}
+    /* 1.4: Getränke (ohne Zufall, damit die übrigen Beispieldaten gleich bleiben) */
+    for(let i=30;i>=1;i--){const d=addDays(t,-i);diary.push([row++,d,'10:15','Getränke','Wasser',String((8+i%7)*2/10).replace('.',',')+' l',0,0,0,0,'',0,0,0,'nein',0,0]);
+      if(i%2)diary.push([row++,d,'16:00','Getränke','Pfefferminztee',(i%3?'250 ml':'2× 250 ml'),i%3?2:4,0.1,0.3,0,'',0,0,0,'nein',0,0]);
+      if(i%3===0)diary.push([row++,d,'15:10','Getränke','Cola Zero','330 ml',1,0,0,0,'',0,0,0.1,'ja (Aspartam)',0,32]);}
+    diary.push([row++,t,'09:10','Getränke','Pfefferminztee','250 ml',2,0.1,0.3,0,'',0,0,0,'nein',0,0]);
     data={goals:{kcalDay:2000,proteinDay:120,kcalWeek:14000},goalHist:[{from:'',kcalDay:2200,proteinDay:110,kcalWeek:15400,carbs:0,fat:0},{from:addDays(today(),-11),kcalDay:2000,proteinDay:120,kcalWeek:14000,carbs:0,fat:0}],diary,complaints:[],inbox:[],images:{},templates:[],recipes:[{name:'Linsen-Curry',portions:4,per:{kcal:455,p:16.4,c:70,f:10.4},items:[{name:'Rote Linsen',amount:'250 g',kcal:640,p:44,c:96,f:4},{name:'Kokosmilch light',amount:'400 ml',kcal:380,p:4,c:12,f:36},{name:'Basmatireis',amount:'240 g',kcal:720,p:15,c:156,f:1.6}]}],instructions:[],notes:[],foodsCount:14,weights:[],
       settings:{modules:{haeufig:true,gewicht:true,rezepte:false,anleitungen:false,beschwerden:false,auswertung:false,anweisungen:false}}};
     /* Beispiel-Rezepte mit Anleitung, Bild und eine geplante Woche */
@@ -6578,7 +7025,7 @@ const Demo=(()=>{
     [[0,'Abendessen','Protein-Pancakes'],[1,'Mittagessen','Hähnchen-Reis-Bowl'],[2,'Abendessen','Linsen-Curry'],[3,'Mittagessen','Lachs mit Ofenkartoffeln'],[4,'Abendessen','Vollkornnudeln Bolognese'],[5,'Frühstück','Gemüse-Omelett']].forEach(([i,m,n])=>{const d=addDays(mon,i-7);(P[d]=P[d]||[]).push({id:'v'+i,meal:m,type:'recipe',name:n,portions:1,done:true});});
     data.recipes.push({name:'Lachs-Erbsen-Pfanne',portions:2,per:{kcal:263,p:5.5,c:58.5,f:0.5},items:[I('Basmatireis','150 g',525,11,117,1),Object.assign(I('TK Lachs','1 Pack',0,0,0,0),{open:true}),Object.assign(I('Erbsen tk','3 EL',0,0,0,0),{open:true})]});
     data.inbox=[{row:5,date:t,meal:'',time:'',what:'Auftrag: Rezept vervollständigen „Lachs-Erbsen-Pfanne“ (Zutaten mit „offen“ in Spalte B: Produkt wählen, Gramm und Werte eintragen, „offen“ löschen)',amount:''},{row:6,date:t,meal:'',time:'',what:'Auftrag: Bild suchen für Rezept „Gemüse-Omelett“ (echtes Foto aus dem Web, direkte Bildadresse in Tab Bilder, Spalte D)',amount:''}];
-    data.plan=P;data.isOwner=true;data.persons=[{id:'p1',name:'Mama',email:'mama@gmail.com',claude:'',sheetUrl:'https://docs.google.com/spreadsheets/d/VORSCHAU/edit'}];data.myName='Kevin';data.claudeOk='';data.contacts=[{id:'p1',name:'Mama'}];data.incoming=[{id:'demo1',from:'Mama',name:'Omas Linsensuppe',kcal:410,portions:4}];
+    data.plan=P;data.isOwner=true;data.persons=[{id:'p1',name:'Mama',email:'mama@gmail.com',claude:'',sheetUrl:'https://docs.google.com/spreadsheets/d/VORSCHAU/edit',ai:{plan:'gemini',done:{gkey:true},key:true}},{id:'p2',name:'Tina',email:'tina@gmail.com',claude:'',sheetUrl:'https://docs.google.com/spreadsheets/d/VORSCHAU/edit',ai:{plan:'',done:{},key:false}}];data.myName='Kevin';data.sheetId='VORSCHAU-TABELLE';data.claudeOk='';data.contacts=[{id:'p1',name:'Mama'}];data.incoming=[{id:'demo1',from:'Mama',name:'Omas Linsensuppe',kcal:410,portions:4}];
     data.feedback=[{row:2,date:addDays(t,-1)+' 19:12',from:'Mama',mine:false,kind:'Wunsch',text:'Kann man beim Wochenplan auch Snacks einplanen?',where:'Plan · App 23 · Handy (Android)',done:false},{row:3,date:addDays(t,-3)+' 08:40',from:'Mama',mine:false,kind:'Bug',text:'Beim Scannen bleibt das Bild schwarz.',where:'Heute · App 22 · Handy (Android)',done:true}];
     data.kochbuch=[{author:'Mama',mine:false,aid:'p1',name:'Omas Kartoffelsalat',portions:4,per:{kcal:320,p:7,c:38,f:15},items:[{name:'Kartoffeln',amount:'1 kg',kcal:710,p:20,c:150,f:1},{name:'Gurken',amount:'1 Glas',kcal:60,p:2,c:12,f:0},{name:'Mayonnaise',amount:'100 g',kcal:510,p:1,c:1,f:55}],ins:{steps:['Kartoffeln kochen, pellen, in Scheiben schneiden.','Mit Gurken und Mayo mischen, ziehen lassen.'],notes:[]}}];
     {const D=(n)=>addDays(t,-n);data.training={devices:[{id:'g1',name:'Beinpresse',kind:'kraft',pads:['Rücken','Fußplatte'],intLabel:'',img:'',by:'Kevin',cat:'leg-press',note:'Füße hüftbreit, Knie zeigen über die Füße'},{id:'g2',name:'Latzug',kind:'kraft',pads:['Sitz','Oberschenkelpolster'],intLabel:'',img:'',by:'Kevin',cat:'lat-pulldown',note:''},{id:'g3',name:'Beinstrecker',kind:'kraft',pads:['Rücken','Schienbein'],intLabel:'',img:'',by:'Mama',cat:'leg-extension',note:''},{id:'g4',name:'Beinbeuger',kind:'kraft',pads:['Sitz'],intLabel:'',img:'',by:'Kevin'},{id:'g5',name:'Laufband',kind:'cardio',pads:[],intLabel:'Geschwindigkeit',img:'',by:'Kevin'}],
@@ -6638,7 +7085,7 @@ const Demo=(()=>{
     aiFix:req=>{let n=0;(req.items||[]).forEach(it=>{const i=data.diary.findIndex(r=>r[0]===it.row);if(i>=0&&it.pre&&it.cands&&it.cands[0]){data.diary[i][5]=data.diary[i][5].replace(/,?\s*KI-Schätzung/,'').replace(/\s*vorläufig/,'')+', KI geprüft';n++;}});return {fixed:n,still:(req.items||[]).length-n};},
     aiLabel:req=>({ok:true,food:['Skyr Natur','Arla',63,11,4,4,0.2,0,'Becher',450,'',0.1,'nein',0,0]}),
     replaceEntry:(it,row)=>{const i=data.diary.findIndex(r=>r[0]===it.row);if(i>=0){row=row.slice();row[0]=data.diary[i][1];row[1]=data.diary[i][2];row[2]=data.diary[i][3];data.diary[i]=[it.row].concat(row);}return {ok:true};},
-    setGeminiKey:k=>{data.aiKey=!!k;return {aiKey:data.aiKey};},
+    setGeminiKey:k=>{data.aiKey=!!k;return {aiKey:data.aiKey};},aiPing:()=>data.aiKey?{ok:true}:{ok:false,msg:'Noch kein Schlüssel gespeichert.'},
     aiEntry:req=>{const c=(req.cands||[])[0],g=c&&c[9]?c[9]:100,row=[req.date,req.time,req.meal,c?c[0]:(req.text||'Foto').slice(0,40),c?(c[8]?'1 '+c[8]+' ('+g+' g, KI)':g+' g, KI'):'1 Portion (300 g), KI-Schätzung vorläufig',c?Math.round(c[2]*g/100):450,c?r1(c[3]*g/100):20,c?r1(c[4]*g/100):40,c?r1(c[6]*g/100):18,'',0,0,0,'nein',0,0];
       const id=Math.max(...data.diary.map(r=>r[0]))+1;data.diary.push([id].concat(row));return {added:[id],rows:[row],kcal:row[5],p:row[6]};},
     takeKochbuch:(aid,name)=>{const x=(data.kochbuch||[]).find(y=>y.name===name);if(x&&!data.recipes.some(r=>r.name===name))data.recipes.push({name,portions:x.portions,per:x.per,items:x.items});return {name};},
@@ -6653,6 +7100,7 @@ const Demo=(()=>{
     repeatRows:(rows,date,time,meal,f)=>{f=f||1;const added=[];rows.forEach(r=>{const src=data.diary.find(x=>x[0]===r);if(!src)return;const n=src.slice();n[0]=next++;n[1]=date;n[2]=time;n[3]=meal;
       if(f!==1){NUM.forEach(i=>n[i]=sc(n[i],i,f));n[5]=scaleAmount(n[5],f);}data.diary.push(n);added.push(n[0]);});return out(added);},
     addEntries:rows=>{const added=rows.map(r=>{const n=[next++].concat(r);data.diary.push(n);return n[0];});return out(added);},
+    setAmount:(items,amount,f)=>{items.forEach(it=>{const r=find(it);r[5]=amount;if(f&&f!==1)NUM.forEach(i=>r[i]=sc(r[i],i,f));});return out();},
     updateRows:(items,f,meal,date,time)=>{items.forEach(it=>{const r=find(it);if(date)r[1]=date;if(time)r[2]=time;if(meal)r[3]=meal;if(f&&f!==1){NUM.forEach(i=>r[i]=sc(r[i],i,f));r[5]=scaleAmount(r[5],f);}});return out();},
     deleteRows:items=>{items.forEach(find);const set=new Set(items.map(i=>i.row));data.diary=data.diary.filter(r=>!set.has(r[0]));return out();}
   };

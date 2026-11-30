@@ -31,7 +31,8 @@ Beim ersten Mal auch Anweisungen!A1:A40 lesen: Name, Ansprache, Wünsche (z. B. 
 
 ## Zeile im Tagebuch (A–P, nichts leer außer J)
 Datum (ISO) | Uhrzeit (HH:MM) | Mahlzeit | Zutat | Menge | kcal | Eiweiß | KH | Fett | Rezept | Zucker | Ballaststoffe | Salz (g) | Süßstoff | Laktose (g) | Koffein (mg)
-- Mahlzeit nur: Frühstück, Mittagessen, Abendessen, Snacks / Sonstiges. Datum fehlt = heute, Uhrzeit fehlt = jetzt, Mahlzeit aus der Uhrzeit.
+- Mahlzeit nur: Frühstück, Mittagessen, Abendessen, Snacks / Sonstiges, Getränke. Datum fehlt = heute, Uhrzeit fehlt = jetzt, Mahlzeit aus der Uhrzeit.
+- Getränke = was über den Tag getrunken wird (Tee, Kaffee, Wasser, Cola zwischendurch). Getränke zu einer Mahlzeit bleiben bei der Mahlzeit. Wasser: Zutat genau „Wasser“, Menge in Litern („0,5 l“), alle Werte 0; gibt es an dem Tag schon eine Wasser-Zeile mit Litern, deren Menge erhöhen statt eine neue Zeile. Dasselbe Getränk mehrmals: eine Zeile mit „2× 250 ml“ und den Werten mal 2.
 - Eine Zeile pro Zutat. Wert pro 100 g × Gramm / 100; kcal ganzzahlig, Rest auf 0,1.
 - Zusatzwerte K–P immer füllen: nachschlagen, sonst typisch schätzen (Salz = Natrium × 2,5; Laktose 0 bei Nicht-Milchprodukten; Koffein 0). Süßstoff „nein“ oder „ja (Art)“.
 - Menge kurz (≤ 40 Zeichen) mit Gramm und Quelle, z. B. „2 Scheiben (16 g, fddb)“. Unsicheres mit dem Wort „vorläufig“.
