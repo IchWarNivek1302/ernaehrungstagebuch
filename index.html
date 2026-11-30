@@ -1583,6 +1583,56 @@ ol.cl .cl-d ol li,.gsupd ol li{display:list-item;padding:0;border:0;border-radiu
 span.cl-ck{display:flex;align-items:center;justify-content:center;line-height:1}
 .aiplanh .linkbtn,.cl-fin .linkbtn{display:inline;margin:0;width:auto;padding:0}
 .cl-acts .linkbtn{display:inline;margin:0;width:auto}
+
+/* 1.6: Energie (Rückblicke), Verbrauch, Monatsrückblick */
+.en{display:flex;flex-direction:column;gap:6px}
+.en-r{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:12px;background:var(--soft);font-size:14px}
+.en-r>span{display:flex;flex-direction:column;gap:1px;min-width:0;color:var(--ink)}
+.en-r small{font-size:11.5px;color:var(--faint)}
+.en-r>b{font-size:15.5px;white-space:nowrap;flex:none}
+.en-r.good>b{color:var(--brand)}
+.en-r.bad>b{color:var(--bad)}
+.tt-tap{cursor:pointer;transition:background .15s}
+.tt-tap:hover{background:color-mix(in srgb,var(--brand-soft) 60%,var(--soft))}
+.tt-tap small{color:var(--brand);font-weight:600}
+.tdee-big{display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 12px;margin:6px 0 12px;border-radius:18px;background:color-mix(in srgb,var(--brand-soft) 55%,var(--card))}
+.tdee-big b{font-size:34px;line-height:1.1}
+.tdee-big span{font-size:13px;color:var(--muted)}
+.tdee-ch{width:100%;height:auto;display:block;margin-top:2px}
+.tdee-hint{margin:10px 0 4px;line-height:1.45}
+.tdee-hint .linkbtn{display:inline;margin:0;padding:0;font-size:inherit}
+
+.mr .wr-top{margin-bottom:12px}
+.mcal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:12px;border-radius:18px;background:color-mix(in srgb,var(--brand-soft) 35%,var(--card))}
+.mcal>b{font-size:10.5px;color:var(--faint);text-align:center;font-weight:600;padding-bottom:2px}
+.mcal>i{display:block}
+.mc{aspect-ratio:1;border:0;border-radius:9px;font:inherit;font-size:12.5px;font-weight:650;display:grid;place-items:center;padding:0;cursor:pointer;position:relative;color:var(--ink);background:var(--card)}
+.mc.ok{background:var(--brand);color:var(--on-brand,#fff)}
+.mc.okp{background:var(--brand);color:var(--on-brand,#fff);box-shadow:inset 0 0 0 2.5px var(--prot)}
+.mc.over{background:var(--bad);color:var(--on-brand,#fff)}
+.mc.none{background:transparent;color:var(--faint);box-shadow:inset 0 0 0 1px var(--line)}
+.mc.fut{background:transparent;color:var(--faint);opacity:.45;cursor:default}
+.mleg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin:8px 0 2px;font-size:11.5px;color:var(--muted)}
+.mleg span{display:flex;align-items:center;gap:5px}
+.mleg span::before{content:'';width:10px;height:10px;border-radius:3px;background:var(--brand)}
+.mleg .okp::before{box-shadow:inset 0 0 0 2px var(--prot)}
+.mleg .over::before{background:var(--bad)}
+.mleg .none::before{background:transparent;box-shadow:inset 0 0 0 1px var(--faint)}
+.mr .wr-tiles em i{font-style:normal;font-weight:700}
+.mr .wr-tiles em i.up{color:var(--brand)}
+.mr .wr-tiles em i.dn{color:var(--bad)}
+.mr-w{position:relative}
+.mr-w em{display:block}
+.mr-spark{width:100%;max-width:140px;height:30px;margin-top:2px}
+.mr-tops{display:grid;grid-template-columns:1fr;gap:8px}
+.mr-top{background:var(--soft);border-radius:14px;padding:10px 12px}
+.mr-top>b{font-size:12.5px;color:var(--muted);font-weight:700}
+.mr-top ol{margin:4px 0 0;padding:0;list-style:none;counter-reset:mr}
+.mr-top li{display:flex;align-items:baseline;gap:8px;font-size:13.5px;padding:3px 0;counter-increment:mr;min-width:0}
+.mr-top li::before{content:counter(mr);font-size:11px;font-weight:700;color:var(--faint);width:12px;flex:none}
+.mr-top li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mr-top li em{font-style:normal;color:var(--faint);font-size:12.5px;flex:none}
+@media (min-width:560px){.mr-tops{grid-template-columns:1fr 1fr}.mr-tops .mr-top:first-child{grid-column:span 2}}
 </style>
 </head>
 <body>
@@ -1675,7 +1725,7 @@ function navTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{}
 function topTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{},top=navTopOf(s);return tabOrder(s).filter(key=>tabOn(key,s)&&top.includes(key)).map(key=>ALL_TABS.find(t=>t[0]===key));}
 
 var DEMO_IMG={};
-const APP_VERSION='1.5';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
+const APP_VERSION='1.6';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
 const MIN_SCRIPT=43;   /* so neu muss Code.gs mindestens sein */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1917,7 +1967,7 @@ addEventListener('resize',()=>{clearTimeout(S.hzT);S.hzT=setTimeout(hzFit,150);}
 function afterRender(){
   hzFit();
   if(S.view==='verlauf')heatScroll();
-  wrAuto();
+  if(!(typeof mrAuto==='function'&&mrAuto()))wrAuto();
   if(fun().mile.on)setTimeout(mileCheck,0);
   const t=S.ringTodo;S.ringTodo=null;
   if(t){const arc=document.querySelector('#view .rarc'),num=document.querySelector('#view .rnum');
@@ -2297,7 +2347,7 @@ function vMonat(){
     <div><small>kcal gesamt</small><b class="num">${k(sum.kcal)}</b></div><div><small>Ø kcal pro Tag</small><b class="num">${sum.days?k(sum.kcal/sum.days):'–'}</b></div>
     <div><small>Ø Eiweiß pro Tag</small><b class="num">${sum.days?g1(sum.p/sum.days)+' g':'–'}</b></div><div><small>Tage mit Einträgen</small><b class="num">${sum.days}</b></div>
     <div><small>Ø Kohlenhydrate</small><b class="num">${sum.days?g1(sum.c/sum.days)+' g':'–'}</b></div><div><small>Ø Fett</small><b class="num">${sum.days?g1(sum.f/sum.days)+' g':'–'}</b></div>
-  </div>${(()=>{const ds=[];for(let i=1;i<=lastDay;i++){const s=S.month+'-'+pad(i);if(s<=t)ds.push(s);}const hr=hitRate(ds);return hr.n?`<div class="quote" style="margin-top:12px"><span><b class="num">${hr.kcal}/${hr.n}</b> Tage im kcal-Ziel</span><span><b class="num">${hr.p}/${hr.n}</b> Tage Eiweiß-Ziel</span></div>`:'';})()}<div class="small faint" style="margin-top:8px">Durchschnitt nur über Tage mit Einträgen.</div></div>`;
+  </div>${(()=>{const ds=[];for(let i=1;i<=lastDay;i++){const s=S.month+'-'+pad(i);if(s<=t)ds.push(s);}const hr=hitRate(ds);return hr.n?`<div class="quote" style="margin-top:12px"><span><b class="num">${hr.kcal}/${hr.n}</b> Tage im kcal-Ziel</span><span><b class="num">${hr.p}/${hr.n}</b> Tage Eiweiß-Ziel</span></div>`:'';})()}<div class="small faint" style="margin-top:8px">Durchschnitt nur über Tage mit Einträgen.</div>${S.month<t.slice(0,7)&&typeof openMonthReview==='function'&&sum.days?`<button class="wrlink" data-act="mrOpen" data-ym="${S.month}">${FLAME_SPARK}Monatsrückblick ansehen</button>`:''}</div>`;
 }
 
 /* ================= Verlauf ================= */
@@ -2497,11 +2547,11 @@ const W_TRENDS=[
   ['month','Monatsschnitt','Schnitt dieses Monats gegen den Vormonat'],
   ['tempo','Tempo','kg pro Woche, berechnet aus den letzten 4 Wochen'],
   ['prog','Prognose Ziel','Wann du beim aktuellen Tempo dein Zielgewicht erreichst'],
-  ['tdee','Geschätzter Verbrauch','Aus deinem Essen und dem Gewichtstrend der letzten 4 Wochen'],
+  ['tdee','Verbrauch (Gesamtumsatz)','Was du tatsächlich am Tag verbrauchst, aus deinem Essen und dem Gewichtstrend. Antippen zeigt Verlauf und Erklärung'],
   ['start','Seit Beginn','Erste Wiegung gegen jetzt'],
   ['minmax','Tief und Hoch','Niedrigster und höchster Wert der letzten 30 Tage'],
   ['freq','Regelmäßigkeit','Wiegungen in den letzten 30 Tagen']];
-const W_TREND_DEF=['d7','d30','lastN','tempo'];
+const W_TREND_DEF=['d7','d30','lastN','tempo','tdee'];
 const wCfg=()=>Object.assign({trends:W_TREND_DEF,n:3,m:14},S.data.settings.weight||{});
 function dailyW(list){const m=new Map();list.forEach(w=>m.set(w.date,w.kg));return [...m.entries()].map(([date,kg])=>({date,kg}));}
 const mean=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
@@ -2514,6 +2564,8 @@ function wRegress(days,n){
   const slope=a/b;return {slope,now:my+slope*((parse(t)-parse(from))/864e5-mx),n:pts.length};
 }
 function trendTiles(list){
+  /* 1.6: „Verbrauch“ einmalig auch bei angepasster Auswahl anhängen */
+  const ws=S.data.settings.weight;if(ws&&ws.trends&&!ws.trends.includes('tdee')&&!ws.tdee16&&!S.tdeeMig){S.tdeeMig=true;setTimeout(()=>{const st=JSON.parse(JSON.stringify(S.data.settings));st.weight.trends=st.weight.trends.concat(['tdee']);st.weight.tdee16=1;commit('saveSettings',[st]);},0);}
   const c=wCfg(),days=dailyW(list),last=list[list.length-1],t=today(),goal=g2().weight||0;
   const sgn=v=>(v>0?'+':v<0?'−':'±')+nf1.format(Math.abs(v));
   const col=v=>v===null?'':(goal&&last&&last.kg<goal)?(v>0?'color:var(--brand)':v<0?'color:var(--warn)':''):(v<0?'color:var(--brand)':v>0?'color:var(--warn)':'');
@@ -2534,10 +2586,7 @@ function trendTiles(list){
       else{const need=goal-reg.now;if(Math.abs(need)<0.3)out.push(tile('Prognose Ziel','erreicht','',"color:var(--brand)"));
         else if(Math.sign(need)!==Math.sign(reg.slope)||Math.abs(reg.slope)<0.005)out.push(tile('Prognose Ziel','–','beim aktuellen Tempo nicht'));
         else{const dd=Math.round(need/reg.slope);out.push(tile('Prognose Ziel',dd>730?'über 2 Jahre':shortDate(addDays(t,dd)),dd>730?'':'in etwa '+(dd<60?dd+' Tagen':Math.round(dd/7)+' Wochen')));}}}
-    else if(key==='tdee'){
-      const ks=[];for(let i=1;i<=28;i++){const d=day(addDays(t,-i));if(d.n)ks.push(d.kcal);}
-      if(!reg||ks.length<10)out.push(tile('Verbrauch geschätzt','–','braucht 10 Tage Essen und 4 Wiegungen'));
-      else{const v=Math.round((mean(ks)-reg.slope*7700)/10)*10;out.push(tile('Verbrauch geschätzt','≈ '+k(v),'kcal pro Tag (Ø gegessen '+k(mean(ks))+')'));}}
+    else if(key==='tdee'){out.push(tdeeTile());}
     else if(key==='start'){const f=list[0];out.push(dtile('seit Beginn',f&&last&&f!==last?last.kg-f.kg:null,f?'seit '+shortDateY(f.date):''));}
     else if(key==='minmax'){const r=days.filter(x=>x.date>addDays(t,-30)).map(x=>x.kg);out.push(tile('Tief / Hoch 30 T',r.length?kg1(Math.min(...r))+' / '+kg1(Math.max(...r)):'–',r.length?'Spanne '+nf1.format(Math.max(...r)-Math.min(...r))+' kg':''));}
     else if(key==='freq'){const n=days.filter(x=>x.date>addDays(t,-30)).length;out.push(tile('Wiegungen 30 T',String(n),n>=12?'sehr regelmäßig':n>=4?'etwa '+nf1.format(n/30*7)+' pro Woche':'öfter wiegen macht die Trends genauer'));}
@@ -5992,11 +6041,116 @@ function tabsFade(){const t=document.getElementById('tabs');if(!t)return;const m
   t.classList.toggle('fl',m&&t.scrollLeft>4);t.classList.toggle('fr',m&&t.scrollLeft<t.scrollWidth-t.clientWidth-4);}
 (function(){const t=document.getElementById('tabs');if(t)t.addEventListener('scroll',tabsFade,{passive:true});addEventListener('resize',tabsFade);})();
 
+/* ================= 1.6: Verbrauch (Gesamtumsatz) aus Essen + Gewichtstrend ================= *
+ * Verbrauch ≈ Ø gegessen − Gewichtsveränderung × 7.700 kcal/kg. Gewichtsveränderung = Steigung einer Geraden durch die Wiegungen
+ * (glättet Wasser-Schwankungen). Bereich (±) aus der Unsicherheit der Steigung und der Schwankung des Essens: wird mit mehr Daten enger.
+ * Gezählt werden nur Tage mit Einträgen, die nicht offensichtlich unvollständig sind (unter 40 % des Tagesziels). */
+const KCAL_PER_KG=7700;
+function wDays(){const m=new Map();weights().forEach(w=>{const a=m.get(w.date)||[];a.push(+w.kg);m.set(w.date,a);});return [...m.entries()].map(([date,a])=>({date,kg:a.reduce((s,v)=>s+v,0)/a.length})).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);}
+const dayIdx=(s,base)=>Math.round((parse(s)-parse(base))/864e5);   /* gerundet: Zeitumstellung */
+/* Gerade durch die Wiegungen zwischen from und to → {slope (kg/Tag), se, n, span, at(date)} */
+function wLine(from,to,days){
+  const pts=(days||wDays()).filter(d=>d.date>=from&&d.date<=to);if(pts.length<3)return null;
+  const xs=pts.map(p=>dayIdx(p.date,from)),ys=pts.map(p=>p.kg),span=Math.max(...xs)-Math.min(...xs);if(span<5)return null;
+  const n=xs.length,mx=xs.reduce((a,b)=>a+b,0)/n,my=ys.reduce((a,b)=>a+b,0)/n;let sxy=0,sxx=0;xs.forEach((x,i)=>{sxy+=(x-mx)*(ys[i]-my);sxx+=(x-mx)*(x-mx);});
+  const slope=sxy/sxx,b0=my-slope*mx,res=ys.reduce((a,y,i)=>a+Math.pow(y-(b0+slope*xs[i]),2),0);
+  const se=n>2?Math.sqrt(res/(n-2)/sxx):0.05;
+  return {slope,se,n,span,at:s=>b0+slope*dayIdx(s,from)};
+}
+/* Tage mit (vermutlich vollständigen) Einträgen */
+function fullDays(from,to){const out=[];let s=from;while(s<=to){const d=S.by[s];if(d&&d.n&&d.kcal>=0.4*(goalOn(s).kcalDay||2000))out.push(s);s=addDays(s,1);}return out;}
+/* Verbrauch für die L Tage bis einschließlich 'end' */
+function tdeeAt(end,L){
+  L=L||28;const from=addDays(end,-L+1),wl=wLine(from,end);if(!wl||wl.n<4||wl.span<10)return null;
+  const ds=fullDays(from,end);if(ds.length<10)return null;
+  const ks=ds.map(s=>S.by[s].kcal),avg=ks.reduce((a,b)=>a+b,0)/ks.length,sd=Math.sqrt(ks.reduce((a,v)=>a+(v-avg)*(v-avg),0)/Math.max(1,ks.length-1));
+  const logged=(()=>{let n=0,s=from;while(s<=end){if(S.by[s]&&S.by[s].n)n++;s=addDays(s,1);}return n;})();
+  const kcal=avg-wl.slope*KCAL_PER_KG,pm=Math.sqrt(Math.pow(wl.se*KCAL_PER_KG,2)+Math.pow(sd/Math.sqrt(ks.length),2));
+  return {kcal:Math.round(kcal/10)*10,pm:Math.max(50,Math.round(pm/10)*10),avgIn:avg,slope:wl.slope,nW:wl.n,nD:ds.length,skipped:logged-ds.length,from,to:end,L};
+}
+/* Verlauf: Schätzung am Ende jeder der letzten Wochen */
+function tdeeSeries(weeks){const t=today(),out=[];for(let i=(weeks||12)-1;i>=0;i--){const e=addDays(t,-1-7*i),x=tdeeAt(e);if(x)out.push(x);}return out;}
+/* Aktuelle Schätzung (bis gestern, heute läuft noch) – im Speicher je Datenstand */
+function tdeeNow(){const key=(S.data.diary||[]).length+'|'+(S.data.weights||[]).length+'|'+today();if(S.tdeeK!==key){S.tdeeK=key;S.tdeeV=tdeeAt(addDays(today(),-1));}return S.tdeeV;}
+/* Gewichtsveränderung im Zeitraum (Gerade durch die Wiegungen, eine Woche Vorlauf) */
+function wChange(from,to){
+  const len=dayIdx(to,from)+1,ws=wDays().filter(w=>w.date>=addDays(from,-7)&&w.date<=to);if(ws.length<3)return null;
+  /* Wiegungen müssen den Zeitraum ungefähr abdecken, sonst wäre es hochgerechnet */
+  const gap=Math.max(2,Math.round(len*0.3));if(ws[0].date>addDays(from,gap)||ws[ws.length-1].date<addDays(to,-gap))return null;
+  const wl=wLine(addDays(from,-7),to,ws);if(!wl)return null;return wl.slope*len;}
+const kgS=v=>v===null||v===undefined?'–':(Math.abs(v)<0.05?'±0,0':(v<0?'−':'+')+nf1.format(Math.abs(v)))+' kg';
+
+/* ---------- Energie-Block für Wochen- und Monatsrückblick ---------- */
+function enData(from,to){
+  const t=today();if(to>=t)to=addDays(t,-1);if(to<from)return null;
+  const used=[];let s=from;while(s<=to){if(S.by[s]&&S.by[s].n)used.push(s);s=addDays(s,1);}if(!used.length)return null;
+  const eaten=used.reduce((a,x)=>a+S.by[x].kcal,0),goal=used.reduce((a,x)=>a+(goalOn(x).kcalDay||0),0);
+  const est=tdeeAt(addDays(from,-1))||tdeeAt(to);
+  const vsT=est?est.kcal*used.length-eaten:null;
+  return {used:used.length,days:dayIdx(to,from)+1,underGoal:goal-eaten,est,vsT,expKg:vsT===null?null:-vsT/KCAL_PER_KG,actKg:wChange(from,to)};
+}
+function enHtml(from,to){
+  const x=enData(from,to);if(!x)return '';
+  const row=(l,v,sub,cls)=>`<div class="en-r${cls?' '+cls:''}"><span>${l}${sub?`<small>${sub}</small>`:''}</span><b class="num">${v}</b></div>`;
+  const ug=x.underGoal;
+  return `<h3 class="wr-h">Energie</h3><div class="en">
+    ${row(ug>=0?'Unter deinem Ziel':'Über deinem Ziel',k(Math.abs(ug))+' kcal',x.used<x.days?x.used+' von '+x.days+' Tagen mit Einträgen':'',ug>=0?'good':'bad')}
+    ${!mods().gewicht?'':x.est?row(x.vsT>=0?'Unter deinem Verbrauch':'Über deinem Verbrauch',k(Math.abs(x.vsT))+' kcal','Verbrauch ≈ '+k(x.est.kcal)+' kcal pro Tag')
+      +row('Rechnerisch',kgS(x.expKg),'Defizit ÷ 7.700 kcal pro kg'+(x.used<x.days?', nur Tage mit Einträgen':''))
+      +(x.actKg!==null?row('Tatsächlich',kgS(x.actKg),'Gewichtstrend, ohne Wasser-Schwankungen'):row('Tatsächlich','–','zu wenig Wiegungen'))
+      :`<p class="small muted" style="margin:6px 0 0">Verbrauch noch unbekannt: Dafür braucht die App etwa 2 Wochen Einträge und mindestens 4 Wiegungen.</p>`}
+  </div>`;
+}
+
+/* ---------- Kachel und Fenster im Reiter Gewicht ---------- */
+function tdeeTile(){
+  const x=tdeeNow();
+  if(!x)return `<div class="tt" data-act="tdeeOpen" role="button"><small>Verbrauch geschätzt</small><b class="num">–</b><span>braucht 2 Wochen Einträge und 4 Wiegungen</span></div>`;
+  return `<div class="tt tt-tap" data-act="tdeeOpen" role="button"><small>Verbrauch geschätzt ›</small><b class="num">≈ ${k(x.kcal)}</b><span>kcal pro Tag · ± ${k(x.pm)}</span></div>`;
+}
+function tdeeChart(ser){
+  if(ser.length<2)return '';
+  const W=340,H=150,pl=8,pr=8,pt=14,pb=22,lo=Math.min(...ser.map(x=>x.kcal-x.pm)),hi=Math.max(...ser.map(x=>x.kcal+x.pm)),rg=Math.max(200,hi-lo);
+  const X=i=>pl+i*(W-pl-pr)/(ser.length-1),Y=v=>pt+(1-(v-lo+rg*0.08)/(rg*1.16))*(H-pt-pb);
+  const band='M'+ser.map((x,i)=>X(i).toFixed(1)+' '+Y(x.kcal+x.pm).toFixed(1)).join(' L')+' L'+ser.slice().reverse().map((x,i)=>X(ser.length-1-i).toFixed(1)+' '+Y(x.kcal-x.pm).toFixed(1)).join(' L')+'Z';
+  const line='M'+ser.map((x,i)=>X(i).toFixed(1)+' '+Y(x.kcal).toFixed(1)).join(' L');
+  const g=goalOn(today()).kcalDay,gy=g>=lo-rg*0.08&&g<=lo+rg*1.08?Y(g):null;
+  return `<svg class="tdee-ch" viewBox="0 0 ${W} ${H}"><path d="${band}" fill="var(--brand)" opacity=".13"/>${gy!==null?`<line x1="${pl}" x2="${W-pr}" y1="${gy}" y2="${gy}" stroke="var(--ink)" stroke-opacity=".35" stroke-dasharray="4 4"/><text x="${W-pr}" y="${gy-4}" font-size="9.5" text-anchor="end" fill="var(--muted)">dein Ziel ${k(g)}</text>`:''}
+    <path d="${line}" fill="none" stroke="var(--brand)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    ${ser.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.kcal)}" r="${i===ser.length-1?3.6:2.4}" fill="var(--brand)"><title>${shortDate(x.to)}: ≈ ${k(x.kcal)} ± ${k(x.pm)}</title></circle>`).join('')}
+    <text x="${pl}" y="${H-6}" font-size="9.5" fill="var(--muted)">${shortDate(ser[0].to)}</text><text x="${W-pr}" y="${H-6}" font-size="9.5" text-anchor="end" fill="var(--muted)">${shortDate(ser[ser.length-1].to)}</text></svg>`;
+}
+function tdeeHtml(){
+  const x=tdeeNow(),ser=tdeeSeries(12),g=goalOn(today()).kcalDay;
+  if(!x)return `<h2>Verbrauch</h2><p class="sub">Noch zu wenig Daten. Die App braucht etwa 2 Wochen mit Einträgen und mindestens 4 Wiegungen in den letzten 4 Wochen. Dann steht hier, wie viel du tatsächlich am Tag verbrauchst.</p>`;
+  const diff=x.kcal-g,wk=-diff*7/KCAL_PER_KG;
+  return `<h2>Dein Verbrauch</h2><p class="sub" style="margin-top:0">Geschätzt aus deinem Essen und deinem Gewichtstrend der letzten 4 Wochen.</p>
+    <div class="tdee-big"><b class="num">≈ ${k(x.kcal)}</b><span>kcal pro Tag · ± ${k(x.pm)}</span></div>
+    <div class="en">
+      <div class="en-r"><span>Ø gegessen<small>${x.nD} Tage gezählt${x.skipped?', '+x.skipped+' unvollständige ausgelassen':''}</small></span><b class="num">${k(x.avgIn)} kcal</b></div>
+      <div class="en-r"><span>Gewichtstrend<small>${x.nW} Wiegungen</small></span><b class="num">${kgS(x.slope*7)} / Woche</b></div>
+      <div class="en-r ${diff>=0?'good':'bad'}"><span>Dein Ziel ${k(g)} kcal<small>${diff>=0?'liegt so weit unter deinem Verbrauch':'liegt über deinem Verbrauch'}</small></span><b class="num">${diff>=0?'−':'+'}${k(Math.abs(diff))} kcal</b></div>
+      <div class="en-r"><span>Wenn du genau dein Ziel isst<small>rechnerisch</small></span><b class="num">${kgS(wk)} / Woche</b></div>
+    </div>
+    ${ser.length>=2?`<h3 class="wr-h">So hat sich die Schätzung entwickelt</h3>${tdeeChart(ser)}<p class="small muted" style="margin:2px 0 0">Jeder Punkt = Schätzung aus den 4 Wochen davor. Die Fläche zeigt den Bereich.</p>`:''}
+    <details class="clb" style="margin-top:12px"><summary>Wie wird das gerechnet?</summary><div class="small" style="line-height:1.5">
+      <p>Verbrauch = Ø gegessen + abgenommenes Gewicht × 7.700 kcal ÷ Tage. Das ist dein <b>Gesamtumsatz</b>: alles, was du am Tag verbrauchst, mit Bewegung und Training. Der <b>Grundumsatz</b> (nur der Körper in Ruhe) ist kleiner und lässt sich so nicht ermitteln.</p>
+      <p>Für das Gewicht zählt eine Gerade durch alle Wiegungen, so fallen Wasser-Schwankungen weniger ins Gewicht. Der Bereich (±) wird enger, je regelmäßiger du wiegst und einträgst.</p>
+      <p>Gut zu wissen: Vergessene Einträge lassen den Verbrauch niedriger aussehen. In den ersten Wochen einer Diät verliert man zusätzlich Wasser, dann wirkt der Verbrauch etwas zu hoch.</p></div></details>
+    <button class="btn" data-act="close" style="margin-top:12px">Schließen</button>`;
+}
+/* Zeile unter „Ziele“ in den Einstellungen */
+function tdeeGoalHint(){
+  const x=typeof tdeeNow==='function'&&S.data&&mods().gewicht&&(S.data.weights||[]).length?tdeeNow():null;if(!x)return '';
+  const g=goalOn(today()).kcalDay,diff=x.kcal-g;
+  return `<p class="small muted tdee-hint">Dein Verbrauch liegt geschätzt bei ≈ ${k(x.kcal)} kcal (± ${k(x.pm)}). ${diff>=0?`Dein Ziel ${k(g)} liegt ca. ${k(diff)} kcal darunter, das sind etwa ${nf1.format(diff*7/KCAL_PER_KG)} kg pro Woche.`:`Dein Ziel ${k(g)} liegt ca. ${k(-diff)} kcal darüber. Schöpfst du es voll aus, wären das rechnerisch etwa ${nf1.format(-diff*7/KCAL_PER_KG)} kg pro Woche mehr.`} <button class="linkbtn" data-act="tdeeOpen" style="display:inline;margin:0;padding:0">Mehr</button></p>`;
+}
+document.addEventListener('click',ev=>{const el=ev.target.closest&&ev.target.closest('[data-act=tdeeOpen]');if(!el)return;openSheet(tdeeHtml());});
 /* ================= v43: Extras =================
    Serie (Tage am Stück im kcal-Ziel), Wochenrückblick beim ersten Start der Woche, Jahresübersicht (Heatmap),
    Gewichts-Meilensteine. Alles in Einstellungen → Extras schaltbar.
    Standard: Serie, Rückblick, Jahresübersicht an; Meilensteine aus. */
-const fun=()=>{const s=(S.data&&S.data.settings)||{};return {streak:s.streak!==false,weekReview:s.weekReview!==false,heatmap:s.heatmap!==false,mile:Object.assign({on:false,step:1},s.mile||{})};};
+const fun=()=>{const s=(S.data&&S.data.settings)||{};return {streak:s.streak!==false,weekReview:s.weekReview!==false,monthReview:s.monthReview!==false,heatmap:s.heatmap!==false,mile:Object.assign({on:false,step:1},s.mile||{})};};
 const inGoal=s=>{const d=S.by[s];return !!(d&&d.n&&d.kcal<=goalOn(s).kcalDay);};
 
 /* ---------- Serie ---------- */
@@ -6093,6 +6247,7 @@ function wrHtml(mon){
       ${topP?`<div>${ICON.rezepte}<span>Meiste Eiweiß: <b>${esc(topP[0])}</b> (${g1(topP[1])} g)</span></div>`:''}
       ${stT>=2?`<div class="wr-stt">${PEN}<span><b>${stT} Tage</b> am Stück eingetragen</span></div>`:''}
       ${st>=2?`<div class="wr-st">${FLAME}<span><b>${st} Tage</b> am Stück im kcal-Ziel</span></div>`:''}</div>
+    ${typeof enHtml==='function'?enHtml(mon,sun):''}
     <div id="wrRecs">${wrRecHtml(mon)}</div>${wrCompHtml(mon)}
     <button class="btn ghost wr-share" data-act="wrShare" data-mon="${mon}">${SHARE_ICO}Rückblick teilen</button>
     <div class="row2" style="margin-top:10px"><button class="btn ghost" data-act="wrWeek" data-mon="${mon}">Woche ansehen</button><button class="btn" data-act="wrClose">Schließen</button></div></div>`;
@@ -6171,6 +6326,7 @@ async function wrShare(mon){
   if(wc&&wc.week!==null)tiles.push(['Gewicht diese Woche',sgn(wc.week)]);
   if(wc&&Math.abs(wc.total)>=0.1)tiles.push(wc.total<0?['Abgenommen seit '+shortDate(wc.since)+wc.since.slice(2,4),nf1.format(-wc.total)+' kg']:['Gewicht seit '+shortDate(wc.since)+wc.since.slice(2,4),sgn(wc.total)]);
   if(x.trained)tiles.push(['Training',x.trained+'× trainiert']);
+  {const en=typeof enData==='function'?enData(mon,addDays(mon,6)):null;if(en&&en.underGoal>0)tiles.push(['Unter dem Ziel',k(en.underGoal)+' kcal']);}
   const file=await wrCard({kw:'Wochenrückblick · KW '+isoWeek(mon),range:shortDate(mon)+' bis '+shortDate(addDays(mon,6)),title:h1,tiles,days:x.days.map(s=>({v:day(s).kcal,g:goalOn(s).kcalDay,n:day(s).n}))});
   const text=`Mein Wochenrückblick KW ${isoWeek(mon)}: ${h1} ${x.inK} von ${x.used.length||7} Tagen im kcal-Ziel`+(wc&&wc.week!==null?`, ${sgn(wc.week)} diese Woche`:'')+(wc&&Math.abs(wc.total)>=0.1&&wc.total<0?`, insgesamt ${nf1.format(-wc.total)} kg abgenommen`:'')+(stT>=2?`, ${stT} Tage am Stück eingetragen`:'')+(st>=2?`, ${st} Tage am Stück im Ziel`:'')+'.';
   shareOut({files:[file],text,title:'Wochenrückblick'});
@@ -6185,7 +6341,7 @@ async function wrCard(o){
   g.fillStyle=ink;g.font=`700 76px ${head}`;g.fillText(o.title,W/2,P+125);
   // Balken
   const bx=P,by=P+180,bw=W-2*P,bh=330;rr(bx,by,bw,bh,36,tint);
-  const max=Math.max(...o.days.map(d=>Math.max(d.v,d.g*1.15)),1),cw=(bw-80)/7,DS2=['Mo','Di','Mi','Do','Fr','Sa','So'];
+  const max=Math.max(...o.days.map(d=>Math.max(d.v,d.g*1.15)),1),cw=(bw-80)/o.days.length,DS2=o.labels||['Mo','Di','Mi','Do','Fr','Sa','So'];
   o.days.forEach((d,i)=>{const x=bx+40+i*cw+cw*0.22,w=cw*0.56,base=by+bh-70,hh=(bh-120)*d.v/max;
     if(d.n)rr(x,base-hh,w,Math.max(hh,8),12,d.v>d.g?bad:brand);
     const gy=base-(bh-120)*d.g/max;g.strokeStyle='rgba(30,35,32,.35)';g.setLineDash([8,8]);g.lineWidth=3;g.beginPath();g.moveTo(x-10,gy);g.lineTo(x+w+10,gy);g.stroke();g.setLineDash([]);
@@ -6201,7 +6357,7 @@ async function wrCard(o){
     g.textAlign='left';g.fillStyle=muted;g.font=`500 27px ${font}`;g.fillText(t[0],x+32,y+50);
     g.fillStyle=ink;g.font=`700 52px ${font}`;g.fillText(t[1],x+32,y+115);});
   g.textAlign='center';g.fillStyle=muted;g.font=`500 26px ${font}`;g.fillText('Ernährungstagebuch',W/2,H-50);
-  const url=c.toDataURL('image/png');return dataUrlToFile(url,'wochenrueckblick-kw'+o.kw.replace(/\D/g,'')+'.png');
+  const url=c.toDataURL('image/png');return dataUrlToFile(url,o.file||('wochenrueckblick-kw'+o.kw.replace(/\D/g,'')+'.png'));
 }
 
 /* ---------- Gewichts-Meilensteine ---------- */
@@ -6248,6 +6404,8 @@ function funSetHtml(){
   return tg('streak',f.streak,'Serien','Tage am Stück eingetragen und Tage am Stück im kcal-Ziel, ganz klein unter Heute')
     +tg('weekReview',f.weekReview,'Wochenrückblick','Fragt beim ersten Start der Woche, ob du die letzte Woche sehen willst')
     +`<button class="linkbtn" data-act="wrNow" style="margin:-2px 0 10px">Letzte Woche jetzt ansehen</button>`
+    +tg('monthReview',f.monthReview,'Monatsrückblick','Fragt beim ersten Start im neuen Monat, ob du den letzten Monat sehen willst')
+    +`<button class="linkbtn" data-act="mrNow" style="margin:-2px 0 10px">Letzten Monat jetzt ansehen</button>`
     +tg('heatmap',f.heatmap,'Jahresübersicht','Die letzten 12 Monate als Kästchen oben im Verlauf')
     +(m.gewicht?`<div class="sw"><div><b>Gewichts-Meilensteine</b><span>Kleine Feier bei jeder neuen runden Zahl und am Zielgewicht</span></div><label class="tg"><input type="checkbox" data-mile="on" ${f.mile.on?'checked':''}><i></i></label></div>
       ${f.mile.on?`<div class="sw"><div><b>Meilenstein alle</b><span>${f.mile.best?'Nächster: '+(f.mile.dir==='up'?'über ':'unter ')+(f.mile.dir==='up'?f.mile.best+(f.mile.step||1):f.mile.best-(f.mile.step||1))+' kg':'Ab deinem nächsten Gewicht'}</span></div><select class="in-t" style="width:96px" data-mile="step">${[1,2,5].map(n=>`<option value="${n}" ${(f.mile.step||1)===n?'selected':''}>${n} kg</option>`).join('')}</select></div>`:''}`:'');
@@ -6264,7 +6422,7 @@ document.addEventListener('change',ev=>{
   const box=document.querySelector('[data-sec=fun] .sec-b');if(box)box.innerHTML=funSetHtml();
   const sm=document.querySelector('[data-sec=fun] summary small');if(sm)sm.textContent=funSub();
 });
-document.addEventListener('change',ev=>{const t=ev.target;if(!t.dataset||!['streak','weekReview','heatmap'].includes(t.dataset.opt))return;
+document.addEventListener('change',ev=>{const t=ev.target;if(!t.dataset||!['streak','weekReview','monthReview','heatmap'].includes(t.dataset.opt))return;
   setTimeout(()=>{const sm=document.querySelector('[data-sec=fun] summary small');if(sm)sm.textContent=funSub();},0);});
 document.addEventListener('click',ev=>{
   const el=ev.target.closest&&ev.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
@@ -6282,6 +6440,155 @@ document.addEventListener('click',ev=>{
   if(a==='wrWeek'){closeSheet();S.week=el.dataset.mon;go('woche');return;}
   if(a==='wrNow'){openWeekReview(addDays(monday(today()),-7));return;}
   if(a==='wrOpen'){openWeekReview(el.dataset.mon);return;}
+});
+/* ================= 1.6: Monatsrückblick =================
+ * Beim ersten Start im neuen Monat: kleines Fenster (wie beim Wochenrückblick). Fällt das auf einen Montag, kommt an dem Tag nur der Monatsrückblick,
+ * der Wochenrückblick beim nächsten Öffnen. settings.mrSeen = 'JJJJ-MM' (alle Geräte), settings.monthReview = false schaltet ab.
+ * Für vergangene Monate: Link in der Ansicht Monat. Teilen als Bild ohne Körpergewicht. */
+const ymOf=s=>s.slice(0,7),prevYm=ym=>{const [y,m]=ym.split('-').map(Number);return iso(new Date(y,m-2,1)).slice(0,7);};
+const ymName=ym=>{const [y,m]=ym.split('-').map(Number);return MONTHS[m-1]+' '+y;};
+function ymDays(ym,upto){const [y,m]=ym.split('-').map(Number),n=new Date(y,m,0).getDate(),out=[];for(let i=1;i<=n;i++){const s=ym+'-'+pad(i);if(!upto||s<=upto)out.push(s);}return out;}
+function mrData(ym){
+  const t=today(),all=ymDays(ym),ds=all.filter(s=>s<t),used=ds.filter(s=>S.by[s]&&S.by[s].n);
+  const pDays=ymDays(prevYm(ym)),pUsed=pDays.filter(s=>S.by[s]&&S.by[s].n);
+  const avg=(arr,f)=>arr.length?arr.reduce((a,s)=>a+S.by[s][f],0)/arr.length:null;
+  const kcal=used.reduce((a,s)=>a+S.by[s].kcal,0),goal=used.reduce((a,s)=>a+(goalOn(s).kcalDay||0),0);
+  const tr=mods().training&&typeof trDays==='function'?trDays():null;
+  const water=ds.map(s=>typeof waterOf==='function'?waterOf(day(s)).ml:0).filter(v=>v>0);
+  return {ym,all,days:ds,used,pUsed,kcal,goal,
+    inK:used.filter(inGoal).length,inP:used.filter(s=>S.by[s].p>=goalOn(s).proteinDay).length,
+    pInK:pUsed.filter(inGoal).length,
+    avgK:avg(used,'kcal'),avgP:avg(used,'p'),pAvgK:avg(pUsed,'kcal'),pAvgP:avg(pUsed,'p'),
+    trained:tr?ds.filter(s=>tr.has(s)).length:null,pTrained:tr?pDays.filter(s=>tr.has(s)).length:null,
+    water:water.length?water.reduce((a,b)=>a+b,0)/water.length:null,waterN:water.length,
+    wDelta:ds.length?wChange(ds[0],ds[ds.length-1]):null};
+}
+function mrHead(x){
+  const M=MONTHS[+x.ym.slice(5,7)-1];
+  if(!x.used.length)return ['Ruhiger '+M,'In diesem Monat gibt es keine Einträge.'];
+  const r=x.inK/x.used.length,under=x.kcal<=x.goal;
+  if(r>=0.8&&under)return ['Starker '+M+'!',`${x.inK} von ${x.used.length} Tagen im kcal-Ziel. Richtig gut.`];
+  if(r>=0.55||under)return ['Guter '+M,`${x.inK} von ${x.used.length} Tagen im kcal-Ziel${under?', insgesamt unter dem Ziel':''}.`];
+  return [M+': knapp drüber',`${x.inK} von ${x.used.length} Tagen im kcal-Ziel. Neuer Monat, neues Glück.`];
+}
+const mrDelta=(v,p,f,unit,lowerGood)=>{if(v===null||p===null||p===undefined)return '';const d=v-p;if(Math.abs(d)<(unit==='g'?0.5:5))return 'wie im Vormonat';
+  const good=lowerGood?d<0:d>0;return `<i class="${good?'up':'dn'}">${d>0?'+':'−'}${f(Math.abs(d))}${unit?' '+unit:''}</i> zum Vormonat`;};
+function mrCal(x){
+  const t=today(),first=x.ym+'-01',lead=wd(first),cells=[];
+  for(let i=0;i<lead;i++)cells.push('<i></i>');
+  x.all.forEach(s=>{const d=S.by[s],g=goalOn(s),fut=s>=t;
+    const cls=fut?'fut':!d||!d.n?'none':d.kcal>g.kcalDay?'over':d.p>=g.proteinDay?'okp':'ok';
+    cells.push(`<button class="mc ${cls}" ${fut?'disabled':`data-act="mrDay" data-d="${s}"`} title="${shortDate(s)}${d&&d.n?': '+k(d.kcal)+' kcal':''}">${+s.slice(8)}</button>`);});
+  return `<div class="mcal">${DS.map(h=>`<b>${h.slice(0,2)}</b>`).join('')}${cells.join('')}</div>
+    <div class="mleg"><span class="ok">im Ziel</span><span class="okp">+ Eiweiß</span><span class="over">drüber</span><span class="none">kein Eintrag</span></div>`;
+}
+/* Beste Woche: Wochen mit mindestens 4 Tagen im Monat, die meisten Tage im Ziel, dann nah am Ziel */
+function mrBestWeek(x){
+  const by={};x.used.forEach(s=>{const m=monday(s);(by[m]=by[m]||[]).push(s);});
+  let best=null;Object.entries(by).forEach(([m,ds])=>{if(ds.length<4)return;const inK=ds.filter(inGoal).length,sc=inK/ds.length-ds.reduce((a,s)=>a+Math.max(0,S.by[s].kcal-goalOn(s).kcalDay),0)/ds.length/1000;
+    if(!best||sc>best.sc)best={m,ds,inK,sc,avg:ds.reduce((a,s)=>a+S.by[s].kcal,0)/ds.length};});
+  return best;
+}
+/* Top 5 aus dem Monat */
+function mrTops(x){
+  const rec={},food={};
+  x.used.forEach(s=>{const d=S.by[s];MEALS.forEach(ml=>{const seen=new Set();(d.meals[ml]?d.meals[ml].items:[]).forEach(e=>{
+    if(e.recipe){const key=e.recipe+'|'+(e.time||'');if(seen.has(key))return;seen.add(key);rec[e.recipe]=(rec[e.recipe]||0)+1;return;}
+    if(typeof isWater==='function'&&isWater(e))return;food[e.name]=(food[e.name]||0)+1;});});});
+  const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,5);
+  /* neu ausprobiert: Rezepte, die zum ersten Mal in diesem Monat gegessen wurden */
+  const firstAt={};(S.data.diary||[]).forEach(r=>{const n=r[10];if(!n)return;if(!firstAt[n]||r[1]<firstAt[n])firstAt[n]=r[1];});
+  const neu=Object.keys(rec).filter(n=>firstAt[n]&&ymOf(firstAt[n])===x.ym);
+  return {rec:top(rec),food:top(food),prot:typeof topSources==='function'?topSources(x.used,'p',5):[],neu};
+}
+function mrNewHtml(neu){
+  if(!neu.length)return '';
+  return `<h3 class="wr-h">Neu ausprobiert</h3><div class="wr-recs">${neu.map(n=>{const r=recipeBy(n),v=r?rRating(n):0;
+    return `<div class="wr-rec ${r&&!v?'new':''}">${pThumb(n)||`<span class="pthumb wr-noimg" style="--ph:${recColor(n)}">${ICON.rezepte}</span>`}<div class="wr-rn"><b>${esc(n)}</b><small>${r&&!v?'noch nicht bewertet':'neu in diesem Monat'}</small></div>${r?starsHtml(n,v,{act:'mrRate'}):''}</div>`;}).join('')}</div>`;
+}
+function mrSpark(x){
+  const ws=wDays().filter(w=>x.days.length&&w.date>=x.days[0]&&w.date<=x.days[x.days.length-1]);if(ws.length<2)return '';
+  const lo=Math.min(...ws.map(w=>w.kg)),hi=Math.max(...ws.map(w=>w.kg)),rg=Math.max(0.5,hi-lo),W=120,H=34;
+  const X=w=>dayIdx(w.date,x.days[0])/Math.max(1,x.days.length-1)*W,Y=w=>2+(1-(w.kg-lo)/rg)*(H-4);
+  return `<svg class="mr-spark" viewBox="0 0 ${W} ${H}"><path d="M${ws.map(w=>X(w).toFixed(1)+' '+Y(w).toFixed(1)).join(' L')}" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+}
+function mrHtml(ym){
+  const x=mrData(ym),[h1,h2]=mrHead(x),T=mrTops(x),bw=mrBestWeek(x),best=x.used.slice().sort((a,b)=>{const sc=s=>(inGoal(s)?1:0)+(S.by[s].p>=goalOn(s).proteinDay?1:0)-Math.abs(S.by[s].kcal-goalOn(s).kcalDay*.95)/goalOn(s).kcalDay;return sc(b)-sc(a);})[0];
+  const ls=longestStreak(x.days);
+  const tiles=[];
+  tiles.push(['Tage eingetragen',`${x.used.length}<span>/${x.days.length}</span>`,x.pUsed.length?'Vormonat '+x.pUsed.length:'']);
+  tiles.push(['Tage im kcal-Ziel',`${x.inK}<span>/${x.used.length||x.days.length}</span>`,x.pUsed.length?'Vormonat '+x.pInK:'']);
+  tiles.push(['Eiweiß-Ziel erreicht',`${x.inP}<span>/${x.used.length||x.days.length}</span>`,'']);
+  tiles.push(['Ø kcal pro Tag',x.avgK!==null?k(x.avgK):'–',mrDelta(x.avgK,x.pAvgK,k,'',true)]);
+  tiles.push(['Ø Eiweiß pro Tag',x.avgP!==null?g1(x.avgP)+' g':'–',mrDelta(x.avgP,x.pAvgP,g1,'g',false)]);
+  if(mods().gewicht&&x.wDelta!==null)tiles.push(['Gewicht im Monat',kgS(x.wDelta),mrSpark(x),'w']);
+  if(x.trained||x.pTrained)tiles.push(['Trainingstage',String(x.trained),'Vormonat '+x.pTrained]);
+  if(x.water!==null)tiles.push(['Ø Wasser pro Tag',litTxt(x.water),x.waterN===1?'1 Tag eingetragen':x.waterN+' Tage eingetragen']);
+  const list=(h,arr,f)=>arr.length?`<div class="mr-top"><b>${h}</b><ol>${arr.map(([n,v])=>`<li><span>${esc(n)}</span><em>${f(v)}</em></li>`).join('')}</ol></div>`:'';
+  const cs=[];x.days.forEach(s=>(S.comp[s]||[]).forEach(c=>cs.push(c)));const sus=cs.length&&typeof wrSuspects==='function'?wrSuspects(cs):[];
+  const last=x.days[x.days.length-1]||x.all[x.all.length-1];
+  return `<div class="wr mr"><div class="wr-top"><small>Monatsrückblick · ${ymName(ym)}</small><h2>${h1}</h2><p>${h2}</p></div>
+    ${mrCal(x)}
+    <div class="wr-tiles">${tiles.map(([l,v,sub,c])=>`<div${c?` class="mr-${c}"`:''}><small>${l}</small><b class="num">${v}</b>${sub?`<em>${sub}</em>`:''}</div>`).join('')}</div>
+    ${x.days.length?enHtml(x.days[0],last):''}
+    <h3 class="wr-h">Highlights</h3><div class="wr-facts">
+      ${bw?`<div>${ICON.woche||ICON.check}<span>Beste Woche: <b>KW ${isoWeek(bw.m)}</b>, ${bw.inK} von ${bw.ds.length} Tagen im Ziel, Ø ${k(bw.avg)} kcal</span></div>`:''}
+      ${ls>=2?`<div class="wr-st">${FLAME}<span>Längste Serie: <b>${ls} Tage</b> am Stück im kcal-Ziel</span></div>`:''}
+      ${best?`<div>${ICON.check||'✓'}<span>Bester Tag: <b>${DAYS[wd(best)]}, ${shortDate(best)}</b> · ${k(S.by[best].kcal)} kcal · ${g1(S.by[best].p)} g Eiweiß</span></div>`:''}</div>
+    ${T.rec.length||T.food.length||T.prot.length?`<h3 class="wr-h">Deine Top 5</h3><div class="mr-tops">${list('Rezepte',T.rec,v=>v+'×')}${list('Lebensmittel',T.food,v=>v+'×')}${list('Eiweißquellen',T.prot,v=>g1(v)+' g')}</div>`:''}
+    <div id="mrNew">${mrNewHtml(T.neu)}</div>
+    ${mods().beschwerden?`<h3 class="wr-h">Beschwerden</h3>${cs.length?`<p class="wr-hint" style="margin:0 0 6px">${cs.length} ${cs.length===1?'Beschwerde':'Beschwerden'} an ${new Set(cs.map(c=>c.date)).size} Tagen.</p><div class="wr-sus">${sus.length?`<b>Vermutung</b><span>Danach kamen oft Beschwerden (am selben oder am nächsten Tag):</span>${sus.map(s=>`<span class="wr-sx"><em>${esc(s.n)}</em> ${s.hit} von ${s.eaten} Mal</span>`).join('')}`:`<b>Vermutung</b><span>Noch kein klares Muster.</span>`}<small>Nur ein Hinweis aus deinen Einträgen, keine Diagnose.</small></div>`:'<p class="wr-hint" style="margin:0">Keine Beschwerden in diesem Monat.</p>'}`:''}
+    <button class="btn ghost wr-share" data-act="mrShare" data-ym="${ym}">${SHARE_ICO}Rückblick teilen</button>
+    <div class="row2" style="margin-top:10px"><button class="btn ghost" data-act="mrMonth" data-ym="${ym}">Monat ansehen</button><button class="btn" data-act="wrClose">Schließen</button></div></div>`;
+}
+function openMonthReview(ym){openSheet(mrHtml(ym));if(typeof loadImages==='function')loadImages();}
+/* Teilen: Balken je Woche (Ø kcal pro Tag gegen Ø Ziel), Kacheln ohne Körpergewicht */
+async function mrShare(ym){
+  const x=mrData(ym),[h1]=mrHead(x),en=typeof enData==='function'&&x.days.length?enData(x.days[0],x.days[x.days.length-1]):null;
+  const by={};x.days.forEach(s=>{const m=monday(s);(by[m]=by[m]||[]).push(s);});
+  const wk=Object.keys(by).sort().map(m=>{const u=by[m].filter(s=>S.by[s]&&S.by[s].n);return {v:u.length?u.reduce((a,s)=>a+S.by[s].kcal,0)/u.length:0,g:by[m].reduce((a,s)=>a+goalOn(s).kcalDay,0)/by[m].length,n:u.length,lbl:'KW'+isoWeek(m)};});
+  const tiles=[['Tage im kcal-Ziel',x.inK+'/'+(x.used.length||x.days.length)],['Eiweiß-Ziel',x.inP+'/'+(x.used.length||x.days.length)],['Ø kcal pro Tag',x.avgK!==null?k(x.avgK):'–'],['Ø Eiweiß pro Tag',x.avgP!==null?g1(x.avgP)+' g':'–']];
+  const ls=longestStreak(x.days);if(ls>=2)tiles.push(['Längste Serie im Ziel',ls+' Tage',2]);
+  if(mods().gewicht&&x.wDelta!==null)tiles.push(['Gewicht im Monat',kgS(x.wDelta)]);
+  if(en&&en.underGoal>0)tiles.push(['Unter dem Ziel',k(en.underGoal)+' kcal']);
+  if(x.trained)tiles.push(['Training',x.trained+' Tage']);
+  const file=await wrCard({kw:'Monatsrückblick',range:ymName(ym),title:h1,tiles,days:wk,labels:wk.map(w=>w.lbl),file:'monatsrueckblick-'+ym+'.png'});
+  const text=`Mein Monatsrückblick ${ymName(ym)}: ${h1} ${x.inK} von ${x.used.length||x.days.length} Tagen im kcal-Ziel`+(mods().gewicht&&x.wDelta!==null?`, ${kgS(x.wDelta)} im Monat`:'')+(ls>=2?`, längste Serie ${ls} Tage`:'')+'.';
+  shareOut({files:[file],text,title:'Monatsrückblick'});
+}
+/* Beim ersten Start im neuen Monat. Gibt true zurück, solange der Monatsrückblick dran ist (dann wartet der Wochenrückblick). */
+function mrAuto(){
+  if(!S.data||!fun().monthReview)return false;
+  if(S.mrShown)return true;if(S.mrDone)return false;
+  if(DEMO&&!window.WR_TEST)return false;
+  if(+today().slice(8)>10){S.mrDone=true;return false;}   /* nur in den ersten 10 Tagen des Monats fragen, später über Monat oder Extras */
+  const cur=ymOf(today()),last=prevYm(cur);let seen=null;try{seen=localStorage.getItem('et-mr');}catch(e){}
+  if(seen===cur||S.data.settings.mrSeen===cur){S.mrDone=true;return false;}
+  const x=mrData(last);if(x.used.length<7){S.mrDone=true;return false;}
+  if($('#sheet.on')||$('#incpop')||$('#intro')||$('#wrpop')||$('#mrpop'))return true;
+  S.mrShown=true;
+  const el=document.createElement('div');el.id='mrpop';el.className='incpop wrpop';el.setAttribute('role','dialog');
+  el.innerHTML=`<div class="incpop-i">${ICON.monat||ICON.woche||ICON.check}</div><div class="incpop-t"><b>Monatsrückblick ${MONTHS[+last.slice(5,7)-1]} ansehen?</b><span>${x.inK} von ${x.used.length} Tagen im kcal-Ziel · Ø ${k(x.avgK)} kcal</span></div>
+    <div class="incpop-a"><button class="linkbtn wr-off" data-act="mrPop" data-v="off">Nicht mehr anzeigen</button><span style="flex:1"></span><button class="linkbtn" data-act="mrPop" data-v="no">Nein</button><button class="btn" data-act="mrPop" data-v="yes" data-ym="${last}">Ja</button></div>`;
+  setTimeout(()=>{if($('#sheet.on')||$('#incpop')||$('#intro')){S.mrShown=false;return;}document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));mrMarkSeen();},1400);
+  return true;
+}
+function mrMarkSeen(){const cur=ymOf(today());try{localStorage.setItem('et-mr',cur);}catch(e){}
+  if(S.data.settings.mrSeen!==cur){const s=JSON.parse(JSON.stringify(S.data.settings));s.mrSeen=cur;commit('saveSettings',[s]);}}
+function mrPopClose(){const el=$('#mrpop');if(!el)return;el.classList.remove('on');setTimeout(()=>el.remove(),250);}
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest&&ev.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
+  if(a==='mrPop'){const v=el.dataset.v;mrPopClose();
+    if(v==='yes')openMonthReview(el.dataset.ym);
+    if(v==='off'){const s=JSON.parse(JSON.stringify(S.data.settings));s.monthReview=false;commit('saveSettings',[s]);toast('Monatsrückblick aus. In den Einstellungen unter Extras wieder einschaltbar.');}
+    return;}
+  if(a==='mrNow'){openMonthReview(prevYm(ymOf(today())));return;}
+  if(a==='mrOpen'){openMonthReview(el.dataset.ym);return;}
+  if(a==='mrShare'){mrShare(el.dataset.ym);return;}
+  if(a==='mrMonth'){closeSheet();S.month=el.dataset.ym;go('monat');return;}
+  if(a==='mrDay'){closeSheet();S.day=el.dataset.d;go('heute');return;}
+  if(a==='mrRate'){ev.stopPropagation();const n=el.dataset.n,v=nextRating(rRating(n),+el.dataset.i);commit('setRating',[n,v]);vibe(8);
+    const box=$('#mrNew'),b=$('#sheet [data-act=mrShare]');if(box&&b)box.innerHTML=mrNewHtml(mrTops(mrData(b.dataset.ym)).neu);if(typeof loadImages==='function')loadImages();return;}
 });
 
 /* ================= Sheets (Overlays) ================= */
@@ -6505,7 +6812,7 @@ function openSettings(){
   ${m.gewicht?`<label class="f"><span>Zielgewicht (kg, optional)</span><input class="in-t num" inputmode="decimal" id="gWt" value="${g2().weight?String(g2().weight).replace('.',','):''}" placeholder="kein Ziel"></label>`:''}
   <label class="f"><span>Gilt ab</span><input type="date" class="in-t" id="gFrom" value="${today()}"></label>
   <p class="sub" style="margin:-4px 0 12px">Frühere Tage behalten ihre alten Ziele. Das Wochenziel gilt ab Montag dieser Woche.</p>
-  <button class="btn" data-act="saveGoals">Ziele speichern</button>${goalHistHtml()}`)}
+  ${typeof tdeeGoalHint==='function'?tdeeGoalHint():''}<button class="btn" data-act="saveGoals">Ziele speichern</button>${goalHistHtml()}`)}
   ${tabOn('gewicht',S.data.settings)?sec('wtr','Gewicht-Trends',wCfg().trends.length+' Trends ausgewählt',wTrendSettings()):''}
   ${canAIset()?sec('ai','KI-Helfer',aiSub(),aiSetHtml()):''}
   ${grp('App')}
@@ -7036,7 +7343,7 @@ const Demo=(()=>{
     data.settings.modules.training=true;
     data.recipeStats={'Linsen-Curry':{n:4,rating:9},'Protein-Pancakes':{n:6,rating:8},'Overnight Oats mit Beeren':{n:9,rating:7}};data.imgWanted={'Gemüse-Omelett':true};
     data.settings.modules.wochenplan=true;data.settings.modules.rezepte=true;
-    for(let i=40;i>=0;i-=2)data.weights.push({row:i+2,date:addDays(t,-i),time:'07:10',kg:Math.round((84.6-i*0.06+Math.sin(i)*0.35)*10)/10,note:''});
+    for(let i=40;i>=0;i-=2)data.weights.push({row:i+2,date:addDays(t,-i),time:'07:10',kg:Math.round((83.0+i*0.05+Math.sin(i)*0.35)*10)/10,note:''});
     foods=[['Lachsfilet TK','Golden Seafood',190,20,0,0,12,0,'Packung',250,'Open Food Facts',0.2,'nein',0,0],['Erbsen TK','',81,5.4,11,4,0.4,5,'EL',15,'BLS',0,'nein',0,0],['Rote Linsen','',339,24,49,2,1.5,11,'','', 'BLS',0,'nein',0,0],['Hähnchenbrust roh','',110,23,0,0,1.5,0,'','', 'BLS',0.2,'nein',0,0],['Basmatireis roh','',349,7.1,77,0.2,0.8,1.4,'','', 'BLS',0,'nein',0,0],['Brokkoli roh','',34,2.8,2.7,1.7,0.4,3,'','', 'BLS',0,'nein',0,0],['Lachsfilet roh','',203,20,0,0,13.6,0,'','', 'BLS',0.1,'nein',0,0],['Kartoffeln roh','',71,2,15,0.8,0.1,2,'','', 'BLS',0,'nein',0,0],['Skyr','',63,11,4,4,0.2,0,'','', 'BLS',0.1,'nein',4,0],['Heidelbeeren','',57,0.6,11,10,0.6,4.9,'','', 'BLS',0,'nein',0,0],['Magerquark','',67,12,4,4,0.3,0,'','', 'BLS',0.1,'nein',4,0],['Banane roh','',95,1.2,20,17,0.2,2,'Stück',120,'BLS',0,'nein',0,0],['Haferflocken','',370,13,59,1,7,10,'','', 'BLS',0,'nein',0,0],['Hühnerei roh','',137,13,1.5,0.5,9,0,'Stück',54,'BLS',null,'',null,null],['Orangensaft','',43,0.7,9,8.5,0.2,0.2,'','','BLS',0,'nein',0,0],['Apfel roh','',54,0.3,12,10,0.2,2,'','','BLS',0,'nein',0,0]];
   }
   const NUM=[6,7,8,9,11,12,13,15,16];
