@@ -1,5 +1,18 @@
 [
  {
+  "v": "1.18",
+  "d": "02.12.2026",
+  "items": [
+   "Rezept aus einem Link: bei „Neues Rezept → ✨ Rezept einfach hinschreiben“ einfach den Link einfügen (Chefkoch, Blogs, YouTube, TikTok). Zutaten, Schritte und Zeit kommen von der Seite, die Nährwerte rechnet die KI",
+   "Android: im Browser, in TikTok oder YouTube auf „Teilen“ → Tagebuch – das Rezept wird direkt geholt (eventuell App einmal neu installieren, damit sie im Teilen-Menü erscheint)",
+   "Instagram gibt den Text ohne Anmeldung leider nicht heraus: dann Screenshots von den Zutaten machen und als Foto geben",
+   "Reste vom Vorkochen: im Kochplan „Ganzes Rezept kochen“ oder „+1 Portion für später“, die App zeigt, was übrig ist, und plant es mit einem Tipp auf eine freie Mahlzeit ein (kauft nichts doppelt)",
+   "Heute zeigt „Im Kühlschrank“, der Wochenplan die Reste oben",
+   "Vorwoche übernehmen: „Kochen am“ wandert jetzt mit in die neue Woche",
+   "Braucht das neue Script 1.12"
+  ]
+ },
+ {
   "v": "1.17",
   "d": "02.12.2026",
   "items": [

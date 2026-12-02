@@ -20,6 +20,9 @@ try{(function(){var m=location.hash.match(/^#verbinden=(.+)$/);if(!m)return;var 
   if(c&&c.key&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(c.url)){window.etSetConn(c.url,c.key);localStorage.setItem('et-cl-open','1');}
   var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),sa=navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
   if(!(ios&&!sa))history.replaceState(null,'',location.pathname+location.search);})();}catch(e){}
+/* 1.18: an die App geteilt (Android „Teilen“ → Tagebuch): Link/Text merken, die App öffnet ihn als neues Rezept */
+try{(function(){if(!location.search)return;var q=new URLSearchParams(location.search),u=q.get('url')||'',t=q.get('text')||'',ti=q.get('title')||'';if(!u&&!t&&!ti)return;
+  var m=(u+' '+t).match(/https?:\/\/[^\s<>"']+/i),v=m?(m[0]+(t&&t.indexOf(m[0])<0?' '+t:'')):(ti?ti+'\n':'')+t;localStorage.setItem('et-share-in',v.slice(0,3000));history.replaceState(null,'',location.pathname+location.hash);})();}catch(e){}
 /* Geteiltes Rezept (#rezept=ID) merken, die App öffnet es nach dem Laden */
 try{(function(){var m=location.hash.match(/^#rezept=([A-Za-z0-9]{6,32})$/);if(!m)return;localStorage.setItem('et-share-open',m[1]);history.replaceState(null,'',location.pathname+location.search);})();}catch(e){}
 window.ET_FONTS={"System": "-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Arial,sans-serif", "Manrope": "'Manrope',sans-serif", "Nunito": "'Nunito',sans-serif", "Fredoka": "'Fredoka',sans-serif", "Outfit": "'Outfit',sans-serif", "Space Grotesk": "'Space Grotesk',sans-serif", "Playfair Display": "'Playfair Display',serif", "Cormorant Garamond": "'Cormorant Garamond',serif"};
@@ -1916,6 +1919,14 @@ body.cooking{overflow:hidden}
 }
 .streak::before{inset:-10px -1px}
 @media (min-width:700px){.sheet.wide{max-width:none}}   /* vorher griff max-width 560 px, „breite“ Fenster blieben schmal */
+/* 1.18: Reste */
+.kprest{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--muted)}
+.kprest>span{font-weight:600}.kprest .linkbtn{margin:0;font-size:12.5px}
+.kpw.rest{background:color-mix(in srgb,var(--warn,#c80) 10%,var(--soft))}
+.restsl{display:flex;flex-wrap:wrap;gap:8px}
+.banner.prest{margin-bottom:10px}
+.prest-t{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:10px 14px}.prest-t span{flex:1;min-width:0}.prest-t .pbtn{flex:none}
+.kprest-a{display:block;margin:8px 0 0;font-size:12.5px;text-align:left;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -1943,7 +1954,7 @@ body.cooking{overflow:hidden}
 <div class="toast" id="toast"></div>
 
 <script>
-const NEU_LOG=[{"v": "1.17", "d": "02.12.2026", "items": ["Tagebuch: sortiert nach Datum und Uhrzeit. Nachträge landen beim richtigen Tag, kein Tag steht mehr doppelt", "Mehrere Geräte: Der Wochenplan speichert nur noch die geänderten Tage. Ein Handy mit altem Stand überschreibt nicht mehr, was am PC an anderen Tagen geplant wurde", "Ist das Sheet kurz belegt, wird der Eintrag gleich nochmal geschickt statt verworfen", "Selbst eintragen: auf Wunsch gleich in deine Lebensmittel übernehmen („1 Riegel (45 g)“ wird zur Portion)", "Nährwerte ändern speichert nur, wenn du wirklich etwas geändert hast", "Kleine Knöpfe (Kochen, Einplanen, „!“, Serien) lassen sich leichter treffen; unten verdeckt der Plus-Knopf nichts mehr", "PC: Wochenplan-Kopf kompakter, Tooltips für die Knöpfe oben; Rezept-Editor mit breiterer Mengen-Spalte", "Braucht das neue Script 1.11"]}, {"v": "1.16", "d": "02.12.2026", "items": ["Falsche Werte aus dem Netz? Beim Lebensmittel auf ✏️ tippen und die Werte pro 100 g von der Packung eintragen. Wird fürs nächste Mal gespeichert", "Schon eingetragen? Eintrag antippen → Ändern → „✏️ Nährwerte ändern“; auf Wunsch wird das Lebensmittel gleich mit korrigiert", "Braucht das neue Script 1.10"]}, {"v": "1.15", "d": "02.12.2026", "items": ["Wochen- und Monatsrückblick: wie viel du seit deinem Höchststand runter hast (und seit Beginn), im Rückblick und beim Teilen – ohne dein Gewicht selbst"]}, {"v": "1.14", "d": "02.12.2026", "items": ["Einkaufsliste: Basics, die du immer daheim hast (Salz, Pfeffer, Öl …), stehen nicht mehr drauf. Mit 🏠 bei einer Zutat dazunehmen oder unten selbst eintragen", "Einkaufsliste: zeigt, welche geplanten Rezepte nicht drauf sind und warum; „Ganze Woche“ nimmt auch schon vergangene Tage mit", "Rezept bearbeiten: Menge ändern rechnet die Nährwerte automatisch mit (20 g → 30 g)", "Rezept bearbeiten: Zutat umbenannt → Werte aus der Datenbank (Reis, Nudeln & Co. roh gewogen), sonst rechnet die KI", "Rezept bearbeiten: Zutaten am Griff ⠿ verschieben", "Woche planen: Kochzeit pro Tag egal (Standard), kurz, mittel oder lang", "Woche planen: nur Rezepte ab z. B. 4 Sternen (Mehr Optionen)", "Woche planen: neue Rezepte sucht die KI jetzt auch im Web", "Woche planen: kompaktere Auswahl, Knöpfe unter „Mehr Optionen“ funktionieren wieder", "Rezeptfilter gelten überall gleich und bleiben gespeichert, bis du sie zurücksetzt", "„Öffentl. Kochbuch“ mit kleineren Knöpfen in einer Zeile"]}, {"v": "1.13", "d": "02.12.2026", "items": ["Woche planen: Kästchen antippen = planen → warm → kalt → leer, lange drücken = selbst etwas fest einplanen (📌), z. B. einen bestimmten Snack oder „Essen gehen“", "Woche planen: pro Tag „Kochen“ kurz (bis 20 min), mittel (bis 35 min) oder lang", "Woche planen: nur an bestimmten Tagen kochen, dazwischen gibt es Vorgekochtes", "Woche planen: „Rest ergänzen“ füllt nur die Lücken, wenn du schon etwas von Hand geplant hast", "Woche planen: in der Vorschau „Selbst auswählen …“ (Rezept, Vorlage oder Lebensmittel) und „Nichts (leer)“", "Woche planen: Frühstücke und Snacks ohne Rezept (z. B. Skyr mit Früchten, Shake, Proteinriegel), die du schon öfter gegessen hast, und deine Vorlagen", "Woche planen: Wünsche frei eintippen („nur 1x Hähnchen, kein Fisch“)", "Woche planen: neue Rezepte aus dem Öffentlichen Kochbuch und „✨ Neue Rezepte vorschlagen“ (Gemini, sonst Auftrag an Claude); nach dem Ausprobieren: behalten oder löschen", "Vorlieben in den Einstellungen: ♥ esse ich gern, ✕ esse ich nicht (steht auch für Claude und Gemini in der Tabelle)", "Barcode geht jetzt auch am iPhone und am PC, dazu „Strichcode fotografieren“ ohne KI", "„Das ist neu“ bei neuen Versionen"]}, {"v": "1.12", "d": "02.12.2026", "items": ["✨ Woche planen aus deinen Rezepten, mit Wischen für andere Rezepte", "🍳 Kochplan: was an welchem Tag gekocht wird, Vorkochen für spätere Tage", "Kochmodus: Rezept im Vollbild Schritt für Schritt", "Rezepte nach Portionen filtern", "Rückmeldungen sind beim „!“ zu sehen, Bilder im Öffentlichen Kochbuch"]}, {"v": "1.11", "d": "01.12.2026", "items": ["Einstellungen gelten auf allen Geräten, mit Sicherung zum Zurückholen", "Verlauf: Ø für 7, 30 oder 90 Tage", "Gewicht: erwartete Linie aus deinem Essen"]}];
+const NEU_LOG=[{"v": "1.18", "d": "02.12.2026", "items": ["Rezept aus einem Link: bei „Neues Rezept → ✨ Rezept einfach hinschreiben“ einfach den Link einfügen (Chefkoch, Blogs, YouTube, TikTok). Zutaten, Schritte und Zeit kommen von der Seite, die Nährwerte rechnet die KI", "Android: im Browser, in TikTok oder YouTube auf „Teilen“ → Tagebuch – das Rezept wird direkt geholt (eventuell App einmal neu installieren, damit sie im Teilen-Menü erscheint)", "Instagram gibt den Text ohne Anmeldung leider nicht heraus: dann Screenshots von den Zutaten machen und als Foto geben", "Reste vom Vorkochen: im Kochplan „Ganzes Rezept kochen“ oder „+1 Portion für später“, die App zeigt, was übrig ist, und plant es mit einem Tipp auf eine freie Mahlzeit ein (kauft nichts doppelt)", "Heute zeigt „Im Kühlschrank“, der Wochenplan die Reste oben", "Vorwoche übernehmen: „Kochen am“ wandert jetzt mit in die neue Woche", "Braucht das neue Script 1.12"]}, {"v": "1.17", "d": "02.12.2026", "items": ["Tagebuch: sortiert nach Datum und Uhrzeit. Nachträge landen beim richtigen Tag, kein Tag steht mehr doppelt", "Mehrere Geräte: Der Wochenplan speichert nur noch die geänderten Tage. Ein Handy mit altem Stand überschreibt nicht mehr, was am PC an anderen Tagen geplant wurde", "Ist das Sheet kurz belegt, wird der Eintrag gleich nochmal geschickt statt verworfen", "Selbst eintragen: auf Wunsch gleich in deine Lebensmittel übernehmen („1 Riegel (45 g)“ wird zur Portion)", "Nährwerte ändern speichert nur, wenn du wirklich etwas geändert hast", "Kleine Knöpfe (Kochen, Einplanen, „!“, Serien) lassen sich leichter treffen; unten verdeckt der Plus-Knopf nichts mehr", "PC: Wochenplan-Kopf kompakter, Tooltips für die Knöpfe oben; Rezept-Editor mit breiterer Mengen-Spalte", "Braucht das neue Script 1.11"]}, {"v": "1.16", "d": "02.12.2026", "items": ["Falsche Werte aus dem Netz? Beim Lebensmittel auf ✏️ tippen und die Werte pro 100 g von der Packung eintragen. Wird fürs nächste Mal gespeichert", "Schon eingetragen? Eintrag antippen → Ändern → „✏️ Nährwerte ändern“; auf Wunsch wird das Lebensmittel gleich mit korrigiert", "Braucht das neue Script 1.10"]}, {"v": "1.15", "d": "02.12.2026", "items": ["Wochen- und Monatsrückblick: wie viel du seit deinem Höchststand runter hast (und seit Beginn), im Rückblick und beim Teilen – ohne dein Gewicht selbst"]}, {"v": "1.14", "d": "02.12.2026", "items": ["Einkaufsliste: Basics, die du immer daheim hast (Salz, Pfeffer, Öl …), stehen nicht mehr drauf. Mit 🏠 bei einer Zutat dazunehmen oder unten selbst eintragen", "Einkaufsliste: zeigt, welche geplanten Rezepte nicht drauf sind und warum; „Ganze Woche“ nimmt auch schon vergangene Tage mit", "Rezept bearbeiten: Menge ändern rechnet die Nährwerte automatisch mit (20 g → 30 g)", "Rezept bearbeiten: Zutat umbenannt → Werte aus der Datenbank (Reis, Nudeln & Co. roh gewogen), sonst rechnet die KI", "Rezept bearbeiten: Zutaten am Griff ⠿ verschieben", "Woche planen: Kochzeit pro Tag egal (Standard), kurz, mittel oder lang", "Woche planen: nur Rezepte ab z. B. 4 Sternen (Mehr Optionen)", "Woche planen: neue Rezepte sucht die KI jetzt auch im Web", "Woche planen: kompaktere Auswahl, Knöpfe unter „Mehr Optionen“ funktionieren wieder", "Rezeptfilter gelten überall gleich und bleiben gespeichert, bis du sie zurücksetzt", "„Öffentl. Kochbuch“ mit kleineren Knöpfen in einer Zeile"]}, {"v": "1.13", "d": "02.12.2026", "items": ["Woche planen: Kästchen antippen = planen → warm → kalt → leer, lange drücken = selbst etwas fest einplanen (📌), z. B. einen bestimmten Snack oder „Essen gehen“", "Woche planen: pro Tag „Kochen“ kurz (bis 20 min), mittel (bis 35 min) oder lang", "Woche planen: nur an bestimmten Tagen kochen, dazwischen gibt es Vorgekochtes", "Woche planen: „Rest ergänzen“ füllt nur die Lücken, wenn du schon etwas von Hand geplant hast", "Woche planen: in der Vorschau „Selbst auswählen …“ (Rezept, Vorlage oder Lebensmittel) und „Nichts (leer)“", "Woche planen: Frühstücke und Snacks ohne Rezept (z. B. Skyr mit Früchten, Shake, Proteinriegel), die du schon öfter gegessen hast, und deine Vorlagen", "Woche planen: Wünsche frei eintippen („nur 1x Hähnchen, kein Fisch“)", "Woche planen: neue Rezepte aus dem Öffentlichen Kochbuch und „✨ Neue Rezepte vorschlagen“ (Gemini, sonst Auftrag an Claude); nach dem Ausprobieren: behalten oder löschen", "Vorlieben in den Einstellungen: ♥ esse ich gern, ✕ esse ich nicht (steht auch für Claude und Gemini in der Tabelle)", "Barcode geht jetzt auch am iPhone und am PC, dazu „Strichcode fotografieren“ ohne KI", "„Das ist neu“ bei neuen Versionen"]}, {"v": "1.12", "d": "02.12.2026", "items": ["✨ Woche planen aus deinen Rezepten, mit Wischen für andere Rezepte", "🍳 Kochplan: was an welchem Tag gekocht wird, Vorkochen für spätere Tage", "Kochmodus: Rezept im Vollbild Schritt für Schritt", "Rezepte nach Portionen filtern", "Rückmeldungen sind beim „!“ zu sehen, Bilder im Öffentlichen Kochbuch"]}, {"v": "1.11", "d": "01.12.2026", "items": ["Einstellungen gelten auf allen Geräten, mit Sicherung zum Zurückholen", "Verlauf: Ø für 7, 30 oder 90 Tage", "Gewicht: erwartete Linie aus deinem Essen"]}];
 /* ================= Grundlagen ================= */
 const MEALS=['Frühstück','Mittagessen','Abendessen','Snacks / Sonstiges','Getränke'];
 const DRINK_MEAL='Getränke',PLAN_MEALS=MEALS.slice(0,4);   /* 1.4: Getränke = über den Tag getrunken; Wochenplan bleibt bei 4 Mahlzeiten */
@@ -2009,8 +2020,8 @@ function navTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{}
 function topTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{},top=navTopOf(s);return tabOrder(s).filter(key=>tabOn(key,s)&&top.includes(key)).map(key=>ALL_TABS.find(t=>t[0]===key));}
 
 var DEMO_IMG={};
-const APP_VERSION='1.17';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
-const MIN_SCRIPT=49;   /* so neu muss Code.gs mindestens sein */
+const APP_VERSION='1.18';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
+const MIN_SCRIPT=50;   /* so neu muss Code.gs mindestens sein */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf0=new Intl.NumberFormat('de-DE',{maximumFractionDigits:0});
@@ -3511,6 +3522,9 @@ const planOf=d=>((S.data.plan||{})[d]||[]);
 const recipeBy=n=>{const l=S.data.recipes||[];return l.find(r=>r.name===n)||(n?l.find(r=>norm(r.name).trim()===norm(n).trim()):null);};
 const tplBy=n=>(S.data.templates||[]).find(t=>t.name===n);
 const pid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const isRest=it=>/^r_/.test(String(it&&it.id||''));   /* 1.18: eingeplanter Rest (schon gekocht, nichts einkaufen) */
+/* Gericht kopieren: neue ID (Reste bleiben Reste), „Kochen am“ um gleich viele Tage verschieben (vorher zeigte es auf die alte Woche) */
+const planCopyIt=(it,from,to)=>Object.assign({},it,{id:isRest(it)?'r_'+pid().slice(1):pid(),done:false,prep:it.prep?addDays(it.prep,dayIdx(to,from)):it.prep});
 const fineMouse=()=>matchMedia('(hover:hover) and (pointer:fine)').matches;
 /* Name ohne Klammer am Ende, z. B. "Pangasius (HelloFresh, 4 Portionen)" -> "pangasius" */
 const baseName=s=>norm(String(s||'').replace(/\s*\([^)]*\)\s*$/,'')).trim();
@@ -3566,7 +3580,7 @@ function vWochenplan(){
     bar=`<div class="banner pcopybar">${ICON.copy}<div style="flex:1"><b>Gerichte aus KW ${isoWeek(mon)} übernehmen</b><div class="small muted">Mit <b>+</b> am Gericht landet es am selben Wochentag in</div>
       <select class="in-t" id="pTarget">${opts.map(w=>`<option value="${w}" ${w===tgt?'selected':''}>KW ${isoWeek(w)}${w===cur?' (diese Woche)':w===addDays(cur,7)?' (nächste Woche)':''}</option>`).join('')}</select></div>
       <button class="pbtn" data-act="planCopyAll" data-to="${tgt}">Alle übernehmen</button></div>`;}
-  h=h.replace('<div class="pboard">',bar+'<div class="pboard">');
+  h=h.replace('<div class="pboard">',bar+(typeof restBanner==='function'?restBanner(addDays(mon,-4),addDays(mon,6)):'')+'<div class="pboard">');
   days.forEach(({d,i,its,v})=>{
     const gd=goalOn(d).kcalDay,over=v.kcal>gd,pct=gd?Math.min(100,v.kcal/gd*100):0,emptyM=PLAN_MEALS.filter(m=>!its.some(x=>x.meal===m));
     h+=`<div class="pday ${d===t?'today':''} ${d<t?'past':''}" style="--c:${i+2}">
@@ -3579,7 +3593,7 @@ function vWochenplan(){
         <div class="pcl"><i></i>${MEAL_SHORT[m]}</div>
         ${list.map(it=>{const vv=planVals(it),miss=it.type==='recipe'&&!recipeBy(it.name);
           return `<div class="pwrap swr"><button class="swa swa-l" data-act="swPlanEat" data-d="${d}" data-id="${it.id}" tabindex="-1">${ICON.check}<span>Gegessen<br>eintragen</span></button><button class="swa swa-r" data-act="swPlanDel" data-d="${d}" data-id="${it.id}" tabindex="-1"><span>Entfernen?</span></button><button class="pitem ${it.done?'done':''}" data-act="planItem" data-d="${d}" data-id="${it.id}"${drag}>${pThumb(it.name)}
-          <span class="pn"><b>${esc(it.name)}</b><small class="num">${it.type==='text'?'eigener Eintrag':fmtN(it.portions||1)+' Port.'}${vv.kcal?' · '+k(vv.kcal)+' kcal':''}${miss?' · Rezept fehlt':''}${it.prep&&it.prep!==d?' · 🍱 '+(it.prep<d?'vom '+DS[wd(it.prep)]:'am '+DS[wd(it.prep)]+' gekocht'):''}</small></span>${it.done&&!tgt?`<span class="pok" title="eingetragen">${ICON.check}</span>`:''}</button>${tgt?`<button class="pcopy" data-act="planCopyOne" data-d="${d}" data-id="${it.id}" data-to="${tgt}" title="In KW ${isoWeek(tgt)} übernehmen" aria-label="${esc(it.name)} in KW ${isoWeek(tgt)} übernehmen">${ICON.plus}</button>`:''}</div>`;}).join('')}
+          <span class="pn"><b>${esc(it.name)}</b><small class="num">${it.type==='text'?'eigener Eintrag':fmtN(it.portions||1)+' Port.'}${vv.kcal?' · '+k(vv.kcal)+' kcal':''}${miss?' · Rezept fehlt':''}${isRest(it)?' · 🥡 Rest vom '+DS[wd(it.prep||d)]:it.prep&&it.prep!==d?' · 🍱 '+(it.prep<d?'vom '+DS[wd(it.prep)]:'am '+DS[wd(it.prep)]+' gekocht'):''}</small></span>${it.done&&!tgt?`<span class="pok" title="eingetragen">${ICON.check}</span>`:''}</button>${tgt?`<button class="pcopy" data-act="planCopyOne" data-d="${d}" data-id="${it.id}" data-to="${tgt}" title="In KW ${isoWeek(tgt)} übernehmen" aria-label="${esc(it.name)} in KW ${isoWeek(tgt)} übernehmen">${ICON.plus}</button>`:''}</div>`;}).join('')}
         <button class="padd" data-act="planAdd" data-d="${d}" data-m="${m}" aria-label="${MEAL_SHORT[m]} am ${DS[i]} planen">${ICON.plus}</button></div>`;
     });
     h+=`<div class="pchips">${emptyM.map(m=>`<button data-act="planAdd" data-d="${d}" data-m="${m}" style="--mc:${MEAL_COLOR[m]}"><i></i>${MEAL_SHORT[m]}</button>`).join('')}</div></div>`;
@@ -3683,7 +3697,7 @@ const cookOf=it=>it.cook!==null&&it.cook!==undefined&&it.cook!==''?+it.cook:(+it
 /* 1.14: „Ganze Woche“ nimmt auch schon vergangene Tage mit (Einstellung je Woche auf dem Gerät) */
 const shopAll=mon=>!!store.get('et-shopall-'+mon);
 const shopDayOk=(mon,d)=>shopAll(mon)||d>=today();
-function shopRecipes(mon){const out=[];for(let i=0;i<7;i++){const d=addDays(mon,i);if(!shopDayOk(mon,d))continue;planOf(d).forEach(it=>{if(!it.done&&it.type==='recipe'&&recipeBy(it.name))out.push({d,it});});}return out;}
+function shopRecipes(mon){const out=[];for(let i=0;i<7;i++){const d=addDays(mon,i);if(!shopDayOk(mon,d))continue;planOf(d).forEach(it=>{if(!it.done&&it.type==='recipe'&&!isRest(it)&&recipeBy(it.name))out.push({d,it});});}return out;}
 function shopOverHtml(){
   const mon=S.pweek,rs=shopRecipes(mon),ex=shopExtra();
   const all=shopAll(mon),skip=shopSkipped(mon),past=mon<=today()&&addDays(mon,6)>=today()&&mon<today();
@@ -3697,12 +3711,12 @@ function shopOverHtml(){
 }
 /* Geplante Rezepte, die nicht auf die Liste kommen – mit Grund */
 function shopSkipped(mon){const out=[];for(let i=0;i<7;i++){const d=addDays(mon,i);planOf(d).forEach(it=>{if(it.type!=='recipe')return;
-  const why=it.done?'schon gegessen':!shopDayOk(mon,d)?'Tag ist vorbei („Ganze Woche“ nimmt ihn mit)':!recipeBy(it.name)?'Rezept nicht gefunden (umbenannt oder gelöscht?)':'';if(why)out.push({d,it,why});});}return out;
+  const why=it.done?'schon gegessen':isRest(it)?'Rest vom '+DS[wd(it.prep||d)]+', schon gekocht':!shopDayOk(mon,d)?'Tag ist vorbei („Ganze Woche“ nimmt ihn mit)':!recipeBy(it.name)?'Rezept nicht gefunden (umbenannt oder gelöscht?)':'';if(why)out.push({d,it,why});});}return out;
 }
 function shopItems(mon){
   const agg=new Map();
   for(let i=0;i<7;i++){if(!shopDayOk(mon,addDays(mon,i)))continue;planOf(addDays(mon,i)).forEach(it=>{
-    if(it.done||it.type!=='recipe')return;const r=recipeBy(it.name);if(!r)return;const f=cookOf(it)/(r.portions||1);
+    if(it.done||it.type!=='recipe'||isRest(it))return;const r=recipeBy(it.name);if(!r)return;const f=cookOf(it)/(r.portions||1);
     r.items.forEach(x=>{
       const a=String(x.amount||'').trim(),m=a.match(/^(?:ca\.\s*)?(\d+(?:[.,]\d+)?)\s*(g|kg|ml|l|Stück|Stk\.?|EL|TL|Dose|Dosen|Bund|Prise)?\b/i);
       const key=norm(x.name);let e=agg.get(key);if(!e){e={name:x.name,units:{},raw:[],from:new Set()};agg.set(key,e);}
@@ -3823,9 +3837,9 @@ function drawRecipeEdit(){
   const kiTop=!R.old&&!R.aiDone&&typeof kiOn==='function'&&kiOn();
   const mic=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
   openSheet(`${kiTop?(R.aiOpen||R.aiText?`<div class="reai open"><button class="reai-h" data-act="reAiToggle">✨ <b>Rezept einfach hinschreiben</b><i>▴</i></button>
-      <div class="reai-t"><textarea class="in-t" id="reAiText" rows="3" placeholder="z. B. Chili, 4 Portionen: 500 g Rinderhack, 2 Dosen Kidneybohnen, 1 Dose Mais">${esc(R.aiText||'')}</textarea>${mic?`<button class="reai-mic" data-act="reMic" aria-label="Sprechen" title="Sprechen">🎤</button>`:''}</div>
+      <div class="reai-t"><textarea class="in-t" id="reAiText" rows="3" placeholder="z. B. Chili, 4 Portionen: 500 g Rinderhack, 2 Dosen Kidneybohnen … oder einfach einen Link einfügen (Chefkoch, Blog, YouTube, TikTok)">${esc(R.aiText||'')}</textarea>${mic?`<button class="reai-mic" data-act="reMic" aria-label="Sprechen" title="Sprechen">🎤</button>`:''}</div>
       <button class="btn" data-act="reAiGo" id="reAiGo" style="margin-top:6px">${geminiPrimary()?'✨ Felder ausfüllen lassen':'✨ An die KI geben'}</button>
-      <p class="hint" style="margin:4px 0 0">${geminiPrimary()?'Die KI füllt alles aus, du prüfst und speicherst.':'Die KI legt es beim nächsten Gespräch an.'}</p></div>`
+      <p class="hint" style="margin:4px 0 0">${geminiPrimary()?'Die KI füllt alles aus, du prüfst und speicherst. Auch mit Link: am Handy im Browser oder in TikTok/YouTube „Teilen“ → Tagebuch.':'Die KI legt es beim nächsten Gespräch an.'}</p></div>`
       :`<button class="reai-c" data-act="reAiToggle">✨ <b>Rezept einfach hinschreiben</b><i>▾</i></button>`):''}
     <p class="sub re-sub">Mengen und Werte fürs ganze Rezept.</p>
     <div class="row2 re-top"><label class="f"><span>Name</span><input class="in-t" id="reName" value="${esc(R.name)}" placeholder="z. B. Linsen-Curry"></label>
@@ -3889,6 +3903,7 @@ function reSave(){
   const oi=instrFor(R.old||name),ing=oi?oi.ingredients:[];
   const ins=steps.length||notes.length||ing.length?{title:oi&&R.old===name?oi.title:name,ingredients:ing,steps,notes}:null;
   commit('saveRecipe',[rec,R.old,ins]);
+  if(R.srcMin){const m=Object.assign({},uiPref('rmin',{}));m[name]=R.srcMin;uiSet('rmin',m);}   /* Kochzeit laut Quelle für „Woche planen“ */
   if(R.dropImg&&!R.file)removeRecipeImage(name);
   if(R.file)pickRecipeImage(name,R.file);
   else if(R.pick)pickRecipeImageUrl(name,R.pick.url,R.pick.credit);
@@ -3905,6 +3920,11 @@ function reSave(){
 /* --- Heute: was für heute geplant ist --- */
 function planToday(){
   if(!mods().wochenplan)return '';
+  const rl=S.day===today()&&typeof restList==='function'?restList().filter(x=>x.cd<=today()):[];
+  const rh=rl.length?`<div class="card prest-t">🥡 <span><b>Im Kühlschrank:</b> ${rl.map(x=>esc(x.name)+' ('+fmtN(x.left)+' Port.)').join(', ')}</span><button class="pbtn" data-act="restPlan" data-key="${esc(rl[0].key)}">Einplanen</button></div>`:'';
+  return planToday0()+rh;
+}
+function planToday0(){
   const its=planOf(S.day).filter(x=>!x.done);if(!its.length)return '';
   return `<div class="card ptoday"><h3>Geplant für ${S.day===today()?'heute':DS[wd(S.day)]}</h3>${its.map(it=>`<button class="pitem" data-act="planItem" data-d="${S.day}" data-id="${it.id}" style="--mc:${MEAL_COLOR[it.meal]}">${pThumb(it.name)||'<span class="pdot"></span>'}
     <span class="pn"><b>${esc(it.name)}</b><small class="num">${MEAL_SHORT[it.meal]}${planVals(it).kcal?' · '+k(planVals(it).kcal)+' kcal':''}</small></span><span class="peat">Eintragen</span></button>`).join('')}</div>`;
@@ -3917,9 +3937,9 @@ document.addEventListener('click',ev=>{
   switch(a){
   case 'pweek':if(!S.ptarget)S.ptarget=S.pweek;S.pweek=addDays(S.pweek,+el.dataset.n);if(S.pweek===S.ptarget)S.ptarget=null;render();break;
   case 'pweekNow':S.pweek=monday(today());S.ptarget=null;render();break;
-  case 'planCopyOne':{const it=findPlan(el.dataset.d,el.dataset.id);if(!it)break;const to=addDays(el.dataset.to,wd(el.dataset.d)),p=clonePlan(),n=Object.assign({},it,{id:pid(),done:false});(p[to]=p[to]||[]).push(n);savePlan(p);vibe(8);
+  case 'planCopyOne':{const it=findPlan(el.dataset.d,el.dataset.id);if(!it)break;const to=addDays(el.dataset.to,wd(el.dataset.d)),p=clonePlan(),n=planCopyIt(it,el.dataset.d,to);(p[to]=p[to]||[]).push(n);savePlan(p);vibe(8);
     toast(it.name+' → KW '+isoWeek(el.dataset.to)+', '+DS[wd(to)]+' '+MEAL_SHORT[it.meal],false,{label:'Rückgängig',fn:()=>{const q=clonePlan();q[to]=(q[to]||[]).filter(x=>x.id!==n.id);savePlan(q);}});break;}
-  case 'planCopyAll':{const before=clonePlan(),p=clonePlan(),to=el.dataset.to;let n=0;for(let i=0;i<7;i++)(p[addDays(S.pweek,i)]||[]).slice().forEach(it=>{const d=addDays(to,i);(p[d]=p[d]||[]).push(Object.assign({},it,{id:pid(),done:false}));n++;});
+  case 'planCopyAll':{const before=clonePlan(),p=clonePlan(),to=el.dataset.to;let n=0;for(let i=0;i<7;i++)(p[addDays(S.pweek,i)]||[]).slice().forEach(it=>{const d=addDays(to,i);(p[d]=p[d]||[]).push(planCopyIt(it,addDays(S.pweek,i),d));n++;});
     savePlan(p);toast(n+' Gerichte in KW '+isoWeek(to)+' übernommen.',false,{label:'Rückgängig',fn:()=>savePlan(before)});break;}
   case 'planAdd':ev.stopPropagation();openPlanAdd(el.dataset.d,el.dataset.m);break;
   case 'planAddDay':S.padd.d=el.dataset.d;S.padd.m=pickedPlanMeal();el.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el));break;
@@ -3940,7 +3960,7 @@ document.addEventListener('click',ev=>{
     else{S.pmoveDay=x;el.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el));}break;}
   case 'planMoveSave':{const {d,id}=S.pitem,m=pickedMeal();
     if(S.pmove==='copy'){const it=findPlan(d,id),ds=[...S.pcopyDays].sort();if(!it||!ds.length){toast('Bitte mindestens einen Tag antippen.',true);break;}
-      const before=clonePlan(),p=clonePlan();ds.forEach(x=>(p[x]=p[x]||[]).push(Object.assign({},it,{id:pid(),meal:m,done:false})));savePlan(p);closeSheet();vibe(10);
+      const before=clonePlan(),p=clonePlan();ds.forEach(x=>(p[x]=p[x]||[]).push(Object.assign({},it,{id:pid(),meal:m,done:false,prep:null,cook:isRest(it)?null:it.cook})));savePlan(p);closeSheet();vibe(10);
       toast(it.name+' kopiert → '+(ds.length===1?DS[wd(ds[0])]+' '+MEAL_SHORT[m]:ds.length+' Tage, '+MEAL_SHORT[m]),false,{label:'Rückgängig',fn:()=>savePlan(before)});}
     else{movePlan(d,id,S.pmoveDay||d,m);closeSheet();}
     S.pmove=false;break;}
@@ -3957,7 +3977,7 @@ document.addEventListener('click',ev=>{
   case 'pantryAdd':{ev.preventDefault();const n=String(el.dataset.n||'').trim();if(!n)break;const l=pantry().slice();if(!pantryHit(n,l))l.push(n);pantrySave(l);openShop();toast('„'+n+'“ steht ab jetzt nicht mehr auf der Liste.',false,{label:'Rückgängig',fn:()=>{pantrySave(l.filter(x=>x!==n));openShop();}});break;}
   case 'pantryDel':{const l=pantry().slice();l.splice(+el.dataset.i,1);S.panOpen=true;pantrySave(l);openShop();break;}
   case 'pantryNew':{const q=$('#pantryQ'),v=String(q&&q.value||'').trim();if(!v)break;const l=pantry().slice();v.split(/[,;]+/).map(x=>x.trim()).filter(Boolean).forEach(x=>{if(!l.some(y=>norm(y)===norm(x)))l.push(x);});S.panOpen=true;pantrySave(l);openShop();break;}
-  case 'planCopyPrev':{const before=clonePlan(),p=clonePlan();let n=0;for(let i=0;i<7;i++){const from=addDays(S.pweek,i-7),to=addDays(S.pweek,i);(p[from]||[]).forEach(it=>{(p[to]=p[to]||[]).push(Object.assign({},it,{id:pid(),done:false}));n++;});}
+  case 'planCopyPrev':{const before=clonePlan(),p=clonePlan();let n=0;for(let i=0;i<7;i++){const from=addDays(S.pweek,i-7),to=addDays(S.pweek,i);(p[from]||[]).forEach(it=>{(p[to]=p[to]||[]).push(planCopyIt(it,from,to));n++;});}
     savePlan(p);toast(n+' Gerichte aus der Vorwoche übernommen.',false,{label:'Rückgängig',fn:()=>savePlan(before)});break;}
   case 'recNew':{const fromPlan=!!$('#planList');const pt=fromPlan?{d:S.padd.d,m:pickedPlanMeal()}:null;openRecipeEdit(null);S.redit.planTo=pt;
     if(pt)$('#sheet .sub').textContent='Wird danach gleich für '+DS[wd(pt.d)]+' '+MEAL_SHORT[pt.m]+' eingeplant. Werte gelten für das ganze Rezept.';break;}
@@ -4628,7 +4648,17 @@ function rshareAutoOpen(){
   if(!S.data||S.rsChecked)return;S.rsChecked=true;
   let id=null;try{id=localStorage.getItem('et-share-open');localStorage.removeItem('et-share-open');}catch(e){}
   if(id&&/^[a-z0-9]{6,32}$/i.test(id)){setTimeout(()=>openShareImport(id),700);return;}
+  let sh=null;try{sh=localStorage.getItem('et-share-in');localStorage.removeItem('et-share-in');}catch(e){}
+  if(sh&&sh.trim()){setTimeout(()=>shareInOpen(sh),600);return;}
   incomingPopup();
+}
+/* 1.18: von einer anderen App geteilt (Link oder Text) → als neues Rezept */
+function shareInOpen(t){
+  openRecipeEdit(null);t=t.trim();
+  if(typeof kiOn==='function'&&!kiOn()){S.redit.notes=t;drawRecipeEdit();toast('In die Notizen übernommen. Name und Zutaten bitte selbst eintragen.');return;}
+  S.redit.aiOpen=true;S.redit.aiText=t;drawRecipeEdit();
+  if(typeof geminiPrimary==='function'&&geminiPrimary()&&LINK_RE.test(t))setTimeout(()=>{const b=$('#reAiGo');if(b)b.click();},300);
+  else toast('Übernommen. Mit „✨“ füllt die KI das Rezept aus.');
 }
 /* Beim Start ein kleines Fenster: „Gina hat dir ein Rezept geschickt“ */
 function incomingPopup(){
@@ -5091,7 +5121,7 @@ const RE_REZ=/(leg|anleg|erstell|speicher|neu)\w*\s.*rezept|rezept\w*\s.*(an ?le
 async function aiGo(btn){
   const A=S.add,text=val('aiText').trim();A.aiText=text;
   if(!text&&!A.aiImg){toast('Bitte schreiben, was du gegessen hast, oder ein Foto wählen.',true);return;}
-  if(RE_REZ.test(text)){openRecipeEdit(null);S.redit.aiText=text;drawRecipeEdit();setTimeout(()=>{const b=$('#reAiGo');if(b)b.click();},200);return;}
+  if(RE_REZ.test(text)||LINK_RE.test(text)){openRecipeEdit(null);S.redit.aiText=text;drawRecipeEdit();setTimeout(()=>{const b=$('#reAiGo');if(b)b.click();},200);return;}
   btn.disabled=true;btn.innerHTML='<span class="sp"></span> KI rechnet …';
   try{await loadFoods().catch(()=>{});}catch(e){}
   const req={text,meal:pickedMeal(),date:val('aiDate')||A.date,time:val('aiTime')||A.time,cands:aiCands(text),recs:aiRecs(text)};
@@ -5353,14 +5383,39 @@ async function reAiFill(btn){
     if((S.data.inbox||[]).length>=10){toast('Unter „Wartet auf KI“ ist kein Platz mehr.',true);return;}
     commit('addInbox',[{what:'Auftrag: Rezept anlegen – '+t,amount:'',meal:'',date:today(),time:nowHM()}]);closeSheet();toast('Wartet auf KI: Die KI legt das Rezept beim nächsten Gespräch an.');return;}
   if(!canAI32()){toast('Dafür bitte zuerst das Script aktualisieren (Code.gs).',true);return;}
-  btn.disabled=true;btn.innerHTML='<span class="sp"></span> KI füllt das Rezept aus …';
+  const reset=()=>{btn.disabled=false;btn.textContent='✨ Felder ausfüllen lassen';};
+  /* 1.18: Link (Chefkoch, Blog, YouTube, TikTok, Instagram): erst das Rezept von der Seite holen, dann wie gewohnt rechnen */
+  const lk=t.match(LINK_RE);let txt=t,src=null;
+  if(lk){
+    if(LIVE&&(+S.data.scriptVersion||0)<50){toast('Für Rezepte aus Links bitte zuerst das neue Script (Code.gs 1.12) einspielen.',true);return;}
+    btn.disabled=true;btn.innerHTML='<span class="sp"></span> Hole das Rezept von '+esc(linkHost(lk[0]))+' …';
+    let r;try{r=await callT(175000,'recipeLink',lk[0]);}catch(e){reset();toast(e.message||String(e),true);return;}
+    if(r.limit){reset();aiLimitMsg();return;}
+    const extra=t.replace(lk[0],'').trim();
+    if(r.ingredients&&r.ingredients.length){src=r;txt=(r.name?r.name+'\n':'')+(r.portions?r.portions+' Portionen\n':'')+'Zutaten:\n'+r.ingredients.join('\n');}
+    else if(r.text&&r.text.trim())txt=r.text;
+    else{reset();toast(linkFail(r),true);return;}
+    if(extra)txt+='\nHinweis von mir: '+extra;
+    btn.innerHTML='<span class="sp"></span> KI rechnet die Nährwerte …';
+  }else{btn.disabled=true;btn.innerHTML='<span class="sp"></span> KI füllt das Rezept aus …';}
   try{await loadFoods().catch(()=>{});}catch(e){}
-  callT(110000,'aiRecipe',{text:t,cands:aiCands(t)}).then(r=>{
-    if(r.limit){btn.disabled=false;btn.textContent='✨ Felder ausfüllen lassen';aiLimitMsg();return;}
+  const st0=String(R.steps||'').trim();
+  callT(110000,'aiRecipe',{text:txt.slice(0,3000),cands:aiCands(txt)}).then(r=>{
+    if(r.limit){reset();aiLimitMsg();return;}
     R.name=R.name||r.rec.name;R.portions=r.rec.portions;R.items=r.rec.items.map(x=>Object.assign({},x,{amount:x.amount.replace(' · geschätzt',''),guess:/geschätzt/.test(x.amount)}));
     if(r.ins&&r.ins.steps.length&&!R.steps)R.steps=r.ins.steps.join('\n');R.aiText='';R.aiDone=true;
-    drawRecipeEdit();vibe();toast('✨ Ausgefüllt – bitte prüfen und speichern.'+(r.unsure&&r.unsure.length?' Geschätzt: '+r.unsure.join(', ')+'.':''));
-  }).catch(e=>{btn.disabled=false;btn.textContent='✨ Felder ausfüllen lassen';toast(e.message||String(e),true);});
+    if(src){if(src.portions)R.portions=src.portions;if(src.steps&&src.steps.length&&!st0)R.steps=src.steps.join('\n');   /* Schritte der Quelle vor KI-Schritten */
+      R.notes=[String(R.notes||'').trim(),'Quelle: '+src.url+(src.minutes?' · '+src.minutes+' Minuten':'')].filter(Boolean).join('\n');if(src.minutes)R.srcMin=src.minutes;}
+    else if(lk)R.notes=[String(R.notes||'').trim(),'Quelle: '+lk[0]].filter(Boolean).join('\n');
+    drawRecipeEdit();vibe();toast('✨ Ausgefüllt'+(src?' (von '+linkHost(src.url)+')':'')+' – bitte prüfen und speichern.'+(r.unsure&&r.unsure.length?' Geschätzt: '+r.unsure.join(', ')+'.':'')+(src&&src.note?' '+src.note:''));
+  }).catch(e=>{reset();toast(e.message||String(e),true);});
+}
+const LINK_RE=/https?:\/\/[^\s<>"']+/i;
+const linkHost=u=>{const m=String(u).match(/^https?:\/\/([^\/?#]+)/i);return m?m[1].replace(/^(www|m|vm|vt)\./,''):'der Seite';};
+function linkFail(r){
+  if(r&&r.kind==='insta')return 'Instagram gibt den Rezepttext ohne Anmeldung nicht heraus. Mach Screenshots, auf denen die Zutaten stehen, und gib sie der KI als Foto.';
+  if(r&&(r.kind==='tiktok'||r.kind==='youtube'))return 'Zu dem Video habe ich kein Rezept gefunden. Steht es im Video? Dann Screenshots machen und als Foto geben.';
+  return 'Auf der Seite habe ich kein Rezept gefunden'+(r&&r.note?' ('+r.note+')':'')+'.';
 }
 /* --- „Mit KI verfeinern“: offene Zutaten ausrechnen, Anleitung schreiben, Foto vorschlagen --- */
 function reReadForm(){const R=S.redit;const n=$('#reName'),p=$('#rePort'),st=$('#reSteps'),no=$('#reNotes'),ck=$('#reAiSteps');
@@ -7944,7 +7999,7 @@ document.addEventListener('click',ev=>{
 /* ---------- 1.13: Was ist neu ---------- */
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0);}return false;};
 function neuShow(list,go){
-  let l=list||NEU_LOG;if(go){const f=l.filter(e=>verGt(e.v,APP_VERSION));l=f.length?f:l.slice(0,1);}l=l.slice(0,6);
+  let l=list||NEU_LOG;if(go){const f=l.filter(e=>verGt(e.v,APP_VERSION));l=f.length?f:l.slice(0,1);}l=l.slice(0,10);
   const h=`<h2>${go?'Das ist neu':'Was ist neu'}</h2>${l.length?l.map(e=>`<div class="neuv"><div class="rfh">Version ${esc(e.v)} · ${esc(e.d||'')}</div><ul class="neul">${e.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join(''):'<p class="sub">Kleine Verbesserungen und Fehlerbehebungen.</p>'}
     ${go?'<button class="btn" data-act="neuGo">Jetzt laden</button>':''}`;
   S.neuGo=go||null;openSheet(h);
@@ -8391,12 +8446,13 @@ function kpHtml(){
     const later=[];for(let j=i+1;j<7;j++){const d2=addDays(mon,j);planOf(d2).forEach(it=>{if(it.type!=='text'&&(it.prep||d2)!==d)later.push({d:d2,it});});}
     h+=`<div class="kpday ${d===t?'today':''} ${d<t?'past':''}"><div class="kph"><b>${DAYS[i]}</b><span>${shortDate(d)}</span></div>`;
     h+=my.length?my.map(x=>{
-      const n=x.items.reduce((a,y)=>a+(+y.it.portions||1),0),far=x.items.some(y=>dayIdx(y.d,x.cd)>3),open=S.kpOpen===x.key;
-      const who=x.items.map(y=>`<span class="kpw">${y.d===x.cd?'':DS[wd(y.d)]+' '}${MEAL_SHORT[y.it.meal]}${y.d!==x.cd?`<button data-act="kpUn" data-d="${y.d}" data-id="${y.it.id}" aria-label="Nicht vorkochen">✕</button>`:''}</span>`).join('');
+      const n0=x.items.reduce((a,y)=>a+(+y.it.portions||1),0),n=x.type==='recipe'?restCook(x)||n0:n0,left=x.type==='recipe'?restOf(x):0,far=x.items.some(y=>dayIdx(y.d,x.cd)>3),open=S.kpOpen===x.key;
+      const who=x.items.map(y=>`<span class="kpw ${isRest(y.it)?'rest':''}">${isRest(y.it)?'🥡 ':''}${y.d===x.cd?'':DS[wd(y.d)]+' '}${MEAL_SHORT[y.it.meal]}${isRest(y.it)?`<button data-act="restDel" data-d="${y.d}" data-id="${y.it.id}" aria-label="Rest nicht einplanen">✕</button>`:y.d!==x.cd?`<button data-act="kpUn" data-d="${y.d}" data-id="${y.it.id}" aria-label="Nicht vorkochen">✕</button>`:''}</span>`).join('');
       const minD=x.items.map(y=>y.d).sort()[0];
-      return `<div class="kpg"><div class="kpm">${pThumb(x.name)||`<span class="pthumb ph">${ICON.rezepte}</span>`}<span class="wpn"><b>${esc(x.name)}</b><small class="num">${fmtN(n)} ${n===1?'Portion':'Portionen'}</small></span>
+      return `<div class="kpg"><div class="kpm">${pThumb(x.name)||`<span class="pthumb ph">${ICON.rezepte}</span>`}<span class="wpn"><b>${esc(x.name)}</b><small class="num">${fmtN(n)} ${n===1?'Portion':'Portionen'}${left?' · 🥡 '+fmtN(left)+' übrig':''}</small></span>
         ${cookOn()&&x.type==='recipe'&&recipeBy(x.name)?`<button class="pbtn" data-act="cookAsk" data-n="${esc(x.name)}" data-p="${n}">Kochen</button>`:''}</div>
         <div class="kpws">${who}<button class="kpmv" data-act="kpOpen" data-key="${esc(x.key)}">${open?'fertig':'anderer Tag'}</button></div>
+        ${x.type==='recipe'?kpRestHtml(x):''}
         ${open?`<div class="pdays">${[0,1,2,3,4,5,6].map(j=>{const dd=addDays(mon,j);return `<button class="${dd===x.cd?'on':''}" data-act="kpMove" data-key="${esc(x.key)}" data-to="${dd}" ${dd>minD?'disabled':''}><b>${DS[j]}</b><small>${shortDate(dd)}</small></button>`;}).join('')}</div>`:''}
         ${far?'<p class="kpwarn">⚠ Mehr als 3 Tage vorgekocht: lieber einfrieren.</p>':''}</div>`;}).join('')
       :'<p class="kpnone">Nichts zu kochen</p>';
@@ -8409,6 +8465,52 @@ function kpHtml(){
   return h;
 }
 function kpOpen(){S.kpMore=null;S.kpOpen=null;openSheet(kpHtml());loadImages();}
+/* ---------- 1.18: Reste vom Vorkochen ----------
+   Koch-Runde = gleiches Rezept am gleichen Koch-Tag (kpGroups). Übrig = mehr gekocht als gegessen: Einkauf-Portionen über
+   „du isst“ + „für andere“ hinaus, minus eingeplante Reste. Rest-Einträge haben die ID r_…, kaufen nichts (cook 0)
+   und zählen zum Koch-Tag (prep). Gespeichert wird nur, was es schon gibt (Einkauf-Portionen, Kochen am, ID). */
+function restOf(x){const e=shopExtra();let n=0;x.items.forEach(({it})=>{if(it.type!=='recipe')return;n+=isRest(it)?-(+it.portions||1):cookOf(it)-(+it.portions||1)-e;});return Math.max(0,Math.round(n*2)/2);}
+function restCook(x){const e=shopExtra();return x.items.reduce((a,{it})=>a+(isRest(it)||it.type!=='recipe'?0:Math.max(+it.portions||1,cookOf(it)-e)),0);}
+const restMain=x=>x.items.find(y=>!isRest(y.it)&&y.d===x.cd)||x.items.find(y=>!isRest(y.it))||null;
+function restSessions(){const t=today(),m0=monday(t),seen=new Map();[-7,0,7].forEach(o=>kpGroups(addDays(m0,o)).forEach(x=>{if(x.cd>=addDays(t,-4)&&!seen.has(x.key))seen.set(x.key,x);}));return [...seen.values()];}
+function restList(){return restSessions().filter(x=>x.type==='recipe').map(x=>Object.assign(x,{left:restOf(x)})).filter(x=>x.left>0);}
+const restFind=key=>restSessions().find(x=>x.key===key)||kpGroups(S.pweek||monday(today())).find(x=>x.key===key)||null;
+function restSlots(x){const t=today(),out=[];
+  for(let i=0;i<=3;i++){const d=addDays(x.cd,i);if(d<t)continue;const its=planOf(d);
+    ['Mittagessen','Abendessen'].forEach(m=>{if(its.some(it=>it.meal===m))return;if(d===x.cd&&x.items.some(y=>y.d===d&&PLAN_MEALS.indexOf(y.it.meal)>=PLAN_MEALS.indexOf(m)))return;out.push({d,m});});}
+  return out;}
+function kpRestHtml(x){const left=restOf(x),r=recipeBy(x.name),ck=restCook(x),key=esc(x.key);
+  /* ohne Reste nur ein dezenter Link (und nicht für vergangene Tage); mit Resten: Anzahl ändern und einplanen */
+  if(left<=0)return x.cd<today()||!x.items.some(y=>/^(Mittagessen|Abendessen)$/.test(y.it.meal))?'':`<button class="linkbtn kprest-a" data-act="${r&&r.portions>ck?'kpWhole':'kpRest'}" data-key="${key}" data-dd="1">🥡 ${r&&r.portions>ck?'Ganzes Rezept kochen ('+fmtN(r.portions)+' Port.), Rest für später':'1 Portion für später mitkochen'}</button>`;
+  return `<div class="kprest"><span>🥡 Reste</span><div class="stepper sm"><button data-act="kpRest" data-key="${key}" data-dd="-1" aria-label="weniger Reste">−</button><b class="num">${fmtN(left)}</b><button data-act="kpRest" data-key="${key}" data-dd="1" aria-label="mehr Reste">+</button></div>
+    <button class="pbtn" data-act="restPlan" data-key="${key}">Einplanen</button></div>`;}
+function restHtml(key){
+  const x=restFind(key);if(!x)return '<h2>Reste</h2><p class="sub">Nichts mehr übrig.</p>';
+  const left=restOf(x),sl=restSlots(x);
+  return `<h2>🥡 Reste einplanen</h2><p class="sub">${esc(x.name)}: ${fmtN(left)} ${left===1?'Portion':'Portionen'} übrig, gekocht ${DAYS[wd(x.cd)]}, ${shortDate(x.cd)} – im Kühlschrank etwa 3 Tage haltbar.</p>
+    ${left>0&&sl.length?`<div class="rfh">Freie Mahlzeiten</div><div class="restsl">${sl.map(s=>`<button class="pbtn" data-act="restAdd" data-key="${esc(key)}" data-d="${s.d}" data-m="${s.m}">${s.d===today()?'Heute':DS[wd(s.d)]+' '+shortDate(s.d)} · ${MEAL_SHORT[s.m]}</button>`).join('')}</div>`
+      :left>0?'<p class="hint" style="text-align:left">In den nächsten Tagen ist keine Mittag- oder Abendmahlzeit mehr frei. Einfrieren?</p>':''}
+    ${left>0?`<button class="btn ghost" data-act="restDrop" data-key="${esc(key)}" style="margin-top:14px">Eingefroren oder weg</button>`:''}`;
+}
+function restSave(fn){const p=clonePlan();fn(p);savePlan(p);}
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;if(!/^rest(Plan|Add|Drop|Del)$/.test(a))return;
+  if(a==='restPlan'){S.restBack=$('#sheet.on')&&$('#sheet .kpday')?'kp':null;openSheet(restHtml(el.dataset.key));return;}
+  if(a==='restDel'){restSave(p=>{p[el.dataset.d]=(p[el.dataset.d]||[]).filter(y=>y.id!==el.dataset.id);});if($('#sheet .kpday'))kpRedraw();toast('Rest nicht mehr eingeplant.');return;}
+  const x=restFind(el.dataset.key);if(!x)return;
+  if(a==='restAdd'){const left=restOf(x),d=el.dataset.d,m=el.dataset.m;
+    restSave(p=>{(p[d]=p[d]||[]).push({id:'r_'+pid().slice(1),meal:m,type:'recipe',name:x.name,portions:Math.min(1,left),prep:x.cd,cook:0});});
+    vibe();toast('🥡 '+x.name+' → '+(d===today()?'heute':DS[wd(d)])+' '+MEAL_SHORT[m]);
+    const y=restFind(el.dataset.key);if(y&&restOf(y)>0)openSheet(restHtml(el.dataset.key));else if(S.restBack==='kp')kpOpen();else closeSheet();return;}
+  if(a==='restDrop'){const e=shopExtra();let need=restOf(x);
+    restSave(p=>{x.items.forEach(({d,it})=>{if(need<=0||isRest(it)||it.type!=='recipe')return;const pi=(p[d]||[]).find(y=>y.id===it.id);if(!pi)return;
+      const extra=cookOf(it)-(+it.portions||1)-e;if(extra<=0)return;const cut=Math.min(extra,need),nc=cookOf(it)-cut,base=(+it.portions||1)+e;pi.cook=nc<=base?null:nc;need-=cut;});});
+    toast('Reste ausgetragen.');if(S.restBack==='kp')kpOpen();else closeSheet();return;}
+});
+function restBanner(from,to){
+  const l=restList().filter(x=>x.cd>=from&&x.cd<=to).slice(0,3);if(!l.length)return '';
+  return l.map(x=>`<div class="banner prest">🥡<div style="flex:1"><b>${esc(x.name)}: ${fmtN(x.left)} ${x.left===1?'Portion':'Portionen'} übrig</b><div class="small muted">gekocht ${DAYS[wd(x.cd)]}${x.cd<addDays(today(),-2)?' · bald essen oder einfrieren':''}</div></div><button class="pbtn" data-act="restPlan" data-key="${esc(x.key)}">Einplanen</button></div>`).join('');
+}
 function kpRedraw(){const sc=$('#sheet .sheet-in')||$('#sheet'),y=sc?sc.scrollTop:0;openSheet(kpHtml(),true);loadImages();const s2=$('#sheet .sheet-in')||$('#sheet');if(s2)s2.scrollTop=y;}
 function planSetPrep(d,id,prep){const p=clonePlan(),x=(p[d]||[]).find(y=>y.id===id);if(!x)return;x.prep=prep&&prep!==d?prep:null;savePlan(p);}
 
@@ -8465,6 +8567,10 @@ document.addEventListener('click',ev=>{
   if(a==='kpMore'){S.kpMore=el.dataset.d||null;kpRedraw();return;}
   if(a==='kpTake'){planSetPrep(el.dataset.d,el.dataset.id,el.dataset.from);vibe(8);kpRedraw();return;}
   if(a==='kpUn'){planSetPrep(el.dataset.d,el.dataset.id,null);kpRedraw();return;}
+  if(a==='kpRest'||a==='kpWhole'){const x=restFind(el.dataset.key),mi=x&&restMain(x);if(!mi)return;const e=shopExtra();
+    restSave(p=>{const pi=(p[mi.d]||[]).find(y=>y.id===mi.it.id);if(!pi)return;const base=(+pi.portions||1)+e;
+      let nc=a==='kpWhole'?cookOf(pi)+Math.max(0,(recipeBy(x.name)||{}).portions-restCook(x)):cookOf(pi)+(+el.dataset.dd);if(nc<base)nc=base;pi.cook=nc===base?null:nc;});
+    kpRedraw();return;}
   if(a==='kpMove'){const mon=S.pweek||monday(today()),g=kpGroups(mon).find(x=>x.key===el.dataset.key);if(!g)return;const to=el.dataset.to,p=clonePlan();
     g.items.forEach(y=>{const x=(p[y.d]||[]).find(z=>z.id===y.it.id);if(x)x.prep=to!==y.d?to:null;});savePlan(p);S.kpOpen=to+'|'+g.name;kpRedraw();return;}
 });
@@ -9483,6 +9589,10 @@ const Demo=(()=>{
     imgSearch:q=>{const svg=c=>'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><rect width="300" height="200" fill="'+c+'"/><circle cx="150" cy="100" r="60" fill="#fff8"/></svg>');
       return {q:'demo',list:[['#E9C46A','Curry bowl'],['#F4A261','Lentil soup'],['#8AB17D','Green curry']].map(([c,t],i)=>({url:svg(c),thumb:svg(c),title:t,creator:'Demo '+(i+1),license:'CC BY 2.0',page:''}))};},
     setRecipeImageUrl:(n,u,c)=>({id:'local-url-'+n}),
+    recipeLink:u=>{if(!/^https?:\/\//.test(String(u)))throw new Error('Das sieht nicht nach einem Link aus.');
+      if(/instagram/.test(u))return {url:u,kind:'insta',source:'instagram.com',name:'',portions:0,ingredients:[],steps:[],minutes:0,text:'',note:'Instagram zeigt den Text ohne Anmeldung nicht.'};
+      return {url:u,kind:/tiktok/.test(u)?'tiktok':'web',source:'chefkoch.de',name:'Chili con Carne',portions:4,minutes:75,via:'seite',note:'',
+        ingredients:['500 g Rinderhackfleisch','2 Dosen Kidneybohnen','1 Dose Mais','2 Zwiebeln','1 Dose stückige Tomaten'],steps:['Zwiebeln würfeln und mit dem Hack anbraten.','Tomaten, Bohnen und Mais dazugeben.','30 Minuten köcheln lassen.']};},
     aiRecipe:req=>({rec:{name:'Chili con Carne',portions:6,items:[{name:'Rinderhackfleisch',amount:'500 g',kcal:1250,p:100,c:0,f:95},{name:'Kidneybohnen (Dose)',amount:'2 Dosen (480 g)',kcal:480,p:34,c:67,f:2},{name:'Mais (Dose)',amount:'1 Dose (285 g)',kcal:225,p:7,c:44,f:3},{name:'Paprika',amount:'2 Stück (300 g)',kcal:60,p:3,c:12,f:1},{name:'Tomaten passiert',amount:'500 g · geschätzt',kcal:150,p:7,c:25,f:1}]},ins:{ingredients:[],steps:['Hack anbraten','Gemüse dazu','30 Minuten köcheln'],notes:[]},per:{kcal:361,p:25.2,c:24.7,f:17},unsure:['Tomaten passiert']}),
     aiFix:req=>{let n=0;(req.items||[]).forEach(it=>{const i=data.diary.findIndex(r=>r[0]===it.row);if(i>=0&&it.pre&&it.cands&&it.cands[0]){data.diary[i][5]=data.diary[i][5].replace(/,?\s*KI-Schätzung/,'').replace(/\s*vorläufig/,'')+', KI geprüft';n++;}});return {fixed:n,still:(req.items||[]).length-n};},
     aiLabel:req=>({ok:true,food:['Skyr Natur','Arla',63,11,4,4,0.2,0,'Becher',450,'',0.1,'nein',0,0]}),
