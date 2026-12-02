@@ -1,0 +1,39 @@
+[
+ {
+  "v": "1.13",
+  "d": "02.12.2026",
+  "items": [
+   "Woche planen: Kästchen antippen = planen → warm → kalt → leer, lange drücken = selbst etwas fest einplanen (📌), z. B. einen bestimmten Snack oder „Essen gehen“",
+   "Woche planen: pro Tag „Kochen“ kurz (bis 20 min), mittel (bis 35 min) oder lang",
+   "Woche planen: nur an bestimmten Tagen kochen, dazwischen gibt es Vorgekochtes",
+   "Woche planen: „Rest ergänzen“ füllt nur die Lücken, wenn du schon etwas von Hand geplant hast",
+   "Woche planen: in der Vorschau „Selbst auswählen …“ (Rezept, Vorlage oder Lebensmittel) und „Nichts (leer)“",
+   "Woche planen: Frühstücke und Snacks ohne Rezept (z. B. Skyr mit Früchten, Shake, Proteinriegel), die du schon öfter gegessen hast, und deine Vorlagen",
+   "Woche planen: Wünsche frei eintippen („nur 1x Hähnchen, kein Fisch“)",
+   "Woche planen: neue Rezepte aus dem Öffentlichen Kochbuch und „✨ Neue Rezepte vorschlagen“ (Gemini, sonst Auftrag an Claude); nach dem Ausprobieren: behalten oder löschen",
+   "Vorlieben in den Einstellungen: ♥ esse ich gern, ✕ esse ich nicht (steht auch für Claude und Gemini in der Tabelle)",
+   "Barcode geht jetzt auch am iPhone und am PC, dazu „Strichcode fotografieren“ ohne KI",
+   "„Das ist neu“ bei neuen Versionen"
+  ]
+ },
+ {
+  "v": "1.12",
+  "d": "02.12.2026",
+  "items": [
+   "✨ Woche planen aus deinen Rezepten, mit Wischen für andere Rezepte",
+   "🍳 Kochplan: was an welchem Tag gekocht wird, Vorkochen für spätere Tage",
+   "Kochmodus: Rezept im Vollbild Schritt für Schritt",
+   "Rezepte nach Portionen filtern",
+   "Rückmeldungen sind beim „!“ zu sehen, Bilder im Öffentlichen Kochbuch"
+  ]
+ },
+ {
+  "v": "1.11",
+  "d": "01.12.2026",
+  "items": [
+   "Einstellungen gelten auf allen Geräten, mit Sicherung zum Zurückholen",
+   "Verlauf: Ø für 7, 30 oder 90 Tage",
+   "Gewicht: erwartete Linie aus deinem Essen"
+  ]
+ }
+]
