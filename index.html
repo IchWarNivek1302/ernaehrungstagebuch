@@ -1885,6 +1885,16 @@ body.cooking{overflow:hidden}
 .shseg{margin:6px 0 10px}
 .shpan .pchips button{border-style:solid;color:var(--ink);background:var(--soft)}.shpan .pchips button::before{content:none}
 .shpadd .btn{width:auto;flex:none;padding:9px 14px;margin:0;font-size:13.5px}
+/* 1.16: Nährwerte von Hand */
+.fhead{display:flex;align-items:center;gap:8px}.fhead h2{flex:1;min-width:0}
+.fpen{flex:none;font-size:15px}.fpen.on{background:var(--soft)}
+.nutbox{background:var(--soft);border-radius:14px;padding:12px 12px 10px;margin:4px 0 14px}
+.nutbox>b{display:block;font-size:14px}.nutbox>small{display:block;color:var(--muted);font-size:12px;margin:2px 0 10px}
+.nutin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.nutin label{display:flex;flex-direction:column;gap:3px;min-width:0}.nutin span{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nutin .in-t{background:var(--card);padding:9px 10px;text-align:right}
+.nutbox .row2 .btn{margin:0}.nutbox .tpall{margin:2px 0 0}
+.nutpen{display:block;margin:-4px 0 10px;text-align:left}
 </style>
 </head>
 <body>
@@ -1912,7 +1922,7 @@ body.cooking{overflow:hidden}
 <div class="toast" id="toast"></div>
 
 <script>
-const NEU_LOG=[{"v": "1.15", "d": "02.12.2026", "items": ["Wochen- und Monatsrückblick: wie viel du seit deinem Höchststand runter hast (und seit Beginn), im Rückblick und beim Teilen – ohne dein Gewicht selbst"]}, {"v": "1.14", "d": "02.12.2026", "items": ["Einkaufsliste: Basics, die du immer daheim hast (Salz, Pfeffer, Öl …), stehen nicht mehr drauf. Mit 🏠 bei einer Zutat dazunehmen oder unten selbst eintragen", "Einkaufsliste: zeigt, welche geplanten Rezepte nicht drauf sind und warum; „Ganze Woche“ nimmt auch schon vergangene Tage mit", "Rezept bearbeiten: Menge ändern rechnet die Nährwerte automatisch mit (20 g → 30 g)", "Rezept bearbeiten: Zutat umbenannt → Werte aus der Datenbank (Reis, Nudeln & Co. roh gewogen), sonst rechnet die KI", "Rezept bearbeiten: Zutaten am Griff ⠿ verschieben", "Woche planen: Kochzeit pro Tag egal (Standard), kurz, mittel oder lang", "Woche planen: nur Rezepte ab z. B. 4 Sternen (Mehr Optionen)", "Woche planen: neue Rezepte sucht die KI jetzt auch im Web", "Woche planen: kompaktere Auswahl, Knöpfe unter „Mehr Optionen“ funktionieren wieder", "Rezeptfilter gelten überall gleich und bleiben gespeichert, bis du sie zurücksetzt", "„Öffentl. Kochbuch“ mit kleineren Knöpfen in einer Zeile"]}, {"v": "1.13", "d": "02.12.2026", "items": ["Woche planen: Kästchen antippen = planen → warm → kalt → leer, lange drücken = selbst etwas fest einplanen (📌), z. B. einen bestimmten Snack oder „Essen gehen“", "Woche planen: pro Tag „Kochen“ kurz (bis 20 min), mittel (bis 35 min) oder lang", "Woche planen: nur an bestimmten Tagen kochen, dazwischen gibt es Vorgekochtes", "Woche planen: „Rest ergänzen“ füllt nur die Lücken, wenn du schon etwas von Hand geplant hast", "Woche planen: in der Vorschau „Selbst auswählen …“ (Rezept, Vorlage oder Lebensmittel) und „Nichts (leer)“", "Woche planen: Frühstücke und Snacks ohne Rezept (z. B. Skyr mit Früchten, Shake, Proteinriegel), die du schon öfter gegessen hast, und deine Vorlagen", "Woche planen: Wünsche frei eintippen („nur 1x Hähnchen, kein Fisch“)", "Woche planen: neue Rezepte aus dem Öffentlichen Kochbuch und „✨ Neue Rezepte vorschlagen“ (Gemini, sonst Auftrag an Claude); nach dem Ausprobieren: behalten oder löschen", "Vorlieben in den Einstellungen: ♥ esse ich gern, ✕ esse ich nicht (steht auch für Claude und Gemini in der Tabelle)", "Barcode geht jetzt auch am iPhone und am PC, dazu „Strichcode fotografieren“ ohne KI", "„Das ist neu“ bei neuen Versionen"]}, {"v": "1.12", "d": "02.12.2026", "items": ["✨ Woche planen aus deinen Rezepten, mit Wischen für andere Rezepte", "🍳 Kochplan: was an welchem Tag gekocht wird, Vorkochen für spätere Tage", "Kochmodus: Rezept im Vollbild Schritt für Schritt", "Rezepte nach Portionen filtern", "Rückmeldungen sind beim „!“ zu sehen, Bilder im Öffentlichen Kochbuch"]}, {"v": "1.11", "d": "01.12.2026", "items": ["Einstellungen gelten auf allen Geräten, mit Sicherung zum Zurückholen", "Verlauf: Ø für 7, 30 oder 90 Tage", "Gewicht: erwartete Linie aus deinem Essen"]}];
+const NEU_LOG=[{"v": "1.16", "d": "02.12.2026", "items": ["Falsche Werte aus dem Netz? Beim Lebensmittel auf ✏️ tippen und die Werte pro 100 g von der Packung eintragen. Wird fürs nächste Mal gespeichert", "Schon eingetragen? Eintrag antippen → Ändern → „✏️ Nährwerte ändern“; auf Wunsch wird das Lebensmittel gleich mit korrigiert", "Braucht das neue Script 1.10"]}, {"v": "1.15", "d": "02.12.2026", "items": ["Wochen- und Monatsrückblick: wie viel du seit deinem Höchststand runter hast (und seit Beginn), im Rückblick und beim Teilen – ohne dein Gewicht selbst"]}, {"v": "1.14", "d": "02.12.2026", "items": ["Einkaufsliste: Basics, die du immer daheim hast (Salz, Pfeffer, Öl …), stehen nicht mehr drauf. Mit 🏠 bei einer Zutat dazunehmen oder unten selbst eintragen", "Einkaufsliste: zeigt, welche geplanten Rezepte nicht drauf sind und warum; „Ganze Woche“ nimmt auch schon vergangene Tage mit", "Rezept bearbeiten: Menge ändern rechnet die Nährwerte automatisch mit (20 g → 30 g)", "Rezept bearbeiten: Zutat umbenannt → Werte aus der Datenbank (Reis, Nudeln & Co. roh gewogen), sonst rechnet die KI", "Rezept bearbeiten: Zutaten am Griff ⠿ verschieben", "Woche planen: Kochzeit pro Tag egal (Standard), kurz, mittel oder lang", "Woche planen: nur Rezepte ab z. B. 4 Sternen (Mehr Optionen)", "Woche planen: neue Rezepte sucht die KI jetzt auch im Web", "Woche planen: kompaktere Auswahl, Knöpfe unter „Mehr Optionen“ funktionieren wieder", "Rezeptfilter gelten überall gleich und bleiben gespeichert, bis du sie zurücksetzt", "„Öffentl. Kochbuch“ mit kleineren Knöpfen in einer Zeile"]}, {"v": "1.13", "d": "02.12.2026", "items": ["Woche planen: Kästchen antippen = planen → warm → kalt → leer, lange drücken = selbst etwas fest einplanen (📌), z. B. einen bestimmten Snack oder „Essen gehen“", "Woche planen: pro Tag „Kochen“ kurz (bis 20 min), mittel (bis 35 min) oder lang", "Woche planen: nur an bestimmten Tagen kochen, dazwischen gibt es Vorgekochtes", "Woche planen: „Rest ergänzen“ füllt nur die Lücken, wenn du schon etwas von Hand geplant hast", "Woche planen: in der Vorschau „Selbst auswählen …“ (Rezept, Vorlage oder Lebensmittel) und „Nichts (leer)“", "Woche planen: Frühstücke und Snacks ohne Rezept (z. B. Skyr mit Früchten, Shake, Proteinriegel), die du schon öfter gegessen hast, und deine Vorlagen", "Woche planen: Wünsche frei eintippen („nur 1x Hähnchen, kein Fisch“)", "Woche planen: neue Rezepte aus dem Öffentlichen Kochbuch und „✨ Neue Rezepte vorschlagen“ (Gemini, sonst Auftrag an Claude); nach dem Ausprobieren: behalten oder löschen", "Vorlieben in den Einstellungen: ♥ esse ich gern, ✕ esse ich nicht (steht auch für Claude und Gemini in der Tabelle)", "Barcode geht jetzt auch am iPhone und am PC, dazu „Strichcode fotografieren“ ohne KI", "„Das ist neu“ bei neuen Versionen"]}, {"v": "1.12", "d": "02.12.2026", "items": ["✨ Woche planen aus deinen Rezepten, mit Wischen für andere Rezepte", "🍳 Kochplan: was an welchem Tag gekocht wird, Vorkochen für spätere Tage", "Kochmodus: Rezept im Vollbild Schritt für Schritt", "Rezepte nach Portionen filtern", "Rückmeldungen sind beim „!“ zu sehen, Bilder im Öffentlichen Kochbuch"]}, {"v": "1.11", "d": "01.12.2026", "items": ["Einstellungen gelten auf allen Geräten, mit Sicherung zum Zurückholen", "Verlauf: Ø für 7, 30 oder 90 Tage", "Gewicht: erwartete Linie aus deinem Essen"]}];
 /* ================= Grundlagen ================= */
 const MEALS=['Frühstück','Mittagessen','Abendessen','Snacks / Sonstiges','Getränke'];
 const DRINK_MEAL='Getränke',PLAN_MEALS=MEALS.slice(0,4);   /* 1.4: Getränke = über den Tag getrunken; Wochenplan bleibt bei 4 Mahlzeiten */
@@ -1978,8 +1988,8 @@ function navTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{}
 function topTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{},top=navTopOf(s);return tabOrder(s).filter(key=>tabOn(key,s)&&top.includes(key)).map(key=>ALL_TABS.find(t=>t[0]===key));}
 
 var DEMO_IMG={};
-const APP_VERSION='1.15';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
-const MIN_SCRIPT=47;   /* so neu muss Code.gs mindestens sein */
+const APP_VERSION='1.16';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
+const MIN_SCRIPT=48;   /* so neu muss Code.gs mindestens sein */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf0=new Intl.NumberFormat('de-DE',{maximumFractionDigits:0});
@@ -2392,6 +2402,8 @@ const L={
   addFood(rec){if(S.foods){S.foods.push({f:foodFromRow(rec),k:norm(rec[0]+' '+rec[1])});}S.data.foodsCount=(S.data.foodsCount||0)+1;
     const c=store.get(FOODS);if(c){c.foods.push(foodFromRow(rec));c.count=S.data.foodsCount;store.set(FOODS,c);}return {};},
   setFoodUnit(q){uApplyLocal(q.name,q.brand||'',q.unit,q.g,q.label);return {};},
+  updateFood(q){foodApplyLocal(q.name,q.brand||'',q.v);return {};},
+  setRowValues(items,v){items.slice(0,1).forEach(it=>{const r=findRow(it.row);if(!r)return;r[6]=Math.round(+v.kcal||0);r[7]=+v.p||0;r[8]=+v.c||0;r[9]=+v.f||0;if(v.sugar!==''&&v.sugar!==null&&v.sugar!==undefined)r[11]=+v.sugar;if(v.fiber!==''&&v.fiber!==null&&v.fiber!==undefined)r[12]=+v.fiber;});return {};},
   setDeviceVideo(id,url){const d=(TRD().devices||[]).find(x=>x.id===id);if(d)d.video=ytFix(url);return {};},
   saveGoals(g){const x=goalHistMerge(S.data.goalHist,goalCur(),g,today());S.data.goalHist=x.hist;S.data.goals=x.goals;S.data.settings.goals2={carbs:x.carbs,fat:x.fat,weight:g.weight||0};return {};},
   deleteGoal(from){const h=(S.data.goalHist||[]).filter(x=>x.from!==from);if(h.length===(S.data.goalHist||[]).length||!from)return {};const x=goalHistMerge(h,null,null,today());S.data.goalHist=x.hist;S.data.goals=x.goals;S.data.settings.goals2=Object.assign({},S.data.settings.goals2,{carbs:x.carbs,fat:x.fat});return {};},
@@ -2983,7 +2995,7 @@ function notFound(code){
     <div class="fallback"><button data-act="addstep" data-step="manual">Packungswerte eingeben<small>von der Verpackung abtippen</small></button>${typeof kiOn==='function'&&kiOn()?`<button data-act="kiRegelt" data-q="${esc('Strichcode '+code)}">✨ KI regelt<small>sucht das Produkt zur Nummer</small></button>`:''}</div>`);
 }
 function pickScanned(rec,code,known){
-  const A=S.add;A.food=rec;A.scanNew=known?null:code;A.portion=rec[9]?portLbl(1,rec[8]):'';A.portN=1;A.uf=null;A.g=rec[9]||100;A.step='food';drawAdd();
+  const A=S.add;A.food=rec;A.fedit=false;A.scanNew=known?null:code;A.portion=rec[9]?portLbl(1,rec[8]):'';A.portN=1;A.uf=null;A.g=rec[9]||100;A.step='food';drawAdd();
   if(!known)toast('Gefunden. Wird beim Eintragen auch in deine Lebensmittel übernommen.');
 }
 /* Lebensmittel-Zeile A-P für das Sheet */
@@ -8538,6 +8550,96 @@ document.addEventListener('keydown',e=>{if(!cookIsOpen())return;if(e.key==='Arro
   document.addEventListener('touchend',()=>{if(!st)return;const s=st;st=null;if(s.lock!=='h'){return;}
     if(s.dx<-50)cookMove(S.cook.i+1);else if(s.dx>50)cookMove(S.cook.i-1);else cookMove(S.cook.i);},{passive:true});
 })();
+/* 1.16: Nährwerte von Hand korrigieren (falsche Werte aus dem Netz). Script 1.10: updateFood, setRowValues */
+const canNutEdit=()=>!LIVE||(+((S.data||{}).scriptVersion)||0)>=48;
+const NUT_F=[['kcal','kcal',''],['p','Eiweiß','g'],['c','KH','g'],['sugar','davon Zucker','g'],['f','Fett','g'],['fiber','Ballaststoffe','g']];
+const nutNum=v=>{const s=String(v===null||v===undefined?'':v).trim().replace(',','.');if(s==='')return '';const n=+s;return isNaN(n)?NaN:n;};
+const nutFmt=v=>v===''||v===null||v===undefined||isNaN(v)?'':String(Math.round(v*10)/10).replace('.',',');
+function nutInputs(pre,v){
+  return `<div class="nutin">${NUT_F.map(([k2,l,u])=>`<label><span>${l}${u?' ('+u+')':''}</span><input class="in-t num" inputmode="decimal" id="${pre}_${k2}" value="${nutFmt(v[k2])}" ${k2==='sugar'||k2==='fiber'?'placeholder="–"':''}></label>`).join('')}</div>`;
+}
+/* liest die Felder; Pflicht: kcal, Eiweiß, KH, Fett */
+function nutRead(pre){
+  const v={};for(const [k2,l] of NUT_F){const n=nutNum(val(pre+'_'+k2));
+    if(Number.isNaN(n)||n<0){toast(l+': bitte eine Zahl eingeben.',true);return null;}
+    if(n===''&&!/sugar|fiber/.test(k2)){toast('Bitte '+l+' eintragen.',true);return null;}v[k2]=n;}
+  return v;
+}
+/* passen kcal ungefähr zu den Makros? (4/4/9) */
+function nutOdd(v){const e=4*v.p+4*v.c+9*v.f;return Math.abs(v.kcal-e)>Math.max(40,v.kcal*.25);}
+const nutScale=(v,f)=>{const o={};Object.keys(v).forEach(k2=>o[k2]=v[k2]===''?'':Math.round(v[k2]*f*10)/10);o.kcal=o.kcal===''?'':Math.round(v.kcal*f);return o;};
+const foodName=fd=>fd[0]+(fd[1]?' ('+fd[1]+')':'');
+const foodOfEntry=name=>S.foods?((S.foods.find(x=>foodName(x.f)===name)||{}).f||null):null;
+/* Lebensmittel in der App sofort ändern (S.foods und gespeicherte Liste); rev wie beim Script +1, damit nicht alles neu geladen wird */
+function foodApplyLocal(name,brand,v){
+  const same=f=>f&&f[0]===name&&(f[1]||'')===(brand||'');
+  const set=f=>{f[2]=Math.round(v.kcal);f[3]=v.p;f[4]=v.c;f[5]=v.sugar===''?null:v.sugar;f[6]=v.f;f[7]=v.fiber===''?null:v.fiber;if(!/von Hand/.test(f[10]||''))f[10]=(f[10]?f[10]+' · ':'')+'Werte von Hand korrigiert';};
+  (S.foods||[]).forEach(x=>{if(same(x.f))set(x.f);});
+  const c=store.get(FOODS);
+  if(c){c.foods.forEach(f=>{if(same(f))set(f);});c.rev=S.data.foodsRev=(S.data.foodsRev||0)+1;store.set(FOODS,c);}
+  else S.data.foodsRev=(S.data.foodsRev||0)+1;
+}
+/* Lebensmittel-Schritt: Werte pro 100 g */
+function foodEditHtml(fd,u){
+  return `<div class="nutbox"><b>Werte pro 100 ${u} ändern</b><small>So wie auf der Packung (Spalte „pro 100 ${u}“). Wird für das nächste Mal gespeichert.</small>
+    ${nutInputs('fe',{kcal:fd[2],p:fd[3],c:fd[4],sugar:fd[5],f:fd[6],fiber:fd[7]})}
+    <div class="row2"><button class="btn ghost" data-act="foodEditX">Abbrechen</button><button class="btn" data-act="foodEditOk">Speichern</button></div></div>`;
+}
+function foodEditSave(){
+  const A=S.add,fd=A.food,v=nutRead('fe');if(!v)return;
+  if(!canNutEdit()&&!A.scanNew){toast('Dafür bitte zuerst das neue Script (Code.gs 1.10) einspielen.',true);return;}
+  const odd=nutOdd(v);
+  const setFd=()=>{fd[2]=Math.round(v.kcal);fd[3]=v.p;fd[4]=v.c;fd[5]=v.sugar===''?null:v.sugar;fd[6]=v.f;fd[7]=v.fiber===''?null:v.fiber;if(!/von Hand/.test(fd[10]||''))fd[10]=(fd[10]?fd[10]+' · ':'')+'Werte von Hand korrigiert';};
+  if(A.scanNew){setFd();commit('addFood',[foodSheetRow(fd)],true);A.scanNew=null;}
+  else{commit('updateFood',[{name:fd[0],brand:fd[1]||'',v}],true);setFd();}
+  A.fedit=false;drawAdd();
+  toast('Werte gespeichert. Gilt ab jetzt jedes Mal für „'+fd[0]+'“.'+(odd?' Hinweis: kcal passen nicht ganz zu Eiweiß, KH und Fett – bitte nochmal prüfen.':''));
+}
+/* Eintrag ändern: Werte für die eingetragene Menge */
+function editNutHtml(){
+  const E=S.edit,x=S.sel;if(!x||!x.single||!canNutEdit())return '';
+  if(!E.nv)return `<button class="linkbtn nutpen" data-act="editNut">✏️ Nährwerte ändern</button>`;
+  const e=x.single,fd=foodOfEntry(e.name),grams=E.base!==null&&/^(g|ml)$/.test(E.unit||'');
+  return `<div class="nutbox"><b>Nährwerte für die Menge oben</b><small>Zum Beispiel, wenn die Werte aus dem Netz nicht zur Packung passen.</small>
+    ${nutInputs('en',E.nv)}
+    ${grams?`<label class="tpall"><input type="checkbox" id="enKeep" checked><span>${fd?'Fürs nächste Mal merken (Lebensmittel „'+esc(fd[0])+'“, pro 100 '+E.unit+' umgerechnet)':'Als Lebensmittel speichern, damit es beim nächsten Mal gleich stimmt'}</span></label>`
+      :'<p class="hint" style="text-align:left">Fürs nächste Mal merken geht nur bei Mengen in g oder ml. Sonst im Lebensmittel selbst ändern (Suchen → antippen → ✏️).</p>'}</div>`;
+}
+function editNutOpen(){
+  const e=S.sel.single,f=typeof editFactor==='function'?editFactor():1;
+  S.edit.nv0={kcal:+e.kcal||0,p:+e.p||0,c:+e.c||0,f:+e.f||0,sugar:e.sugar===''||e.sugar===null||e.sugar===undefined?'':+e.sugar,fiber:e.fiber===''||e.fiber===null||e.fiber===undefined?'':+e.fiber};
+  S.edit.nv=nutScale(S.edit.nv0,f);S.edit.nvT=false;
+  const b=$('#enutEdit');if(b){b.innerHTML=editNutHtml();const i=$('#en_kcal');if(i)i.focus();}
+}
+/* beim Speichern in „Ändern“: erst die Werte (für die alte Menge), dann wie bisher Menge/Mahlzeit/Zeit */
+function editNutSave(f){
+  const E=S.edit;if(!E||!E.nv||!$('#en_kcal'))return true;
+  const v=nutRead('en');if(!v)return false;
+  const e=S.sel.single,ref=[{row:e.row,date:e.date,name:e.name}];
+  commit('setRowValues',[ref,nutScale(v,1/(f||1))],true);
+  const keep=$('#enKeep')&&$('#enKeep').checked;
+  if(keep&&E.base!==null){const g=E.base*(f||1);if(g>0){const per=nutScale(v,100/g),fd=foodOfEntry(e.name);
+    if(fd){commit('updateFood',[{name:fd[0],brand:fd[1]||'',v:per}],true);}
+    else{const nm=String(e.name).replace(/\s*\(App\)\s*$/,'').trim();
+      commit('addFood',[[nm,'',Math.round(per.kcal),per.p,per.c,per.sugar,per.f,per.fiber,'','','Von Hand (aus Eintrag)',today(),'','','','']],true);}}}
+  if(nutOdd(v))toast('Hinweis: kcal passen nicht ganz zu Eiweiß, KH und Fett – bitte nochmal prüfen.');
+  return true;
+}
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
+  if(a==='foodEdit'){S.add.fedit=!S.add.fedit;drawAdd();if(S.add.fedit)setTimeout(()=>{const i=$('#fe_kcal');if(i)i.focus();},60);}
+  else if(a==='foodEditX'){S.add.fedit=false;drawAdd();}
+  else if(a==='foodEditOk')foodEditSave();
+  else if(a==='editNut')editNutOpen();
+  else if(a==='recentFood'){const fd=foodOfEntry(S.add.recent.name);if(!fd)return;const A=S.add;A.food=fd;A.scanNew=null;A.portion=fd[9]?portLbl(1,fd[8]):'';A.portN=1;A.uf=null;A.g=fd[9]||100;A.fedit=true;A.step='food';drawAdd();}
+});
+document.addEventListener('input',ev=>{
+  const t=ev.target;
+  if(t.id&&t.id.startsWith('en_')&&S.edit){S.edit.nvT=true;const k0=nutNum(val('en_kcal')),p0=nutNum(val('en_p'));if($('#enut')&&k0!==''&&!Number.isNaN(k0))$('#enut').innerHTML=miniNut(k0,Number.isNaN(p0)||p0===''?0:p0,1);}
+  /* Menge geändert und die Werte noch nicht angefasst: mitrechnen */
+  if(t.id==='eAmt'&&S.edit&&S.edit.nv&&!S.edit.nvT&&$('#en_kcal')){const f=editFactor();S.edit.nv=nutScale(S.edit.nv0,f);NUT_F.forEach(([k2])=>{const i=$('#en_'+k2);if(i)i.value=nutFmt(S.edit.nv[k2]);});}
+  if(t.id==='eAmt'&&S.edit&&S.edit.nvT&&$('#en_kcal')){const k0=nutNum(val('en_kcal')),p0=nutNum(val('en_p'));setTimeout(()=>{if($('#enut')&&k0!==''&&!Number.isNaN(k0))$('#enut').innerHTML=miniNut(k0,+p0||0,1);},0);}
+});
 
 /* ================= Sheets (Overlays) ================= */
 function openSheet(html,o){
@@ -8615,7 +8717,8 @@ function drawAdd(){
     const g=A.g=uGrams(A.uf);
     const miss=[fd[11]===null&&'Salz',!fd[12]&&'Süßstoff',fd[13]===null&&'Laktose',fd[14]===null&&'Koffein'].filter(Boolean);
     openSheet(`<button class="back" data-act="addback">${ICON.back}Zurück</button>
-      <h2>${esc(fd[0])}</h2><p class="sub">${fd[1]?esc(fd[1])+' · ':''}pro 100 ${gU(A.uf)}: ${k(fd[2])} kcal, ${g1(fd[3])} g Eiweiß</p>
+      <div class="fhead"><h2>${esc(fd[0])}</h2>${canNutEdit()||A.scanNew?`<button class="iconbtn sm fpen ${A.fedit?'on':''}" data-act="foodEdit" aria-label="Werte ändern" title="Werte ändern">✏️</button>`:''}</div><p class="sub">${fd[1]?esc(fd[1])+' · ':''}pro 100 ${gU(A.uf)}: ${k(fd[2])} kcal, ${g1(fd[3])} g Eiweiß${/von Hand/.test(fd[10]||'')?' · ✏️ von Hand':''}</p>
+      ${A.fedit?foodEditHtml(fd,gU(A.uf)):''}
       ${unitBox('f')}
       <div class="nut" id="fnut">${nutHtml(fd,g)}</div>
       ${miss.length?`<div class="note">${miss.join(', ')} fehlen in der Datenbank. Lässt sich später über „Nachpflegen“ ergänzen.</div>`:''}
@@ -8628,6 +8731,7 @@ function drawAdd(){
       ${(()=>{const b=A.rbase=recentBase(x);if(!A.ur||A.ur.x!==x){A.ur=recentSrc(x,b);if(A.ur){A.ur.x=x;if(A.factor&&A.factor!==1)A.ur.amt=A.ur.amt*A.factor;}}
         if(A.ur)return unitBox('r');
         return b?`<label class="f"><span>Menge${b.of?' (Portionen von '+b.of+')':''}</span><div class="gramrow"><input class="in-t num" id="rAmt" inputmode="decimal" value="${String(r1(b.base*(A.factor||1))).replace('.',',')}"><span>${b.unit}</span></div></label>`:'';})()}
+      ${typeof foodOfEntry==='function'&&foodOfEntry(x.name)&&canNutEdit()?'<button class="linkbtn nutpen" data-act="recentFood">✏️ Werte vom Lebensmittel ändern</button>':''}
       ${factorHtml(A.factor||1)}<div class="nut" id="rnut">${miniNut(x.kcal,x.p,A.factor||1)}</div>
       ${mealPick(A.meal)}${whenFields(A.date,A.time,'r')}
       <button class="btn" data-act="saveRecent">Eintragen</button><p class="hint">Gleiche Werte wie beim letzten Mal, mit dem Faktor umgerechnet.</p>`);
@@ -8718,7 +8822,7 @@ function openEdit(){
   S.edit={base:gm?parseFloat(gm[1].replace(',','.')):pm?parseFloat(pm[1].replace(',','.')):null,unit:gm?gm[2]:pm?'Portionen':null,factor:1};
   const amount=S.edit.base!==null?`<label class="f"><span>Menge${pm?' (Portionen von '+pm[2]+')':''}</span><div class="gramrow"><input class="in-t num" id="eAmt" inputmode="decimal" value="${String(S.edit.base).replace('.',',')}"><span>${S.edit.unit==='Portionen'?'Port.':S.edit.unit}</span></div></label>`:factorHtml(1);
   openSheet(`<button class="back" data-act="itemback">${ICON.back}Zurück</button><h2>Ändern</h2><p class="sub">${esc(x.single?e0.name:x.recipe)} · ${esc(x.single?e0.amount:x.amount)}</p>
-    ${amount}<div class="nut" id="enut">${miniNut(rows.reduce((a,e)=>a+e.kcal,0),rows.reduce((a,e)=>a+e.p,0),1)}</div>
+    ${amount}<div id="enutEdit">${editNutHtml()}</div><div class="nut" id="enut">${miniNut(rows.reduce((a,e)=>a+e.kcal,0),rows.reduce((a,e)=>a+e.p,0),1)}</div>
     ${mealPick(e0.meal)}${whenFields(e0.date,e0.time,'e')}${(()=>{const o=sameMealOthers(rows);return o.length?`<label class="tpall"><input type="checkbox" id="eAllT"><span>Uhrzeit auch für ${o.length===1?'den anderen Eintrag':'die anderen '+o.length+' Einträge'} vom ${esc(MEAL_SHORT[e0.meal]||e0.meal)} übernehmen</span></label>`:'';})()}
     <button class="btn" data-act="saveEdit">Speichern</button><p class="hint">Bei geänderter Menge werden alle Werte anteilig umgerechnet.</p>`);
 }
@@ -8969,7 +9073,7 @@ document.addEventListener('click',ev=>{
   case 'edit':openEdit();break;
   case 'del':delWithUndo([S.sel]);break;
   case 'saveEdit':{
-    const f=editFactor();
+    const f=editFactor();if(!editNutSave(f))return;
     const oth=$('#eAllT')&&$('#eAllT').checked?sameMealOthers(itemsOf(S.sel)):[];
     commit('updateRows',[refs(S.sel),Math.round(f*10000)/10000,pickedMeal(),val('eDate'),val('eTime')]);
     if(oth.length&&val('eTime'))commit('updateRows',[oth.map(e=>({row:e.row,date:e.date,name:e.name})),1,'','',val('eTime')]);
@@ -9101,7 +9205,7 @@ document.addEventListener('click',ev=>{
   case 'zoom':{S.data.settings.zoom=+el.dataset.z;applyZoom(+el.dataset.z);el.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el));saveLook();break;}
   case 'pickRecent':A.recent=A.recList[+el.dataset.i];A.factor=1;A.ur=null;A.step='recent';drawAdd();break;
   case 'pickFood':{
-    const fd=A.foodList[+el.dataset.i];A.food=fd;A.portion=fd[9]?portLbl(1,fd[8]):'';A.portN=1;A.uf=null;A.g=fd[9]||100;A.step='food';drawAdd();break;}
+    const fd=A.foodList[+el.dataset.i];A.food=fd;A.fedit=false;A.portion=fd[9]?portLbl(1,fd[8]):'';A.portN=1;A.uf=null;A.g=fd[9]||100;A.step='food';drawAdd();break;}
   case 'portion':
     A.portion=el.dataset.l;A.portN=+el.dataset.n;A.g=A.food[9]*(+el.dataset.n);$('#fg').value=String(r1(A.g)).replace('.',',');
     el.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el));$('#fnut').innerHTML=nutHtml(A.food,A.g);break;
