@@ -10,9 +10,14 @@
 <meta name="theme-color" content="#F4F2EC">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script>/* Verbindungslink von einem anderen Gerät (#verbinden=…) übernehmen, nur für script.google.com */
+<script>/* 1.11: Verbindung setzen. Ist es eine andere als bisher, gehören gespeicherter Stand, Warteschlange und Design
+   zur alten Verbindung: weg damit, sonst zeigt (und speichert!) das Gerät kurz die alten Einstellungen. */
+window.etSetConn=function(url,key){var old=null;try{old=JSON.parse(localStorage.getItem('et-conn')||'null');}catch(e){}
+  if(!old||old.url!==url||String(old.key)!==String(key))['et-cache-v2','et-queue','et-foods-v2','et-theme','et-over','et-zoom','et-kiw','et-tmem'].forEach(function(k){try{localStorage.removeItem(k);}catch(e){}});
+  localStorage.setItem('et-conn',JSON.stringify({url:url,key:String(key)}));};
+/* Verbindungslink von einem anderen Gerät (#verbinden=…) übernehmen, nur für script.google.com */
 try{(function(){var m=location.hash.match(/^#verbinden=(.+)$/);if(!m)return;var c=JSON.parse(decodeURIComponent(escape(atob(m[1]))));
-  if(c&&c.key&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(c.url)){localStorage.setItem('et-conn',JSON.stringify({url:c.url,key:String(c.key)}));localStorage.setItem('et-cl-open','1');}
+  if(c&&c.key&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(c.url)){window.etSetConn(c.url,c.key);localStorage.setItem('et-cl-open','1');}
   var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),sa=navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
   if(!(ios&&!sa))history.replaceState(null,'',location.pathname+location.search);})();}catch(e){}
 /* Geteiltes Rezept (#rezept=ID) merken, die App öffnet es nach dem Laden */
@@ -1710,6 +1715,32 @@ span.cl-ck{display:flex;align-items:center;justify-content:center;line-height:1}
 @media (hover:hover){.atb:hover{filter:brightness(.97)}}
 @media (max-width:359px){.addh.addh2 .minibtn:not(.mini-ic) svg{display:none}.addh.addh2{gap:5px}.addh.addh2 .minibtn{padding:0 7px;font-size:11.5px;gap:3px}.addh.addh2 .minibtn.mini-ic{padding:0 6px}.addh.addh2 h2{font-size:14px;letter-spacing:-.01em}}
 .search.fqbox.rec{box-shadow:inset 0 0 0 1.5px var(--bad)}
+/* 1.10: ✨ oben – blass, wenn nur Abgegebenes offen ist; pulsiert, solange die KI arbeitet */
+.iconbtn.cq.quiet{opacity:.45}
+.iconbtn.cq.busy .aistar{animation:kipulse 1.8s ease-in-out infinite}
+@keyframes kipulse{50%{opacity:.35}}
+.sl.slq{opacity:.6}
+.kiw{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--brand-soft);font-size:13px;line-height:1.35;margin:2px 0 12px}
+.kiw span:nth-child(2){flex:1}
+.kiw .linkbtn{margin:0;flex:none}
+.kiok{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;margin:6px 0 4px}
+.kiok svg{width:18px;height:18px;color:var(--brand);flex:none}
+.kiq{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+.kiq summary{cursor:pointer;font-size:13px;color:var(--muted);padding:4px 0;list-style-position:outside}
+.kiq .kihl,.kiq .kihu{opacity:.7;margin-top:6px}
+.kiquiet{display:block;margin:8px auto 0;font-size:13px;color:var(--muted)}
+/* 1.11: Bilder in „Aus Rezept“ */
+.item.rpick{gap:11px}
+.item.rpick .pthumb{width:44px;height:44px;border-radius:11px}
+.item.rpick .pthumb.ph svg{width:20px;height:20px}
+/* 1.11: Ø im Verlauf antippen = Zeitraum wechseln */
+.kv.vavg{cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:12px;transition:background .15s}
+.kv.vavg:active{background:var(--soft)}
+.kv.vavg small .sw7{display:inline-flex;align-items:center;gap:2px;padding:1px 7px;margin-left:3px;border-radius:99px;background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.kv.vavg small .sw7 svg{width:10px;height:10px;opacity:.6}
+/* 1.11: erwarteter Gewichtsverlauf */
+.legend .lexp::before{width:14px;height:0;border-radius:0;background:none;border-top:2px dotted color-mix(in srgb,var(--ink) 50%,transparent);vertical-align:3px}
+.hint.wexp-h{text-align:left;margin:6px 0 0;font-size:11.5px}
 </style>
 </head>
 <body>
@@ -1802,8 +1833,8 @@ function navTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{}
 function topTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{},top=navTopOf(s);return tabOrder(s).filter(key=>tabOn(key,s)&&top.includes(key)).map(key=>ALL_TABS.find(t=>t[0]===key));}
 
 var DEMO_IMG={};
-const APP_VERSION='1.8';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
-const MIN_SCRIPT=43;   /* so neu muss Code.gs mindestens sein */
+const APP_VERSION='1.11';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
+const MIN_SCRIPT=44;   /* so neu muss Code.gs mindestens sein */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf0=new Intl.NumberFormat('de-DE',{maximumFractionDigits:0});
@@ -2122,7 +2153,7 @@ function moreVals(d){
   const items=MEALS.flatMap(m=>d.meals[m]?d.meals[m].items:[]);
   const sum=f=>items.reduce((a,e)=>a+(+e[f]||0),0),sw=items.filter(e=>e.sweet&&e.sweet!=='nein');
   const kinds=[...new Set(sw.map(e=>(e.sweet.match(/\((.*)\)/)||[])[1]).filter(Boolean).flatMap(x=>x.split(/,\s*/)))];
-  const open=S.moreOpen;
+  const open=uiPref('more',false);
   const cell=(l,v,u,limit,inv)=>{const warn=limit&&(inv?v<limit:v>limit);return `<div class="${warn?'w':''}"><small>${l}</small><b class="num">${u==='mg'?k(v):g1(v)} ${u}</b></div>`;};
   return `<button class="morebtn" data-act="moreVals">${open?'Weniger':'Mehr Werte'} <span>${open?'▴':'▾'}</span></button>${open?`<div class="more">
     ${cell('Zucker',sum('sugar'),'g',50)}${cell('Ballaststoffe',sum('fiber'),'g')}${cell('Salz',sum('salt'),'g',6)}
@@ -2155,7 +2186,9 @@ function itemRow(x){
    Die Warteschlange wird der Reihe nach ans Sheet geschickt (auch nach App-Neustart
    oder wenn kurz kein Netz da ist). Danach holt die App einmal still den echten Stand. */
 const Q={q:[],map:{},seq:1,busy:false,ver:0,fails:0};
-(function(){const s=store.get('et-queue');if(s){Q.q=s.q||[];Q.map=s.map||{};Q.seq=s.seq||1;}})();
+(function(){const s=store.get('et-queue');if(s){Q.q=s.q||[];Q.map=s.map||{};Q.seq=s.seq||1;}
+  /* 1.11: komplette Einstellungen aus einer alten App-Version nie mehr schicken (überschrieben die anderen Geräte) */
+  const n=Q.q.length;Q.q=Q.q.filter(o=>o.fn!=='saveSettings');if(Q.q.length!==n)qSave();})();
 function qSave(){store.set('et-queue',{q:Q.q,map:Q.map,seq:Q.seq});}
 const newTmp=p=>p+(Q.seq++)+'-'+Date.now().toString(36);
 const resolveId=v=>typeof v==='string'?(Q.map[v]!==undefined?Q.map[v]:null):v;
@@ -2253,11 +2286,12 @@ function setDiff(a,b){
     o[k]=y;});
   return o;
 }
-function commit(fn,args){
+function commit(fn,args,quiet){
   let qfn=fn,qargs=args;
-  if(fn==='saveSettings'&&LIVE&&(+(S.data&&S.data.scriptVersion)||0)>=38){qfn='saveSettingsPatch';qargs=[setDiff(S.setBase||{},args[0]||{})];S.setBase=JSON.parse(JSON.stringify(args[0]||{}));}
+  /* 1.11: Einstellungen immer nur als Änderung (Script ab 43 kann das, ältere werden nicht mehr unterstützt) */
+  if(fn==='saveSettings'&&LIVE){qfn='saveSettingsPatch';qargs=[setDiff(S.setBase||{},args[0]||{})];S.setBase=JSON.parse(JSON.stringify(args[0]||{}));}
   const out=L[fn](...JSON.parse(JSON.stringify(args)));
-  index();render();
+  if(!quiet){index();render();}
   if(LIVE){
     if(qfn==='saveSettingsPatch'&&!Object.keys(qargs[0]).length)return out;
     /* 1.4: Mehrmals schnell ＋/− (Wasser, „nochmal“) → eine Änderung im Warteschlange statt vieler */
@@ -2313,7 +2347,7 @@ function resync(manual){
   const v=Q.ver;if(manual){$('#btnReload').classList.add('spin');clearTimeout(S.spinT);S.spinT=setTimeout(()=>$('#btnReload').classList.remove('spin'),25000);}
   return api(CONN.url,CONN.key,'getData',[]).then(d=>{
     $('#btnReload').classList.remove('spin');S.lastSync=Date.now();
-    if(Q.ver===v&&!Q.q.length){if(S.older){S.data=d;mergeOlder();d=S.data;}apply(d);if(manual)toast('Aktualisiert');}
+    if(Q.ver===v&&!Q.q.length&&!S.setPend){if(S.older){S.data=d;mergeOlder();d=S.data;}apply(d);if(manual)toast('Aktualisiert');}
   }).catch(e=>{$('#btnReload').classList.remove('spin');if(manual)toast(e.message,true);});
 }
 window.addEventListener('online',()=>pump());
@@ -2444,13 +2478,17 @@ function chart(){
   const lbl=[0,10,20,29].map(i=>`<text x="${pl+i*bw+bw/2}" y="${H-4}" font-size="9.5" text-anchor="middle" fill="var(--faint)">${shortDate(days[i])}</text>`).join('');
   return `<svg viewBox="0 0 ${W} ${H}">${bars}<path d="${d}" fill="none" stroke="var(--ink)" stroke-opacity=".4" stroke-dasharray="4 4"/><text x="${W-pl}" y="${gy-4}" font-size="9.5" text-anchor="end" fill="var(--muted)">${chg?'Ziel jetzt':'Ziel'} ${k(gs[n-1])}</text>${lbl}</svg>`;
 }
+const VAVG=[7,30,90];
 function vVerlauf(){
   const dates=Object.keys(S.by).sort().reverse();
   let max=0;dates.forEach(s=>max=Math.max(max,goalOn(s).kcalDay*1.25,S.by[s].kcal));
-  const last7=[];for(let i=0;i<7;i++){const d=day(addDays(today(),-i));if(d.n)last7.push(d);}
+  /* 1.11: Zeitraum für die Durchschnitte, antippen wechselt 7 → 30 → 90 Tage (gilt auf allen Geräten) */
+  const per=VAVG.includes(+uiPref('vavg',7))?+uiPref('vavg',7):7;
+  const last7=[];for(let i=0;i<per;i++){const d=day(addDays(today(),-i));if(d.n)last7.push(d);}
   const avg=a=>a.length?a.reduce((x,d)=>x+d.kcal,0)/a.length:0, avgP=a=>a.length?a.reduce((x,d)=>x+d.p,0)/a.length:0;
   let h=heatHtml()+`<div class="card chart"><h3>kcal der letzten 30 Tage</h3>${chart()}
-    <div class="kv" style="margin-top:12px"><div><small>Ø kcal (7 Tage)</small><b class="num">${last7.length?k(avg(last7)):'–'}</b></div><div><small>Ø Eiweiß (7 Tage)</small><b class="num">${last7.length?g1(avgP(last7))+' g':'–'}</b></div></div></div>
+    <div class="kv vavg" style="margin-top:12px" data-act="vavg" role="button" aria-label="Zeitraum wechseln"><div><small>Ø kcal <span class="sw7">${per} Tage<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"/></svg></span></small><b class="num">${last7.length?k(avg(last7)):'–'}</b></div><div><small>Ø Eiweiß <span class="sw7">${per} Tage</span></small><b class="num">${last7.length?g1(avgP(last7))+' g':'–'}</b></div></div>
+    ${per>7&&last7.length&&last7.length<per?`<p class="hint" style="margin:6px 0 0;text-align:left">${last7.length} von ${per} Tagen mit Einträgen</p>`:''}</div>
   <div class="card"><h3>Alle Tage</h3>`;
   h+=dates.map(s=>{const d=S.by[s],o=S.open['v'+s];
     const cs=mods().beschwerden&&S.comp[s]?` · <span style="color:var(--bad)">${S.comp[s].length} Beschwerde${S.comp[s].length>1?'n':''}</span>`:'';
@@ -2548,6 +2586,31 @@ function weights(){return (S.data.weights||[]).slice().sort((a,b)=>(a.date+(a.ti
 function kgAt(list,dateISO){let v=null;for(const w of list){if(w.date<=dateISO)v=w.kg;else break;}return v;}
 const kg1=v=>v===null||v===undefined?'–':nf1.format(v);
 const parseKg=v=>{const n=parseFloat(String(v||'').replace(',','.'));return n>20&&n<400?Math.round(n*10)/10:null;};
+/* 1.11: Erwarteter Verlauf aus dem Essen. Vom Gewicht am ersten Tag mit Einträgen an jeden Tag
+   (gegessen − Verbrauch) ÷ 7.700 kcal dazurechnen. Verbrauch = aktuelle Schätzung (sonst der Ziel-Rechner), angepasst ans
+   Gewicht (je kg ≈ 25 kcal). Tage ohne vollständige Einträge zählen wie ein durchschnittlicher Tag.
+   Gewogen wird morgens: der Wert am Tag D enthält das Essen bis D−1. */
+const W_EXP_KG=25;
+function wExpInfo(){
+  const x=typeof tdeeNow==='function'?tdeeNow():null;
+  if(x){const ws=wDays().filter(w=>w.date>=x.from&&w.date<=x.to);return {kcal:x.kcal,ref:ws.length?mean(ws.map(w=>w.kg)):null,src:'est'};}
+  const c=typeof calcRes==='function'?calcRes():null;if(c&&c.tdee){const w=weights();return {kcal:c.tdee,ref:w.length?w[w.length-1].kg:null,src:'calc'};}
+  return null;
+}
+function wExpected(days,from){
+  if(wCfg().exp===false||days.length<2)return null;
+  const info=wExpInfo();if(!info||!info.ref)return null;
+  const t=today(),y=addDays(t,-1),full=fullDays(from<days[0][0]?from:days[0][0],y);if(full.length<5)return null;
+  const d0=full[0]>days[0][0]?full[0]:days[0][0],fs=new Set(full.filter(s=>s>=d0));if(fs.size<5||d0>=t)return null;
+  /* Startgewicht: Schnitt der Wiegungen ±3 Tage, sonst die nächste Wiegung (höchstens 10 Tage weg) */
+  const all=wDays(),near=all.filter(w=>w.date>=addDays(d0,-3)&&w.date<=addDays(d0,3));let kg;
+  if(near.length)kg=mean(near.map(w=>w.kg));
+  else{let best=null;all.forEach(w=>{const dd=Math.abs(dayIdx(w.date,d0));if(dd<=10&&(!best||dd<best[0]))best=[dd,w.kg];});if(!best)return null;kg=best[1];}
+  const avgIn=mean([...fs].map(s=>S.by[s].kcal));
+  const out=[[d0,kg]];let s=d0;
+  while(s<t){const eat=fs.has(s)?S.by[s].kcal:avgIn,use=info.kcal+W_EXP_KG*(kg-info.ref);kg+=(eat-use)/KCAL_PER_KG;s=addDays(s,1);out.push([s,kg]);}
+  S.wExp=info;return out;
+}
 /* Zeitraum des Graphen */
 const W_RANGES=[[30,'30 T'],[90,'90 T'],[365,'Jahr'],[0,'Alle']];
 function weightChart(list){
@@ -2559,6 +2622,9 @@ function weightChart(list){
   const byDay=new Map();pts.forEach(p=>byDay.set(p.date,p.kg));const days=[...byDay.entries()];
   const W=340,H=180,pl=34,pr=10,pt=12,pb=22,goal=g2().weight||0;
   let lo=Math.min(...days.map(d=>d[1])),hi=Math.max(...days.map(d=>d[1]));
+  S.wExp=null;const ex=wExpected(days,from),exM=ex?new Map(ex):null;
+  /* die erwartete Linie darf den Bereich etwas weiten, aber höchstens 3 kg, damit die echten Werte lesbar bleiben */
+  if(ex){const ev=ex.map(p=>p[1]);lo=Math.min(lo,Math.max(Math.min(...ev),lo-3));hi=Math.max(hi,Math.min(Math.max(...ev),hi+3));}
   if(goal&&goal>lo-4&&goal<hi+4){lo=Math.min(lo,goal);hi=Math.max(hi,goal);}
   if(hi-lo<2){const m=(hi+lo)/2;lo=m-1;hi=m+1;}
   lo=Math.floor(lo-0.3);hi=Math.ceil(hi+0.3);
@@ -2570,9 +2636,10 @@ function weightChart(list){
   const labD=[days[0][0],days[Math.floor(days.length/2)][0],t].filter((d,i,a)=>a.indexOf(d)===i);
   const xl=labD.map((d,i)=>`<text x="${Math.min(W-pr-14,Math.max(pl+14,x(d)))}" y="${H-5}" font-size="10" text-anchor="middle" fill="var(--faint)">${shortDate(d)}</text>`).join('');
   const gl=goal?`<line x1="${pl}" x2="${W-pr}" y1="${y(goal)}" y2="${y(goal)}" stroke="var(--prot)" stroke-dasharray="4 4"/><text x="${W-pr}" y="${y(goal)-5}" font-size="10" text-anchor="end" fill="var(--prot)">Ziel ${nf1.format(goal)}</text>`:'';
-  S.wGeo={W,H,pl,pt,pb,pts:days.map(([d,v],i)=>[+x(d).toFixed(1),+y(v).toFixed(1),d,v,avg[i][1]])};
+  S.wGeo={W,H,pl,pt,pb,pts:days.map(([d,v],i)=>[+x(d).toFixed(1),+y(v).toFixed(1),d,v,avg[i][1],exM&&exM.has(d)?exM.get(d):null])};
+  const exL=ex?`<clipPath id="wtClip"><rect x="${pl}" y="${pt}" width="${W-pl-pr}" height="${H-pt-pb}"/></clipPath><path class="wexp" clip-path="url(#wtClip)" d="${path(ex.filter(p=>p[0]>=(range?from:days[0][0])))}" fill="none" stroke="var(--ink)" stroke-opacity=".38" stroke-width="1.3" stroke-dasharray="2 3.5" stroke-linecap="round"/>`:'';
   const dots=days.length<=60?days.map(([d,v])=>`<circle cx="${x(d).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3" fill="var(--card)" stroke="var(--brand)" stroke-width="1.6"/>`).join(''):'';
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gewichtsverlauf">${ticks}${gl}<path d="${path(days)}" fill="none" stroke="var(--brand)" stroke-opacity=".28" stroke-width="1.5"/><path d="${path(avg)}" fill="none" stroke="var(--brand)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>${dots}${xl}<g id="wtTip"></g></svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gewichtsverlauf">${ticks}${gl}${exL}<path d="${path(days)}" fill="none" stroke="var(--brand)" stroke-opacity=".28" stroke-width="1.5"/><path d="${path(avg)}" fill="none" stroke="var(--brand)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>${dots}${xl}<g id="wtTip"></g></svg>`;
 }
 function weightForm(prefix){
   const list=weights(),last=list[list.length-1],t=today();
@@ -2587,9 +2654,10 @@ function vGewicht(){
   let h=`<div class="card"><div class="wt-top"><div><small class="muted">Aktuell</small><b class="wt-big num">${last?kg1(last.kg):'–'}<span> kg</span></b><small class="muted">${last?(relDay(last.date)||longDate(last.date)):'Noch kein Eintrag'}</small></div>
     ${goal&&last?`<div class="wt-goal"><small class="muted">bis zum Ziel</small><b class="num">${nf1.format(Math.abs(last.kg-goal))} kg</b><small class="muted">Ziel ${nf1.format(goal)} kg</small></div>`:''}</div>
     ${weightForm('w')}<button class="linkbtn" data-act="wBulk">Mehrere Werte auf einmal eintragen</button></div>
-  ${trendTiles(list)}
   <div class="card chart"><div class="ch-h"><h3 style="margin:0">Verlauf</h3><div class="seg mini">${W_RANGES.map(([r,l])=>`<button data-act="wRange" data-r="${r}" class="${(S.wRange===undefined?90:S.wRange)===r?'on':''}">${l}</button>`).join('')}</div></div><div class="wt-chart">${weightChart(list)}</div><p class="hint" style="margin:2px 0 6px">Punkt antippen oder mit dem Finger entlangfahren zeigt den Wert.</p>
-    <div class="legend"><span style="--c:var(--brand)">7-Tage-Schnitt</span><span style="--c:color-mix(in srgb,var(--brand) 35%,transparent)">Tageswerte</span>${goal?'<span style="--c:var(--prot)">Ziel</span>':''}</div></div>`;
+    <div class="legend"><span style="--c:var(--brand)">7-Tage-Schnitt</span><span style="--c:color-mix(in srgb,var(--brand) 35%,transparent)">Tageswerte</span>${goal?'<span style="--c:var(--prot)">Ziel</span>':''}${S.wExp?'<span class="lexp">erwartet</span>':''}</div>
+    ${S.wExp?`<p class="hint wexp-h">Gestrichelt: so müsste dein Gewicht bei deinem Essen laufen (Verbrauch ≈ ${k(S.wExp.kcal)} kcal${S.wExp.src==='calc'?' laut Ziel-Rechner':''}).</p>`:''}</div>
+  ${trendTiles(list)}`;
   if(list.length){
     S.wItems={};
     h+=`<div class="card list"><h3 style="padding:14px 16px 0">Einträge</h3>`+list.slice().reverse().slice(0,80).map((w,i)=>{S.wItems[i]=w;return `<button class="item" data-act="weightItem" data-i="${i}"><div class="it-main"><div class="it-name num">${kg1(w.kg)} kg</div><div class="it-sub">${relDay(w.date)||longDate(w.date)}${w.time?' · '+w.time:''}${w.note?' · '+esc(w.note):''}</div></div></button>`;}).join('')+'</div>';
@@ -2672,7 +2740,8 @@ function trendTiles(list){
 }
 function wTrendSettings(){
   const c=wCfg();
-  return `<p class="sub" style="margin-top:0">Welche Trends im Reiter Gewicht stehen.</p>`+W_TRENDS.map(([k2,l,d])=>`<div class="sw"><div><b>${l}</b><span>${d}</span></div><label class="tg"><input type="checkbox" data-wtr="${k2}" ${c.trends.includes(k2)?'checked':''}><i></i></label></div>`).join('')+
+  return `<div class="sw"><div><b>Erwarteter Verlauf</b><span>Dezente gestrichelte Linie im Graphen: wie sich dein Gewicht bei deinem Essen und deinem Verbrauch entwickeln müsste</span></div><label class="tg"><input type="checkbox" data-wexp="1" ${c.exp!==false?'checked':''}><i></i></label></div>
+  <p class="sub" style="margin-top:14px">Welche Trends im Reiter Gewicht stehen.</p>`+W_TRENDS.map(([k2,l,d])=>`<div class="sw"><div><b>${l}</b><span>${d}</span></div><label class="tg"><input type="checkbox" data-wtr="${k2}" ${c.trends.includes(k2)?'checked':''}><i></i></label></div>`).join('')+
   `<div class="sw"><div><b>Letzte Wiegungen</b><span>Wie viele für „Letzte gegen Schnitt davor“</span></div><select class="in-t wsel" data-wcfg="n">${[2,3,5,7].map(n=>`<option ${n===c.n?'selected':''}>${n}</option>`).join('')}</select></div>
   <div class="sw"><div><b>Vergleich mit</b><span>Schnitt dieser Tage davor</span></div><select class="in-t wsel" data-wcfg="m">${[7,14,21,30].map(n=>`<option value="${n}" ${n===c.m?'selected':''}>${n} Tage</option>`).join('')}</select></div>`;
 }
@@ -2685,8 +2754,8 @@ function wTip(svg,clientX){
   const g=S.wGeo;if(!g||!g.pts.length)return;
   const r=svg.getBoundingClientRect(),x=(clientX-r.left)/r.width*g.W;
   let best=g.pts[0];for(const p of g.pts)if(Math.abs(p[0]-x)<Math.abs(best[0]-x))best=p;
-  const [px,py,d,kg,av]=best,tip=svg.querySelector('#wtTip');if(!tip)return;
-  const txt=`${shortDate(d)}: ${kg1(kg)} kg`,sub=`Ø 7 T: ${kg1(av)} kg`,w=118,bx=Math.min(g.W-w-4,Math.max(g.pl,px-w/2)),by=py>70?py-48:py+12;
+  const [px,py,d,kg,av,ev]=best,tip=svg.querySelector('#wtTip');if(!tip)return;
+  const txt=`${shortDate(d)}: ${kg1(kg)} kg`,sub=`Ø 7 T: ${kg1(av)}`+(ev!==null&&ev!==undefined?` · erwartet ${kg1(ev)}`:' kg'),w=ev!==null&&ev!==undefined?164:118,bx=Math.min(g.W-w-4,Math.max(g.pl,px-w/2)),by=py>70?py-48:py+12;
   tip.innerHTML=`<line x1="${px}" x2="${px}" y1="${g.pt}" y2="${g.H-g.pb}" stroke="var(--brand)" stroke-opacity=".35" stroke-dasharray="3 3"/><circle cx="${px}" cy="${py}" r="5" fill="var(--brand)" stroke="var(--card)" stroke-width="2"/>
     <rect x="${bx}" y="${by}" width="${w}" height="36" rx="8" fill="var(--ink)" opacity=".92"/><text x="${bx+w/2}" y="${by+15}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--card)">${txt}</text><text x="${bx+w/2}" y="${by+29}" text-anchor="middle" font-size="10" fill="var(--card)" opacity=".8">${sub}</text>`;
 }
@@ -2819,7 +2888,7 @@ function openTplCreate(){
 /* Plus-Menü: kleiner Knopf „Aus Rezept“ neben der Überschrift */
 function recipePickList(){
   const q=norm(S.add.rq||''),rs=(S.data.recipes||[]).filter(r=>!q||norm(r.name).includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'de'));
-  return rs.length?`<div class="res">${rs.map(r=>`<button class="item" data-act="pickRecipe" data-n="${esc(r.name)}"><div class="it-main"><div class="it-name">${esc(r.name)}</div><div class="it-sub">${fmtN(r.portions||1)} ${(r.portions||1)===1?"Portion":"Portionen"}</div></div><div class="it-val"><b class="num">${k(r.per.kcal)}</b><small class="faint">kcal/Port.</small></div></button>`).join('')}</div>`:'<div class="empty" style="padding:10px 2px">Kein Rezept gefunden.</div>';
+  return rs.length?`<div class="res">${rs.map(r=>`<button class="item rpick" data-act="pickRecipe" data-n="${esc(r.name)}">${pThumb(r.name)||`<span class="pthumb ph">${ICON.rezepte}</span>`}<div class="it-main"><div class="it-name">${esc(r.name)}</div><div class="it-sub">${fmtN(r.portions||1)} ${(r.portions||1)===1?"Portion":"Portionen"}</div></div><div class="it-val"><b class="num">${k(r.per.kcal)}</b><small class="faint">kcal/Port.</small></div></button>`).join('')}</div>`:'<div class="empty" style="padding:10px 2px">Kein Rezept gefunden.</div>';
 }
 function recipePickStep(){
   return `<button class="back" data-act="addback">${ICON.back}Zurück</button><h2>Aus Rezept</h2>
@@ -3740,11 +3809,48 @@ function unsureGroups(){
   for(const e of unsureList()){const key=e.recipe?'r|'+e.date+'|'+e.recipe:'e|'+e.row;const g=m.get(key);if(g)g.n++;else m.set(key,{key,e,n:1,recipe:e.recipe||''});}
   return [...m.values()];
 }
-const kiCount=()=>claudeQueue().length+(S.data&&S.data.diary?unsureGroups().length:0);
+/* 1.10: Was schon an die KI abgegeben (oder weggeklickt) ist, zählt nicht mehr – bleibt aber offen und geht beim nächsten Mal automatisch mit.
+   settings.kiQuiet = {Schlüssel: Datum}; Schlüssel ohne Zeilennummer (die verschieben sich beim Löschen). */
+const kiKeyQ=i=>'i|'+(i.date||'')+'|'+String(i.what||'').slice(0,90);
+const kiKeyU=g=>g.recipe?'r|'+g.e.date+'|'+g.recipe:'e|'+g.e.date+'|'+(g.e.time||'')+'|'+g.e.name;
+function kiOpen(){const q=claudeQueue().map((i,n)=>({k:kiKeyQ(i),i,n})),u=(S.data&&S.data.diary?unsureGroups():[]).map(g=>({k:kiKeyU(g),g}));return {q,u,all:q.concat(u)};}
+const kiQuiet=()=>(S.data&&S.data.settings&&S.data.settings.kiQuiet)||{};
+function kiNew(){const Qm=kiQuiet();return kiOpen().all.filter(x=>!Qm[x.k]);}
+const kiCount=()=>S.data?kiNew().length:0;
+/* alles, was gerade offen ist, gilt als abgegeben (Erledigtes fällt dabei aus der Liste) */
+function kiSilence(){
+  if(!S.data)return;const cur=kiQuiet(),n={};kiOpen().all.forEach(x=>{n[x.k]=cur[x.k]||today();});
+  if(JSON.stringify(n)===JSON.stringify(cur))return;
+  const s=JSON.parse(JSON.stringify(S.data.settings));s.kiQuiet=n;commit('saveSettings',[s]);
+}
+/* Nach dem Übergeben an Claude: beim Zurückkommen und dann alle 45 s (nur solange die App offen ist, höchstens 15 Minuten) nachsehen */
+function kiWatchGet(){
+  if(S.kiW===undefined){try{S.kiW=JSON.parse(localStorage.getItem('et-kiw')||'null');}catch(e){S.kiW=null;}}
+  if(S.kiW&&Date.now()>S.kiW.until)kiWatchStop();
+  return S.kiW;
+}
+const kiWatching=()=>!!(LIVE&&S.data&&kiWatchGet());
+function kiWatchSave(){try{if(S.kiW)localStorage.setItem('et-kiw',JSON.stringify(S.kiW));else localStorage.removeItem('et-kiw');}catch(e){}}
+function kiWatchStart(){if(!LIVE)return;const keys=kiOpen().all.map(x=>x.k);if(!keys.length)return;S.kiW={keys,until:Date.now()+15*60000,done:0};kiWatchSave();kiTick(45000);renderClaudeBtn();}
+function kiWatchStop(){S.kiW=null;kiWatchSave();clearTimeout(S.kiT);}
+function kiTick(ms){clearTimeout(S.kiT);if(!kiWatching())return;S.kiT=setTimeout(()=>{if(document.visibilityState!=='visible'||!kiWatching())return;resync().then(kiCheck);},ms);}
+function kiCheck(){
+  const W=kiWatchGet();if(!W)return;
+  const open=new Set(kiOpen().all.map(x=>x.k)),left=W.keys.filter(k=>open.has(k)).length,done=W.keys.length-left;
+  if(done>W.done){W.done=done;kiWatchSave();
+    if(!left){kiWatchStop();renderClaudeBtn();toast('✨ Die KI ist fertig: alles erledigt.');return;}
+    toast('✨ Die KI hat '+done+' von '+W.keys.length+' erledigt, der Rest folgt.');}
+  renderClaudeBtn();const h=$('#sheet.on .kihub');if(h)openSheet(kiHubHtml());kiTick(45000);
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&kiWatching())setTimeout(()=>resync().then(kiCheck),700);});
 function renderClaudeBtn(){
-  const b=$('#btnClaude');if(!b)return;const q=claudeQueue().length,u=S.data&&S.data.diary?unsureGroups().length:0,n=q+u;b.hidden=!n;b.dataset.act='kiHub';
+  const b=$('#btnClaude');if(!b)return;
+  const o=kiOpen(),Qm=kiQuiet(),nw=o.all.filter(x=>!Qm[x.k]),n=nw.length,w=kiWatching(),q=nw.filter(x=>x.i).length,u=n-q;
+  b.hidden=!o.all.length&&!w;b.dataset.act='kiHub';b.classList.toggle('quiet',!n);b.classList.toggle('busy',w);
   b.innerHTML='<span class="aistar" style="font-size:18px">✨</span>'+(n?`<i>${n}</i>`:'');
-  b.title=[q?q+(q===1?' wartet':' warten')+' auf die KI':'',u?u+(u===1?' unsicherer Wert':' unsichere Werte'):''].filter(Boolean).join(', ')+' · antippen';b.setAttribute('aria-label','Für die KI: '+b.title);
+  b.title=n?[q?q+(q===1?' wartet':' warten')+' auf die KI':'',u?u+(u===1?' unsicherer Wert':' unsichere Werte'):''].filter(Boolean).join(', ')+' · antippen'
+    :w?'Die KI arbeitet daran · antippen':'An die KI abgegeben · antippen';
+  b.setAttribute('aria-label','Für die KI: '+b.title);
   if(typeof aiAutoInbox==='function')aiAutoInbox();
 }
 /* Lesbarer Text je Eintrag im Eingang */
@@ -3758,7 +3864,8 @@ function claudePrompt(withFix){
 function claudeGo(withFix){
   const t=claudePrompt(withFix);try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{});}catch(e){}
   window.open('https://claude.ai/new?q='+encodeURIComponent(t),'_blank','noopener');
-  toast('Die KI (Claude) ist geöffnet. Fehlt der Text dort: einfügen, er ist kopiert. Danach hier aktualisieren.');
+  kiSilence();kiWatchStart();
+  toast('Claude ist geöffnet. Fehlt der Text dort: einfügen, er ist kopiert. Die App aktualisiert sich von selbst, wenn du zurück bist.');
 }
 function openClaudeQueue(){
   const q=claudeQueue();
@@ -3767,22 +3874,31 @@ function openClaudeQueue(){
     <button class="btn" data-act="claudeGo">✨ KI jetzt öffnen</button>
     <p class="hint">Öffnet Claude (deine KI) mit genau dieser Liste (steht sie nicht im Eingabefeld: einfügen, sie ist kopiert). Rezepte nachrechnen und Bilder suchen dauert ein paar Minuten. Danach hier oben auf Aktualisieren tippen.</p>`);
 }
-/* v44: Sammelfenster „Für die KI“ */
+/* v44: Sammelfenster „Für die KI“ (1.10: Neues oben, Abgegebenes unten eingeklappt) */
 function kiHubHtml(){
-  const q=claudeQueue(),u=unsureGroups(),gp=typeof geminiPrimary==='function'&&geminiPrimary(),onlyOrders=q.length&&q.every(i=>/^Auftrag/.test(i.what));
-  const ul=u.slice().reverse().slice(0,25);
-  return `<h2>Für die KI</h2><p class="sub">${gp?'Die KI trägt Wartendes ein und prüft unsichere Werte.':'Das erledigt die KI auch beim nächsten Gespräch von selbst.'}</p>
-    ${q.length?`<div class="rfh">Wartet auf die KI (${q.length})</div><div class="kihl">${q.map((i,n)=>`<button class="inb" data-act="inbox" data-i="${n}">${esc(cqText(i))}${i.amount?` <span>· ${esc(i.amount)}</span>`:''}</button>`).join('')}</div><p class="hint" style="margin-top:2px">Antippen zum Ändern oder Löschen.</p>`:''}
-    ${u.length?`<div class="rfh">Unsichere Werte (${u.length})</div><div class="ing kihu">${ul.map(g=>`<div><span>${g.recipe?`${esc(g.recipe)} <small class="muted">Rezept · ${g.n} ${g.n===1?'Zutat':'Zutaten'}</small>`:`${esc(g.e.name)} <small class="muted">${esc(g.e.amount||'')}</small>`}</span><span>${shortDate(g.e.date)}</span></div>`).join('')}${u.length>ul.length?`<div><span class="muted">… und ${u.length-ul.length} weitere</span></div>`:''}</div>`:''}
-    <button class="btn" data-act="kiAll" style="margin-top:12px">✨ Alles erledigen</button>
-    <p class="hint">${gp?(onlyOrders?'Aufträge wie Bilder oder Rezepte erledigt Claude beim nächsten Gespräch.':'Läuft im Hintergrund, du kannst das Fenster schließen.'):'Öffnet Claude mit allem auf einmal (der Text ist kopiert). Danach hier aktualisieren.'}</p>
-    ${gp&&u.length&&typeof canAI32==='function'&&canAI32()?`<button class="linkbtn" data-act="nachpflegen">Einzeln nachpflegen, mit 📷 Packungsfoto ›</button>`:''}
-    ${!gp&&typeof geminiFallback==='function'&&geminiFallback()?`<button class="linkbtn" data-act="kiAllGemini" style="display:block;margin-top:6px">Claude ausgelastet? ✨ Mit Gemini erledigen</button>`:''}`;
+  const o=kiOpen(),Qm=kiQuiet(),gp=typeof geminiPrimary==='function'&&geminiPrimary(),W=kiWatching();
+  const qN=o.q.filter(x=>!Qm[x.k]),qQ=o.q.filter(x=>Qm[x.k]),uN=o.u.filter(x=>!Qm[x.k]),uQ=o.u.filter(x=>Qm[x.k]),nNew=qN.length+uN.length,nOld=qQ.length+uQ.length;
+  const onlyOrders=o.q.length&&!o.u.length&&o.q.every(x=>/^Auftrag/.test(x.i.what));
+  const qHtml=l=>`<div class="kihl">${l.map(x=>`<button class="inb" data-act="inbox" data-i="${x.n}">${esc(cqText(x.i))}${x.i.amount?` <span>· ${esc(x.i.amount)}</span>`:''}</button>`).join('')}</div>`;
+  const uHtml=l=>{const ul=l.slice().reverse().slice(0,25);return `<div class="ing kihu">${ul.map(({g})=>`<div><span>${g.recipe?`${esc(g.recipe)} <small class="muted">Rezept · ${g.n} ${g.n===1?'Zutat':'Zutaten'}</small>`:`${esc(g.e.name)} <small class="muted">${esc(g.e.amount||'')}</small>`}</span><span>${shortDate(g.e.date)}</span></div>`).join('')}${l.length>ul.length?`<div><span class="muted">… und ${l.length-ul.length} weitere</span></div>`:''}</div>`;};
+  return `<div class="kihub"><h2>Für die KI</h2>
+    ${W?`<div class="kiw"><span class="sp"></span><span>Die KI arbeitet daran. Die App schaut von selbst nach, sobald du zurück bist.</span><button class="linkbtn" data-act="kiRefresh">Jetzt</button></div>`
+      :`<p class="sub">${gp?'Die KI trägt Wartendes ein und prüft unsichere Werte.':'Das erledigt die KI auch beim nächsten Gespräch von selbst.'}</p>`}
+    ${qN.length?`<div class="rfh">Wartet auf die KI (${qN.length})</div>${qHtml(qN)}<p class="hint" style="margin-top:2px">Antippen zum Ändern oder Löschen.</p>`:''}
+    ${uN.length?`<div class="rfh">Unsichere Werte (${uN.length})</div>${uHtml(uN)}`:''}
+    ${!nNew?`<p class="kiok">${ICON.check}<span>Nichts Neues. ${nOld?'Alles Offene ist schon abgegeben.':''}</span></p>`:''}
+    ${nOld?`<details class="kiq"${nNew?'':' open'}><summary>Schon abgegeben (${nOld}) · geht beim nächsten Mal automatisch mit</summary>${qQ.length?qHtml(qQ):''}${uQ.length?uHtml(uQ):''}</details>`:''}
+    <button class="btn" data-act="kiAll" style="margin-top:12px">${nNew?'✨ Alles erledigen':'✨ Nochmal an die KI geben'}</button>
+    <p class="hint">${gp?(onlyOrders?'Aufträge wie Bilder oder Rezepte erledigt Claude beim nächsten Gespräch.':'Läuft im Hintergrund, du kannst das Fenster schließen.'):'Öffnet Claude mit allem auf einmal (der Text ist kopiert). Die App aktualisiert sich danach von selbst.'}</p>
+    ${nNew?`<button class="linkbtn kiquiet" data-act="kiQuiet">Zahl ausblenden, macht die KI beim nächsten Mal mit</button>`:''}
+    ${gp&&o.u.length&&typeof canAI32==='function'&&canAI32()?`<button class="linkbtn" data-act="nachpflegen" style="display:block">Einzeln nachpflegen, mit 📷 Packungsfoto ›</button>`:''}
+    ${!gp&&typeof geminiFallback==='function'&&geminiFallback()?`<button class="linkbtn" data-act="kiAllGemini" style="display:block;margin-top:6px">Claude ausgelastet? ✨ Mit Gemini erledigen</button>`:''}</div>`;
 }
 async function kiAll(useGemini){
   const gp=useGemini||(typeof geminiPrimary==='function'&&geminiPrimary());
   closeSheet();
   if(!gp){claudeGo(true);return;}
+  kiSilence();   /* abgegeben: Zahl weg, Offenes geht beim nächsten Mal wieder mit */
   const entries=claudeQueue().some(i=>!/^Auftrag/.test(i.what)),fix=unsureList().length&&typeof canAI32==='function'&&canAI32();
   if(!entries&&!fix){toast(claudeQueue().length?'Aufträge wie Bilder oder Rezepte erledigt Claude beim nächsten Gespräch.':'Es wartet nichts.');return;}
   if(entries)await aiInbox();
@@ -3799,6 +3915,8 @@ document.addEventListener('click',ev=>{const el=ev.target.closest('[data-act]');
   if(el.dataset.act==='kiHub'){openSheet(kiHubHtml());return;}
   if(el.dataset.act==='kiAll'){kiAll();return;}
   if(el.dataset.act==='kiAllGemini'){kiAll(true);return;}
+  if(el.dataset.act==='kiQuiet'){kiSilence();closeSheet();toast('Ausgeblendet. Geht beim nächsten „Alles erledigen“ automatisch mit.');return;}
+  if(el.dataset.act==='kiRefresh'){el.disabled=true;resync(true).then(kiCheck);return;}
   if(el.dataset.act==='claudeQueue')openSheet(kiHubHtml());
   if(el.dataset.act==='claudeGo'){closeSheet();claudeGo();}
   if(el.dataset.act==='inboxToggle'){S.inboxOpen=!S.inboxOpen;render();}
@@ -3824,7 +3942,7 @@ function renderSide(){
     <nav class="side-nav">${navTabs().map(([key,lbl],i)=>link(key,{anleitungen:'Anleitungen',wochenplan:'Wochenplan'}[key]||lbl).replace('</span>',`</span><kbd>${i<9?i+1:''}</kbd>`)).join('')}</nav>
     ${pages.length?`<div class="side-h">Mehr</div><nav class="side-nav">${pages.map(x=>link(x.key,x.title,true)).join('')}</nav>`:''}
     <nav class="side-nav side-low"><button class="sl" data-act="openExport">${ICON.report}<span>Bericht und Export</span></button>
-      ${kiCount()?`<button class="sl" data-act="kiHub"><span class="aistar">✨</span><span>Für die KI</span><b class="sbadge">${kiCount()}</b></button>`:''}
+      ${kiOpen().all.length?`<button class="sl${kiCount()?'':' slq'}" data-act="kiHub"><span class="aistar">✨</span><span>Für die KI</span>${kiCount()?`<b class="sbadge">${kiCount()}</b>`:''}</button>`:''}
       ${aiMain()==='none'?'':geminiPrimary()?`<button class="sl sl-ai"><span class="aistar">✨</span><span>Mit KI eintragen</span></button>`:`<a class="sl" href="https://claude.ai/new" target="_blank" rel="noopener"><span class="aistar">✨</span><span>Mit KI eintragen</span></a>`}
       <button class="sl" data-act="sideSettings">${ICON.settings}<span>Einstellungen</span></button></nav>
     <div class="side-keys"><kbd>←</kbd><kbd>→</kbd> blättern · <kbd>T</kbd> heute · <kbd>Esc</kbd> schließen</div></div>`;
@@ -4277,11 +4395,12 @@ const __openSheet=openSheet;openSheet=function(){incpopClose();return __openShee
 /* ================= Rezepte: Liste/Kacheln, Filter, Sortierung (v21) ================= */
 const FILTER_SVG='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>';
 const RF_DEF={view:'grid',sort:'name',kmin:'',kmax:'',src:'',fit:false,freq:false,star:0,open:false};
-function rf(){if(!S.rf){let o={};try{o=JSON.parse(localStorage.getItem('et-rf')||'{}')}catch(e){}S.rf=Object.assign({},RF_DEF,o,{open:false});}return S.rf;}
-function rfSave(){const o=Object.assign({},S.rf);delete o.open;try{localStorage.setItem('et-rf',JSON.stringify(o))}catch(e){}
-  if(S.prf){const p=Object.assign({},S.prf);delete p.open;try{localStorage.setItem('et-prf',JSON.stringify(p))}catch(e){}}}
+/* 1.11: Filter und Sortierung liegen in den Einstellungen (alle Geräte gleich) */
+function rf(){if(!S.rf)S.rf=Object.assign({},RF_DEF,uiPref('rf',{}),{open:false});return S.rf;}
+function rfSave(){if(S.rf){const o=Object.assign({},S.rf);delete o.open;uiSet('rf',o);}
+  if(S.prf){const p=Object.assign({},S.prf);delete p.open;uiSet('prf',p);}}
 /* v33: eigene Filter fürs Planen-Fenster (sc='p'), gleiche Bedienung wie in Rezepte (sc='r') */
-function prf(){if(!S.prf){let o={};try{o=JSON.parse(localStorage.getItem('et-prf')||'{}')}catch(e){}S.prf=Object.assign({},RF_DEF,{sort:'geplant'},o,{open:false});}return S.prf;}
+function prf(){if(!S.prf)S.prf=Object.assign({},RF_DEF,{sort:'geplant'},uiPref('prf',{}),{open:false});return S.prf;}
 const rfS=sc=>sc==='p'?prf():rf();
 const RF_CLEAR={kmin:'',kmax:'',src:'',fit:false,freq:false,star:0};
 function planUsed(){const u={};Object.values(S.data.plan||{}).forEach(l=>l.forEach(it=>{u[it.name]=(u[it.name]||0)+1;}));return u;}
@@ -4322,6 +4441,9 @@ function recipeList(sc){
     kauf:(a,b)=>a.per.kcal-b.per.kcal, kab:(a,b)=>b.per.kcal-a.per.kcal,
     eiw:(a,b)=>b.per.p-a.per.p, dichte:(a,b)=>(b.per.p/(b.per.kcal||1))-(a.per.p/(a.per.kcal||1))
   }[F.sort]||((a,b)=>0);
+  /* 1.9: „Neueste zuerst“ = Reihenfolge im Tab Rezepte. Neue Rezepte hängen App und Claude immer unten an, Ändern bleibt an Ort und Stelle.
+     (Das Datum aus „Rezeptinfo“ fehlt bei Rezepten, die Claude direkt in die Tabelle schreibt – die landeten sonst ganz unten.) */
+  if(F.sort==='neu')return rs.sort((x,y)=>y[1]-x[1]);
   return rs.sort((x,y)=>by(x[0],y[0])||x[0].name.localeCompare(y[0].name,'de'));
 }
 const rSinceKey=r=>{const st=rStat(r);return st.created||st.first||'';};
@@ -4395,7 +4517,7 @@ document.addEventListener('change',ev=>{
    Mifflin-St-Jeor-Grundumsatz × Aktivität, minus Defizit für das Abnehm-Tempo. Nur Vorschlag, übernehmen per Knopf. */
 const CALC_ACT=[[1.2,'Kaum Bewegung','Bürojob, wenig Sport'],[1.375,'Leicht aktiv','1–3× pro Woche Sport oder viel zu Fuß'],[1.55,'Mäßig aktiv','3–5× pro Woche Sport'],[1.725,'Sehr aktiv','6–7× pro Woche Sport'],[1.9,'Extrem aktiv','Körperliche Arbeit und viel Sport']];
 function calcIn(){
-  if(!S.calc){let o={};try{o=JSON.parse(localStorage.getItem('et-calc')||'{}')}catch(e){}
+  if(!S.calc){const o=Object.assign({},uiPref('calc',{}));
     const w=typeof weights==='function'?weights():[];const last=w.length?w[w.length-1].kg:'';
     S.calc=Object.assign({sex:'w',age:'',cm:'',act:1.375,loss:0.5,prot:true},o,{kg:last||o.kg||''});}
   return S.calc;
@@ -4443,7 +4565,7 @@ function calcOutHtml(r){
     <p class="hint">Richtwerte nach der Mifflin-St-Jeor-Formel, 1 kg Fett ≈ 7.700 kcal. Fett ca. 30 % der kcal, der Rest Kohlenhydrate. Ersetzt keine ärztliche Beratung, bei Vorerkrankungen bitte vorher absprechen.</p></div>`;
 }
 function openCalc(){openSheet(calcHtml());}
-function calcSave(){const c=Object.assign({},S.calc);delete c.kg;try{localStorage.setItem('et-calc',JSON.stringify(c))}catch(e){}}
+function calcSave(){const c=Object.assign({},S.calc);delete c.kg;uiSet('calc',c);}
 function calcUpd(){const o=$('#calcOut');if(o)o.innerHTML=calcOutHtml(calcRes());const l=$('#calcLossL');if(l)l.textContent=calcLossTxt(S.calc.loss);}
 document.addEventListener('input',ev=>{const t=ev.target;if(!t.dataset||!t.dataset.calc||!S.calc)return;const k2=t.dataset.calc;
   S.calc[k2]=t.type==='checkbox'?t.checked:k2==='act'||k2==='loss'?+t.value:t.value;calcSave();calcUpd();});
@@ -7401,6 +7523,80 @@ document.addEventListener('click',ev=>{
   if(a==='mrRate'){ev.stopPropagation();const n=el.dataset.n,v=nextRating(rRating(n),+el.dataset.i);commit('setRating',[n,v]);vibe(8);
     const box=$('#mrNew'),b=$('#sheet [data-act=mrShare]');if(box&&b)box.innerHTML=mrNewHtml(mrTops(mrData(b.dataset.ym)).neu);if(typeof loadImages==='function')loadImages();return;}
 });
+/* ================= 1.11: Einstellungen auf allen Geräten =================
+   Alles, was man einstellt, liegt in den Einstellungen im Sheet. Auch Anzeige-Vorlieben, die früher nur auf dem
+   Gerät lagen (Mehr Werte, Rezept-Filter, Ziel-Rechner, Einführung gesehen, Zeitraum im Verlauf): settings.ui.
+   ui.v = 1 heißt: schon übernommen, ab dann gilt nur noch der Stand im Sheet. */
+const UI_LOCAL={more:['et-more',v=>v==='1'],rf:['et-rf',JSON.parse],prf:['et-prf',JSON.parse],calc:['et-calc',JSON.parse],intro:['et-intro',v=>v?1:undefined]};
+function uiLocal(k){const d=UI_LOCAL[k];if(!d)return undefined;try{const raw=localStorage.getItem(d[0]);if(!raw)return undefined;const v=d[1](raw);return v===null?undefined:v;}catch(e){return undefined;}}
+function uiLocalAll(){const o={};Object.keys(UI_LOCAL).forEach(k=>{const v=uiLocal(k);if(v!==undefined&&!(v&&typeof v==='object'&&!Object.keys(v).length))o[k]=v;});return o;}
+function uiPref(k,def){
+  const st=S.data&&S.data.settings,u=st&&st.ui;
+  if(u&&u.v)return u[k]!==undefined&&u[k]!==null?u[k]:def;
+  const l=uiLocal(k);return l!==undefined?l:def;
+}
+/* Einstellungen gesammelt speichern (mehrere schnelle Änderungen = eine), quiet = Ansicht nicht neu aufbauen */
+function setSave(ms,quiet){
+  Q.ver++;S.setPend=true;clearTimeout(S.lookT);
+  S.lookT=setTimeout(()=>{S.setPend=false;if(S.data&&S.data.settings)commit('saveSettings',[S.data.settings],quiet);},ms||700);
+}
+function uiSet(k,v,ms){
+  const st=S.data&&S.data.settings;if(!st)return;
+  st.ui=Object.assign(st.ui&&st.ui.v?{}:uiLocalAll(),st.ui||{},{v:1});
+  if(v===undefined||v===null)delete st.ui[k];else st.ui[k]=JSON.parse(JSON.stringify(v));
+  const d=UI_LOCAL[k];if(d)try{if(v===undefined||v===null||v===false)localStorage.removeItem(d[0]);else localStorage.setItem(d[0],typeof v==='object'?JSON.stringify(v):(v===true?'1':String(v)));}catch(e){}
+  setSave(ms||900,true);
+}
+/* einmalig: was dieses Gerät bisher nur für sich gemerkt hat, ins Sheet übernehmen */
+function uiMigrate(){
+  const st=S.data&&S.data.settings;if(S.uiMig||!st||!LIVE)return;S.uiMig=true;
+  if(st.ui&&st.ui.v)return;
+  st.ui=Object.assign(uiLocalAll(),st.ui||{},{v:1});setSave(500,true);
+}
+/* nach jedem neuen Datenstand: gemerkte Arbeitskopien an die Einstellungen angleichen */
+function uiApply(fromCache){
+  if(S.rf){const o=S.rf.open;S.rf=Object.assign({},RF_DEF,uiPref('rf',{}),{open:o});}
+  if(S.prf){const o=S.prf.open;S.prf=Object.assign({},RF_DEF,{sort:'geplant'},uiPref('prf',{}),{open:o});}
+  if(S.calc&&typeof calcIn==='function'){const kg=S.calc.kg;S.calc=null;calcIn();if(kg)S.calc.kg=kg;}
+  if(!fromCache)uiMigrate();
+  if(!S.introChk&&(!fromCache||uiPref('intro'))){S.introChk=true;if(!uiPref('intro')&&!window.PREVIEW)setTimeout(()=>{if(!uiPref('intro')&&!$('#intro'))introStep(0);},900);}
+}
+
+/* ---------- Sicherung der Einstellungen (Script 1.6) ---------- */
+const bakOk=()=>LIVE&&S.data&&(+S.data.scriptVersion||0)>=44;
+const bakT=t=>{if(!t)return '';const [d,h]=String(t).split(' ');return (relDay(d)||shortDateY(d))+(h?', '+h:'');};
+function bakSub(){const b=(S.data&&S.data.settingsBak)||{};return 'Gelten auf allen Geräten'+(b.manual?' · gesichert '+bakT(b.manual):'');}
+function bakHtml(){
+  let h=`<p class="sub" style="margin-top:0">Design mit deinen Anpassungen, Schriftgröße, Leisten und Bereiche, Trends, Filter und alle Schalter liegen in deinem Sheet. Jedes Gerät mit deinem Link sieht sie gleich.</p>`;
+  if(!LIVE)return h+'<p class="hint" style="text-align:left">In der Vorschau wird nichts gespeichert.</p>';
+  if(!bakOk())return h+'<div class="note">Sichern und Zurückholen braucht das neue Script (Code.gs, Version 1.6).</div>';
+  const b=S.data.settingsBak||{};
+  const row=(w,l,sub)=>b[w]?`<div class="sw"><div><b>${l}</b><span>${sub}</span></div><button class="pbtn" data-act="bakRestore" data-w="${w}">Zurückholen</button></div>`:'';
+  return h+`<button class="btn" data-act="bakSave">Jetzt sichern</button>`
+    +row('manual','Deine Sicherung',bakT(b.manual))
+    +row('auto','Automatisch','Stand von '+bakT(b.auto)+', vor der ersten Änderung an dem Tag');
+}
+function bakRefresh(){const b=$('#bakBox');if(b)b.innerHTML=bakHtml();const sm=document.querySelector('[data-sec=bak] summary small');if(sm)sm.textContent=bakSub();}
+/* warten, bis alle Änderungen im Sheet sind (sonst fehlt in der Sicherung das Neueste) */
+function qIdle(max){const t0=Date.now();return new Promise(res=>{(function w(){if(!Q.q.length&&!Q.busy&&!S.setPend)return res(true);if(Date.now()-t0>(max||15000))return res(false);setTimeout(w,300);})();});}
+function setApply(s){
+  S.data.settings=s;S.setBase=JSON.parse(JSON.stringify(s||{}));migrateLook(s);applyTheme(s.theme,s.looks);applyZoom(+s.zoom||1);
+  uiApply(true);store.set(CACHE,{t:Date.now(),d:S.data});index();render();
+}
+function bakRestore(w){
+  return qIdle().then(()=>call('settingsBackup','restore',w)).then(r=>{
+    S.data.settingsBak=r.bak;setApply(r.settings);if(S.sheetOpen){S.setOpen=Object.assign({},S.setOpen,{bak:true});openSettings();}
+    vibe();toast(w==='undo'?'Wieder wie vorher.':'Einstellungen zurückgeholt.',false,w==='undo'?null:{label:'Rückgängig',fn:()=>bakRestore('undo')});
+  }).catch(e=>toast(e.message||String(e),true));
+}
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest&&ev.target.closest('[data-act=bakSave],[data-act=bakRestore]');if(!el)return;
+  if(el.dataset.act==='bakSave'){el.disabled=true;el.textContent='Sichere …';
+    qIdle().then(()=>call('settingsBackup','save')).then(r=>{S.data.settingsBak=r.bak;bakRefresh();vibe();toast('Einstellungen gesichert.');})
+      .catch(e=>{el.disabled=false;el.textContent='Jetzt sichern';toast(e.message||String(e),true);});return;}
+  if(!el.dataset.arm){el.dataset.arm='1';el.textContent='Wirklich?';el.style.color='var(--bad)';setTimeout(()=>{if(el.isConnected&&el.dataset.arm){delete el.dataset.arm;el.textContent='Zurückholen';el.style.color='';}},4000);return;}
+  el.disabled=true;el.textContent='…';bakRestore(el.dataset.w);
+});
 
 /* ================= Sheets (Overlays) ================= */
 function openSheet(html,o){
@@ -7466,7 +7662,7 @@ function drawAdd(){
   } else if(A.step==='copy'){openSheet(copyStep());
   } else if(A.step==='photo'){openSheet(photoHtml());
   } else if(A.step==='recipe'){openSheet(recipeStep());
-  } else if(A.step==='recipes'){openSheet(recipePickStep());
+  } else if(A.step==='recipes'){openSheet(recipePickStep());loadImages();
   } else if(A.step==='voice'){openSheet(vHtml());
   } else if(A.step==='ai'){openSheet(aiHtml());
   } else if(A.step==='tpl'){openSheet(tplStep());
@@ -7632,7 +7828,7 @@ function openSettings(){
   <label class="f"><span>Gilt ab</span><input type="date" class="in-t" id="gFrom" value="${today()}"></label>
   <p class="sub" style="margin:-4px 0 12px">Frühere Tage behalten ihre alten Ziele. Das Wochenziel gilt ab Montag dieser Woche.</p>
   ${typeof tdeeGoalHint==='function'?tdeeGoalHint():''}<button class="btn" data-act="saveGoals">Ziele speichern</button>${goalHistHtml()}`)}
-  ${tabOn('gewicht',S.data.settings)?sec('wtr','Gewicht-Trends',wCfg().trends.length+' Trends ausgewählt',wTrendSettings()):''}
+  ${tabOn('gewicht',S.data.settings)?sec('wtr','Gewicht',wCfg().trends.length+' Trends ausgewählt'+(wCfg().exp!==false?' · erwartete Linie':''),wTrendSettings()):''}
   ${canAIset()?sec('ai','KI-Helfer',aiSub(),aiSetHtml()):''}
   ${grp('App')}
   ${sec('tabs','Leisten & Bereiche','Was unten, oben oder gar nicht angezeigt wird',tabsHtml())}
@@ -7655,6 +7851,7 @@ function openSettings(){
   ${S.data.isOwner&&canFB()?sec('fb','Rückmeldungen',fbSub(),fbAdminHtml()):''}
   ${canPersons()?sec('pers','Personen',(S.data.persons||[]).length?(S.data.persons||[]).map(p=>p.name).join(', '):'Familie oder Freunde dazuholen',personsHtml()):''}
   ${grp('Geräte & Info')}
+  ${sec('bak','Einstellungen sichern',bakSub(),`<div id="bakBox">${bakHtml()}</div>`)}
   ${sec('ger','PC, Tablet und weitere Geräte','App auch am Computer nutzen',deviceHtml())}
   ${LIVE?sec('con','Verbindung','Mit deinem Google Sheet verbunden',`<button class="btn ghost" data-act="disconnect">Verbindung trennen</button>`):''}
   <p class="hint">${LIVE?'Daten kommen live aus deinem Google Sheet.':'Vorschau: Änderungen werden nicht gespeichert.'}<br>App-Version ${APP_VERSION}${LIVE?' · Script-Version '+(S.data.scriptRelease||('alt ('+(S.data.scriptVersion||'?')+')')):''}${mods().training?'<br>Übungsabbildungen: '+CAT_CREDIT:''}</p>
@@ -7700,7 +7897,7 @@ function setLook(k,v,redraw){
   if(redraw){const lb=$('#lookBox');if(lb)lb.innerHTML=lookHtml();}
 }
 /* Einstellungen sofort zeigen, im Hintergrund speichern; ein laufender Abgleich überschreibt sie nicht mehr */
-function saveLook(){Q.ver++;clearTimeout(S.lookT);S.lookT=setTimeout(()=>commit('saveSettings',[S.data.settings]),700);}
+function saveLook(){setSave(700);}
 function openMore(){
   const list=MODULES.filter(x=>x.page&&mods()[x.key]);
   openSheet(`<h2>Mehr</h2><p class="sub">Weitere Bereiche lassen sich in den Einstellungen einschalten.</p><button class="menu-item" data-act="openExport">${ICON.report}<div>Bericht und Export<span>PDF für dich, die Ernährungsberatung oder den Arzt</span></div></button>${list.map(x=>`<button class="menu-item" data-act="goview" data-view="${x.key}">${ICON[x.key]}<div>${x.title}<span>${x.desc}</span></div></button>`).join('')}`);
@@ -7718,7 +7915,7 @@ function toast(msg,err,action){
 }
 function busy(on){$('#btnReload').classList.toggle('spin',on);}
 function apply(data,fromCache){if(!data||!Array.isArray(data.diary))return;   /* 1.7: kaputte Antwort beim Nachladen nie übernehmen */
-  if(isTyping()){S.pendingData=[data,fromCache];return;}fixRecipePer(data);S.data=data;useDefaultDesign(data);S.setBase=JSON.parse(JSON.stringify(data.settings||{}));migrateLook(data.settings);applyTheme(data.settings.theme,data.settings.looks);applyZoom(+data.settings.zoom||1);if(!fromCache&&LIVE)store.set(CACHE,{t:Date.now(),d:data});index();render();}
+  if(isTyping()){S.pendingData=[data,fromCache];return;}fixRecipePer(data);S.data=data;useDefaultDesign(data);S.setBase=JSON.parse(JSON.stringify(data.settings||{}));migrateLook(data.settings);applyTheme(data.settings.theme,data.settings.looks);applyZoom(+data.settings.zoom||1);uiApply(fromCache);if(!fromCache&&LIVE)store.set(CACHE,{t:Date.now(),d:data});index();render();}
 function run(fn,args,ok,keepOpen){
   busy(true);
   const btn=document.activeElement&&document.activeElement.classList.contains('btn')?document.activeElement:null;if(btn)btn.disabled=true;
@@ -7865,7 +8062,8 @@ document.addEventListener('click',ev=>{
   case 'phShare':photoShare();break;
   case 'phReset':S.photo=null;openSheet(photoHtml());break;
   case 'rimgDel':removeRecipeImage(el.dataset.n);break;
-  case 'moreVals':S.moreOpen=!S.moreOpen;try{localStorage.setItem('et-more',S.moreOpen?'1':'');}catch(e){}render();break;
+  case 'vavg':{const c=+uiPref('vavg',7),i=VAVG.indexOf(c);uiSet('vavg',VAVG[(i+1)%VAVG.length]);render();vibe(8);break;}
+  case 'moreVals':uiSet('more',!uiPref('more',false));render();break;
   case 'introNext':introStep(+el.dataset.n);break;
   case 'introShow':closeSheet();introStep(0);break;
   case 'pickRecipe':{
@@ -7929,16 +8127,16 @@ document.addEventListener('click',ev=>{
     commit('updateRows',[items,1,m,d0,'']);endSel();closeSheet();vibe();toast(items.length+' Einträge verschoben nach '+MEAL_SHORT[m]+(d0!==today()?' am '+shortDate(d0):''));break;}
   case 'disconnect':
     if(!S.delArm){S.delArm=true;el.textContent='Wirklich trennen?';el.style.color='var(--bad)';break;}
-    store.del('et-conn');store.del(CACHE);location.reload();break;
+    ['et-conn',CACHE,'et-queue',FOODS,'et-theme','et-over','et-zoom','et-kiw'].forEach(k=>store.del(k));location.reload();break;
   case 'connectLink':{const m=(val('cLink')||'').match(/#verbinden=([^\s]+)/);if(!m){toast('Das ist kein Verbindungslink (er enthält „#verbinden=“).',true);break;}
     try{const c=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(!(c&&c.key&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(c.url)))throw 0;
-      localStorage.setItem('et-conn',JSON.stringify({url:c.url,key:String(c.key)}));localStorage.setItem('et-cl-open','1');location.reload();}catch(e){toast('Der Link ist nicht vollständig. Bitte nochmal kopieren.',true);}break;}
+      window.etSetConn(c.url,c.key);localStorage.setItem('et-cl-open','1');location.reload();}catch(e){toast('Der Link ist nicht vollständig. Bitte nochmal kopieren.',true);}break;}
   case 'connect':{
     const url=val('cUrl'),key=val('cKey');
     if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)){toast('Bitte die Web-App-URL einfügen (endet auf /exec).',true);return;}
     if(key.length<20){toast('Bitte den Schlüssel einfügen.',true);return;}
     el.disabled=true;el.textContent='Verbinde …';
-    api(url,key,'getData',[]).then(d=>{store.set('et-conn',{url,key});store.set(CACHE,{t:Date.now(),d});location.hash='';location.reload();})
+    api(url,key,'getData',[]).then(d=>{window.etSetConn(url,key);store.set(CACHE,{t:Date.now(),d});location.hash='';location.reload();})
       .catch(e=>{el.disabled=false;el.textContent='Verbinden';toast(e.message,true);});
     break;}
   case 'demo':location.hash='demo';location.reload();break;
@@ -8012,8 +8210,9 @@ document.addEventListener('change',ev=>{
   if(t.id==='pickDay'&&t.value){S.day=t.value;render();}
   if(t.id==='wDate'||t.id==='aKgDate'){S.wDate=t.value;}
   if(t.dataset&&t.dataset.look&&t.dataset.look!=='radius'){setLook(t.dataset.look,t.value,false);return;}
-  if(t.dataset&&t.dataset.wtr){const c=wCfg(),k2=t.dataset.wtr;const tr=t.checked?W_TRENDS.map(x=>x[0]).filter(x=>x===k2||c.trends.includes(x)):c.trends.filter(x=>x!==k2);wCfgSave({trends:tr});const sm=document.querySelector('[data-sec=wtr] summary small');if(sm)sm.textContent=tr.length+' Trends ausgewählt';return;}
+  if(t.dataset&&t.dataset.wtr){const c=wCfg(),k2=t.dataset.wtr;const tr=t.checked?W_TRENDS.map(x=>x[0]).filter(x=>x===k2||c.trends.includes(x)):c.trends.filter(x=>x!==k2);wCfgSave({trends:tr});const sm=document.querySelector('[data-sec=wtr] summary small');if(sm)sm.textContent=tr.length+' Trends ausgewählt'+(wCfg().exp!==false?' · erwartete Linie':'');return;}
   if(t.dataset&&t.dataset.wcfg){wCfgSave({[t.dataset.wcfg]:Number(t.value)});return;}
+  if(t.dataset&&t.dataset.wexp){wCfgSave({exp:t.checked});const sm=document.querySelector('[data-sec=wtr] summary small');if(sm)sm.textContent=wCfg().trends.length+' Trends ausgewählt'+(t.checked?' · erwartete Linie':'');return;}
   if(picIs(t,'phFile')&&t.files){photoPick(t.files[0]);return;}
   if(t.dataset&&t.dataset.rimg!==undefined&&t.files){pickRecipeImage(t.dataset.rimg,t.files[0]);t.value='';return;}
   if((t.id==='expFrom'||t.id==='expTo')&&S.exp){S.exp.range='eigen';S.exp[t.id==='expFrom'?'from':'to']=t.value;document.querySelectorAll('[data-act=expRange]').forEach(b=>b.classList.toggle('on',b.dataset.r==='eigen'));}
@@ -8033,7 +8232,7 @@ document.addEventListener('input',ev=>{
     setLook(k,hex,false);const sw=t.closest('.lc').querySelector('.lc-h i');sw.style.background=hex;t.closest('.lc').querySelector('.lc-h span').textContent=hex;return;}
   if(t.dataset&&t.dataset.look==='radius'){setLook('radius',+t.value,false);return;}
   if(t.id==='q'){S.search=t.value;S.limit=120;clearTimeout(t._h);t._h=setTimeout(()=>{render();const q=$('#q');q.focus();q.setSelectionRange(q.value.length,q.value.length);},250);}
-  if(t.id==='rpq'){S.add.rq=t.value;const b=$('#rplist');if(b)b.innerHTML=recipePickList();return;}
+  if(t.id==='rpq'){S.add.rq=t.value;const b=$('#rplist');if(b){b.innerHTML=recipePickList();loadImages();}return;}
   if((t.id==='fg'||t.id==='rAmt')&&S.add&&(t.id==='fg'?S.add.uf:S.add.ur)){uInput(t);return;}
   if(t.id==='rAmt'&&S.add&&S.add.rbase){const v=parseFloat(t.value.replace(',','.'));const A=S.add;A.factor=v>0?v/A.rbase.base:1;$('#rnut').innerHTML=miniNut(A.recent.kcal,A.recent.p,A.factor);
     document.querySelectorAll('.facts button').forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.f-A.factor)<0.001));return;}
@@ -8075,11 +8274,10 @@ const INTRO=[
   ['Wischen und springen','Links und rechts wischen wechselt die Reiter. Oben auf „Heute“ tippen bringt dich zurück zum heutigen Tag.']];
 function introStep(n){
   let o=$('#intro');if(!o){o=document.createElement('div');o.id='intro';o.className='intro';document.body.appendChild(o);}
-  if(n>=INTRO.length){o.remove();try{localStorage.setItem('et-intro','1');}catch(e){}return;}
+  if(n>=INTRO.length){o.remove();uiSet('intro',1);return;}
   o.innerHTML=`<div class="intro-c"><div class="dots">${INTRO.map((_,i)=>`<i class="${i===n?'on':''}"></i>`).join('')}</div><h2>${INTRO[n][0]}</h2><p>${INTRO[n][1]}</p>
     <div class="row2"><button class="btn ghost" data-act="introNext" data-n="${INTRO.length}">Überspringen</button><button class="btn" data-act="introNext" data-n="${n+1}">${n===INTRO.length-1?'Los geht’s':'Weiter'}</button></div></div>`;
 }
-try{S.moreOpen=localStorage.getItem('et-more')==='1';}catch(e){}
 
 /* Gewichtsgraph: antippen oder entlangfahren */
 document.addEventListener('pointerdown',e=>{const svg=e.target.closest&&e.target.closest('.wt-chart svg');if(!svg)return;S.wDrag=svg;wTip(svg,e.clientX);});
@@ -8249,13 +8447,14 @@ function connectScreen(){
 }
 (function start(){
   if(!LIVE&&!DEMO){connectScreen();return;}
-  try{if(!localStorage.getItem('et-intro')&&!window.PREVIEW)setTimeout(()=>introStep(0),900);}catch(e){}
   const cached=LIVE?store.get(CACHE):null;
-  if(cached&&cached.d){apply(cached.d,true);updateSyncBadge();
+  /* 1.11: Gespeicherter Stand nur sofort zeigen, wenn er höchstens 3 Tage alt ist. Ein lange nicht benutztes Gerät
+     holt erst den aktuellen Stand (sonst sieht man kurz alte Einstellungen); ohne Netz dann doch den gespeicherten. */
+  if(cached&&cached.d&&Date.now()-(+cached.t||0)<3*864e5){apply(cached.d,true);updateSyncBadge();
     if(Q.q.length)pump();else resync();
     setTimeout(()=>loadFoods().catch(()=>{}),1500);return;}
   call('getData').then(d=>{busy(false);S.lastSync=Date.now();apply(d);if(Q.q.length)pump();setTimeout(()=>loadFoods().catch(()=>{}),1200);})
-    .catch(e=>{busy(false);if(cached){S.stale=null;render();toast('Keine Verbindung, zeige gespeicherten Stand.',true);}
+    .catch(e=>{busy(false);if(cached&&cached.d){apply(cached.d,true);updateSyncBadge();if(Q.q.length)pump();toast('Keine Verbindung, zeige gespeicherten Stand.',true);}
       else $('#view').innerHTML=`<div class="card"><b>Konnte das Tagebuch nicht laden.</b><p class="small muted">${esc(e.message||e)}</p></div>`;});
 })();
 
