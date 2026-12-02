@@ -1,5 +1,19 @@
 [
  {
+  "v": "1.17",
+  "d": "02.12.2026",
+  "items": [
+   "Tagebuch: sortiert nach Datum und Uhrzeit. Nachträge landen beim richtigen Tag, kein Tag steht mehr doppelt",
+   "Mehrere Geräte: Der Wochenplan speichert nur noch die geänderten Tage. Ein Handy mit altem Stand überschreibt nicht mehr, was am PC an anderen Tagen geplant wurde",
+   "Ist das Sheet kurz belegt, wird der Eintrag gleich nochmal geschickt statt verworfen",
+   "Selbst eintragen: auf Wunsch gleich in deine Lebensmittel übernehmen („1 Riegel (45 g)“ wird zur Portion)",
+   "Nährwerte ändern speichert nur, wenn du wirklich etwas geändert hast",
+   "Kleine Knöpfe (Kochen, Einplanen, „!“, Serien) lassen sich leichter treffen; unten verdeckt der Plus-Knopf nichts mehr",
+   "PC: Wochenplan-Kopf kompakter, Tooltips für die Knöpfe oben; Rezept-Editor mit breiterer Mengen-Spalte",
+   "Braucht das neue Script 1.11"
+  ]
+ },
+ {
   "v": "1.16",
   "d": "02.12.2026",
   "items": [
