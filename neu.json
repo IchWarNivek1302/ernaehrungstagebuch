@@ -1,5 +1,22 @@
 [
  {
+  "v": "1.14",
+  "d": "02.12.2026",
+  "items": [
+   "Einkaufsliste: Basics, die du immer daheim hast (Salz, Pfeffer, Öl …), stehen nicht mehr drauf. Mit 🏠 bei einer Zutat dazunehmen oder unten selbst eintragen",
+   "Einkaufsliste: zeigt, welche geplanten Rezepte nicht drauf sind und warum; „Ganze Woche“ nimmt auch schon vergangene Tage mit",
+   "Rezept bearbeiten: Menge ändern rechnet die Nährwerte automatisch mit (20 g → 30 g)",
+   "Rezept bearbeiten: Zutat umbenannt → Werte aus der Datenbank (Reis, Nudeln & Co. roh gewogen), sonst rechnet die KI",
+   "Rezept bearbeiten: Zutaten am Griff ⠿ verschieben",
+   "Woche planen: Kochzeit pro Tag egal (Standard), kurz, mittel oder lang",
+   "Woche planen: nur Rezepte ab z. B. 4 Sternen (Mehr Optionen)",
+   "Woche planen: neue Rezepte sucht die KI jetzt auch im Web",
+   "Woche planen: kompaktere Auswahl, Knöpfe unter „Mehr Optionen“ funktionieren wieder",
+   "Rezeptfilter gelten überall gleich und bleiben gespeichert, bis du sie zurücksetzt",
+   "„Öffentl. Kochbuch“ mit kleineren Knöpfen in einer Zeile"
+  ]
+ },
+ {
   "v": "1.13",
   "d": "02.12.2026",
   "items": [

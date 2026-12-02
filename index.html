@@ -1858,6 +1858,33 @@ body.cooking{overflow:hidden}
 .wpaltf .pbtn{font-size:12.5px;padding:6px 10px}
 .wpmin .gramrow{display:flex;align-items:center;gap:6px}.wpmin input{width:64px;text-align:center}
 .wpfseg{margin:10px 0}.wpfseg button{font-size:12.5px;padding-left:4px;padding-right:4px}
+/* 1.14 */
+.rtabs button{padding-top:7px;padding-bottom:7px;font-size:13.5px;white-space:nowrap}
+.sheet .sub.wpsub{font-size:12px;margin-top:-2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wpsmall{font-size:12px;color:var(--muted);margin:-4px 0 8px}
+.wpmin{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:0 0 6px}.wpmin input{width:64px;height:34px;padding:4px 6px;text-align:center;font-size:14px}
+.wpfseg button{font-size:13px}
+.wptime.t-g{background:#F3DDE6;color:#8E2D58}.wptime.t-e{background:var(--soft);color:var(--muted)}
+/* Rezept: Zutaten verschieben */
+.rerow{grid-template-columns:18px minmax(0,2.2fr) minmax(0,1.3fr) repeat(4,minmax(0,.8fr)) 30px}
+.rehandle{cursor:grab;touch-action:none;color:var(--faint);font-size:16px;text-align:center;user-select:none;-webkit-user-select:none;padding:6px 0}
+.rerow.drag{position:relative;z-index:5;background:var(--card);box-shadow:0 6px 20px rgba(0,0,0,.18);border-radius:10px;transition:none}
+.rerow.dropat{box-shadow:0 -3px 0 var(--brand)}
+@media (max-width:700px){
+  .rerow{grid-template-columns:22px 1.5fr .9fr .75fr .75fr .75fr;grid-template-areas:"h n n n n x" "h a k p c f";row-gap:5px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:8px}
+  .rerow>[data-rf=name]{grid-area:n}.rerow>[data-rf=amount]{grid-area:a}.rerow>[data-rf=kcal]{grid-area:k}.rerow>[data-rf=p]{grid-area:p}.rerow>[data-rf=c]{grid-area:c}.rerow>[data-rf=f]{grid-area:f}.rerow>.rex{grid-area:x;justify-self:end}
+  .rerow>.rehandle{grid-area:h;align-self:stretch;display:flex;align-items:center;justify-content:center}
+  .rerow.rehead{display:none}
+}
+/* Einkaufsliste 1.14 */
+.shop .shhome{flex:none;width:30px;height:30px;border-radius:9px;font-size:14px;opacity:.45;display:grid;place-items:center}
+.shop .shhome:hover{opacity:1;background:var(--soft)}
+.shpan{margin-top:18px}.shpan .pchips{margin:6px 0 8px}
+.shpadd{display:flex;gap:8px;align-items:center}.shpadd .in-t{flex:1;min-width:0}
+.shskip{margin-top:16px}.shsk{padding:6px 0;border-bottom:1px solid var(--line)}.shsk b{display:block;font-size:13.5px;font-weight:600}.shsk small{color:var(--faint);font-size:12px}
+.shseg{margin:6px 0 10px}
+.shpan .pchips button{border-style:solid;color:var(--ink);background:var(--soft)}.shpan .pchips button::before{content:none}
+.shpadd .btn{width:auto;flex:none;padding:9px 14px;margin:0;font-size:13.5px}
 </style>
 </head>
 <body>
@@ -1885,7 +1912,7 @@ body.cooking{overflow:hidden}
 <div class="toast" id="toast"></div>
 
 <script>
-const NEU_LOG=[{"v": "1.13", "d": "02.12.2026", "items": ["Woche planen: Kästchen antippen = planen → warm → kalt → leer, lange drücken = selbst etwas fest einplanen (📌), z. B. einen bestimmten Snack oder „Essen gehen“", "Woche planen: pro Tag „Kochen“ kurz (bis 20 min), mittel (bis 35 min) oder lang", "Woche planen: nur an bestimmten Tagen kochen, dazwischen gibt es Vorgekochtes", "Woche planen: „Rest ergänzen“ füllt nur die Lücken, wenn du schon etwas von Hand geplant hast", "Woche planen: in der Vorschau „Selbst auswählen …“ (Rezept, Vorlage oder Lebensmittel) und „Nichts (leer)“", "Woche planen: Frühstücke und Snacks ohne Rezept (z. B. Skyr mit Früchten, Shake, Proteinriegel), die du schon öfter gegessen hast, und deine Vorlagen", "Woche planen: Wünsche frei eintippen („nur 1x Hähnchen, kein Fisch“)", "Woche planen: neue Rezepte aus dem Öffentlichen Kochbuch und „✨ Neue Rezepte vorschlagen“ (Gemini, sonst Auftrag an Claude); nach dem Ausprobieren: behalten oder löschen", "Vorlieben in den Einstellungen: ♥ esse ich gern, ✕ esse ich nicht (steht auch für Claude und Gemini in der Tabelle)", "Barcode geht jetzt auch am iPhone und am PC, dazu „Strichcode fotografieren“ ohne KI", "„Das ist neu“ bei neuen Versionen"]}, {"v": "1.12", "d": "02.12.2026", "items": ["✨ Woche planen aus deinen Rezepten, mit Wischen für andere Rezepte", "🍳 Kochplan: was an welchem Tag gekocht wird, Vorkochen für spätere Tage", "Kochmodus: Rezept im Vollbild Schritt für Schritt", "Rezepte nach Portionen filtern", "Rückmeldungen sind beim „!“ zu sehen, Bilder im Öffentlichen Kochbuch"]}, {"v": "1.11", "d": "01.12.2026", "items": ["Einstellungen gelten auf allen Geräten, mit Sicherung zum Zurückholen", "Verlauf: Ø für 7, 30 oder 90 Tage", "Gewicht: erwartete Linie aus deinem Essen"]}];
+const NEU_LOG=[{"v": "1.14", "d": "02.12.2026", "items": ["Einkaufsliste: Basics, die du immer daheim hast (Salz, Pfeffer, Öl …), stehen nicht mehr drauf. Mit 🏠 bei einer Zutat dazunehmen oder unten selbst eintragen", "Einkaufsliste: zeigt, welche geplanten Rezepte nicht drauf sind und warum; „Ganze Woche“ nimmt auch schon vergangene Tage mit", "Rezept bearbeiten: Menge ändern rechnet die Nährwerte automatisch mit (20 g → 30 g)", "Rezept bearbeiten: Zutat umbenannt → Werte aus der Datenbank (Reis, Nudeln & Co. roh gewogen), sonst rechnet die KI", "Rezept bearbeiten: Zutaten am Griff ⠿ verschieben", "Woche planen: Kochzeit pro Tag egal (Standard), kurz, mittel oder lang", "Woche planen: nur Rezepte ab z. B. 4 Sternen (Mehr Optionen)", "Woche planen: neue Rezepte sucht die KI jetzt auch im Web", "Woche planen: kompaktere Auswahl, Knöpfe unter „Mehr Optionen“ funktionieren wieder", "Rezeptfilter gelten überall gleich und bleiben gespeichert, bis du sie zurücksetzt", "„Öffentl. Kochbuch“ mit kleineren Knöpfen in einer Zeile"]}, {"v": "1.13", "d": "02.12.2026", "items": ["Woche planen: Kästchen antippen = planen → warm → kalt → leer, lange drücken = selbst etwas fest einplanen (📌), z. B. einen bestimmten Snack oder „Essen gehen“", "Woche planen: pro Tag „Kochen“ kurz (bis 20 min), mittel (bis 35 min) oder lang", "Woche planen: nur an bestimmten Tagen kochen, dazwischen gibt es Vorgekochtes", "Woche planen: „Rest ergänzen“ füllt nur die Lücken, wenn du schon etwas von Hand geplant hast", "Woche planen: in der Vorschau „Selbst auswählen …“ (Rezept, Vorlage oder Lebensmittel) und „Nichts (leer)“", "Woche planen: Frühstücke und Snacks ohne Rezept (z. B. Skyr mit Früchten, Shake, Proteinriegel), die du schon öfter gegessen hast, und deine Vorlagen", "Woche planen: Wünsche frei eintippen („nur 1x Hähnchen, kein Fisch“)", "Woche planen: neue Rezepte aus dem Öffentlichen Kochbuch und „✨ Neue Rezepte vorschlagen“ (Gemini, sonst Auftrag an Claude); nach dem Ausprobieren: behalten oder löschen", "Vorlieben in den Einstellungen: ♥ esse ich gern, ✕ esse ich nicht (steht auch für Claude und Gemini in der Tabelle)", "Barcode geht jetzt auch am iPhone und am PC, dazu „Strichcode fotografieren“ ohne KI", "„Das ist neu“ bei neuen Versionen"]}, {"v": "1.12", "d": "02.12.2026", "items": ["✨ Woche planen aus deinen Rezepten, mit Wischen für andere Rezepte", "🍳 Kochplan: was an welchem Tag gekocht wird, Vorkochen für spätere Tage", "Kochmodus: Rezept im Vollbild Schritt für Schritt", "Rezepte nach Portionen filtern", "Rückmeldungen sind beim „!“ zu sehen, Bilder im Öffentlichen Kochbuch"]}, {"v": "1.11", "d": "01.12.2026", "items": ["Einstellungen gelten auf allen Geräten, mit Sicherung zum Zurückholen", "Verlauf: Ø für 7, 30 oder 90 Tage", "Gewicht: erwartete Linie aus deinem Essen"]}];
 /* ================= Grundlagen ================= */
 const MEALS=['Frühstück','Mittagessen','Abendessen','Snacks / Sonstiges','Getränke'];
 const DRINK_MEAL='Getränke',PLAN_MEALS=MEALS.slice(0,4);   /* 1.4: Getränke = über den Tag getrunken; Wochenplan bleibt bei 4 Mahlzeiten */
@@ -1951,8 +1978,8 @@ function navTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{}
 function topTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{},top=navTopOf(s);return tabOrder(s).filter(key=>tabOn(key,s)&&top.includes(key)).map(key=>ALL_TABS.find(t=>t[0]===key));}
 
 var DEMO_IMG={};
-const APP_VERSION='1.13';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
-const MIN_SCRIPT=46;   /* so neu muss Code.gs mindestens sein */
+const APP_VERSION='1.14';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
+const MIN_SCRIPT=47;   /* so neu muss Code.gs mindestens sein */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf0=new Intl.NumberFormat('de-DE',{maximumFractionDigits:0});
@@ -3418,7 +3445,7 @@ const shopCat=n=>{const t=norm(n);const c=SHOP_CATS.find(([,re])=>re.test(t));re
 const CAT_ORDER=SHOP_CATS.map(c=>c[0]).filter(c=>c!=='Tiefkühl').concat(['Tiefkühl','Sonstiges']);
 function shopGroups(list){const g={};list.forEach(x=>{(g[shopCat(x.name)]=g[shopCat(x.name)]||[]).push(x);});return CAT_ORDER.filter(c=>g[c]).map(c=>[c,g[c]]);}
 function shopShareText(){
-  const got=store.get(shopKey(S.pweek))||{},list=shopItems(S.pweek).filter(x=>!got[x.key]);
+  const got=store.get(shopKey(S.pweek))||{},list=shopSplit(shopItems(S.pweek)).buy.filter(x=>!got[x.key]);
   const EMO={'Obst & Gemüse':'🥦','Fleisch & Fisch':'🥩','Kühlregal & Eier':'🧀','Brot, Nudeln, Reis & Co.':'🍞','Konserven & Soßen':'🥫','Gewürze, Öle & Backen':'🧂','Tiefkühl':'❄️','Getränke':'🥤','Sonstiges':'🛒'};
   return `🛒 *Einkaufsliste KW ${isoWeek(S.pweek)}*\n`+shopGroups(list).map(([c,xs])=>`\n${EMO[c]||'•'} *${c}*\n`+xs.map(x=>'• '+x.name+(x.amount?' – '+x.amount:'')).join('\n')).join('\n');
 }
@@ -3432,7 +3459,7 @@ document.addEventListener('click',ev=>{
   case 'shareCopy':copyText(recipeShareText(recipeBy(S.share.name))+rshareLinkText()).then(()=>toast('Text kopiert.'),()=>toast('Kopieren nicht möglich.',true));break;
   case 'shopShare':shareOut({title:'Einkaufsliste',text:shopShareText()});break;
   case 'shopImg':{
-    const got=store.get(shopKey(S.pweek))||{},list=shopItems(S.pweek).filter(x=>!got[x.key]);
+    const got=store.get(shopKey(S.pweek))||{},list=shopSplit(shopItems(S.pweek)).buy.filter(x=>!got[x.key]);
     if(!list.length){toast('Alles abgehakt.');break;}toast('Bild wird erstellt …');
     drawCard({title:'Einkaufsliste',sub:'KW '+isoWeek(S.pweek)+' · '+shortDate(S.pweek)+' bis '+shortDate(addDays(S.pweek,6)),sections:shopGroups(list).map(([c,xs])=>({h:c,rows:xs.map(x=>[x.name,x.amount])}))})
       .then(b=>shareOut({title:'Einkaufsliste',files:[new File([b],'einkaufsliste-kw'+isoWeek(S.pweek)+'.jpg',{type:'image/jpeg'})]}));break;}
@@ -3445,7 +3472,7 @@ document.addEventListener('click',ev=>{
 S.pweek=monday(today());
 const PLAN_TIME={'Frühstück':'07:30','Mittagessen':'12:30','Abendessen':'18:30','Snacks / Sonstiges':'15:30'};
 const planOf=d=>((S.data.plan||{})[d]||[]);
-const recipeBy=n=>(S.data.recipes||[]).find(r=>r.name===n);
+const recipeBy=n=>{const l=S.data.recipes||[];return l.find(r=>r.name===n)||(n?l.find(r=>norm(r.name).trim()===norm(n).trim()):null);};
 const tplBy=n=>(S.data.templates||[]).find(t=>t.name===n);
 const pid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const fineMouse=()=>matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -3479,7 +3506,7 @@ function vWochenplan(){
   const mon=S.pweek||(S.pweek=monday(today())),t=today(),sun=addDays(mon,6),cur=monday(t),g=goalOn(mon<=t&&sun>=t?t:mon);
   const days=[0,1,2,3,4,5,6].map(i=>{const d=addDays(mon,i),its=planOf(d);return {d,i,its,v:daySum(its)};});
   const pl=days.filter(x=>x.its.length),avgK=pl.length?pl.reduce((a,x)=>a+x.v.kcal,0)/pl.length:0,avgP=pl.length?pl.reduce((a,x)=>a+x.v.p,0)/pl.length:0;
-  const nShop=shopItems(mon).length,prevN=[0,1,2,3,4,5,6].reduce((a,i)=>a+planOf(addDays(mon,i-7)).length,0);
+  const nShop=shopSplit(shopItems(mon)).buy.length,prevN=[0,1,2,3,4,5,6].reduce((a,i)=>a+planOf(addDays(mon,i-7)).length,0);
   let h=`<div class="nav"><button class="arrow" data-act="pweek" data-n="-7" aria-label="Vorwoche">${ICON.left}</button>
     <div class="lbl"><b>KW ${isoWeek(mon)}</b><span>${mon===cur?'Diese Woche · ':mon===addDays(cur,7)?'Nächste Woche · ':''}${shortDate(mon)} bis ${shortDate(sun)}${parse(sun).getFullYear()}</span></div>
     <button class="arrow" data-act="pweek" data-n="7" aria-label="Nächste Woche">${ICON.right}</button></div>
@@ -3613,18 +3640,28 @@ function planAddItem(it,meal){
    deine Portionen + „Für andere mit einkaufen“ (Einstellung shopExtra). Zählt NIE als gegessen. */
 const shopExtra=()=>+((S.data.settings||{}).shopExtra)||0;
 const cookOf=it=>it.cook!==null&&it.cook!==undefined&&it.cook!==''?+it.cook:(+it.portions||1)+shopExtra();
-function shopRecipes(mon){const out=[];for(let i=0;i<7;i++){const d=addDays(mon,i);if(d<today())continue;planOf(d).forEach(it=>{if(!it.done&&it.type==='recipe'&&recipeBy(it.name))out.push({d,it});});}return out;}
+/* 1.14: „Ganze Woche“ nimmt auch schon vergangene Tage mit (Einstellung je Woche auf dem Gerät) */
+const shopAll=mon=>!!store.get('et-shopall-'+mon);
+const shopDayOk=(mon,d)=>shopAll(mon)||d>=today();
+function shopRecipes(mon){const out=[];for(let i=0;i<7;i++){const d=addDays(mon,i);if(!shopDayOk(mon,d))continue;planOf(d).forEach(it=>{if(!it.done&&it.type==='recipe'&&recipeBy(it.name))out.push({d,it});});}return out;}
 function shopOverHtml(){
   const mon=S.pweek,rs=shopRecipes(mon),ex=shopExtra();
-  return `<h2>Einkaufen · KW ${isoWeek(mon)}</h2><p class="sub">Ab heute: für wie viele Portionen du einkaufst. Das zählt nicht als gegessen.</p>
+  const all=shopAll(mon),skip=shopSkipped(mon),past=mon<=today()&&addDays(mon,6)>=today()&&mon<today();
+  return `<h2>Einkaufen · KW ${isoWeek(mon)}</h2><p class="sub">${all?'Ganze Woche':'Ab heute'}: für wie viele Portionen du einkaufst. Das zählt nicht als gegessen.</p>
+    ${past?`<div class="seg shseg"><button class="${all?'':'on'}" data-act="shopAll" data-v="0">Ab heute</button><button class="${all?'on':''}" data-act="shopAll" data-v="1">Ganze Woche</button></div>`:''}
     <div class="shx"><div><b>Für andere mit einkaufen</b><small>pro Rezept zusätzlich zu deinen Portionen</small></div><div class="stepper sm"><button data-act="shopExtra" data-dd="-0.5" aria-label="weniger">−</button><b class="num">+${fmtN(ex)}</b><button data-act="shopExtra" data-dd="0.5" aria-label="mehr">+</button></div></div>
     ${rs.length?`<div class="shpo-l">${rs.map(({d,it})=>{const own=it.cook!==null&&it.cook!==undefined&&it.cook!=='';return `<div class="shpo"><div class="shpo-m"><b>${esc(it.name)}</b><small>${DS[wd(d)]} ${shortDate(d)} · ${MEAL_SHORT[it.meal]} · du isst ${fmtN(+it.portions||1)}${own?` · <button class="linkbtn" data-act="shopCookStd" data-d="${d}" data-id="${it.id}">Standard</button>`:''}</small></div>
       <div class="stepper sm"><button data-act="shopCook" data-d="${d}" data-id="${it.id}" data-dd="-0.5" aria-label="weniger">−</button><b class="num ${own?'own':''}">${fmtN(cookOf(it))}</b><button data-act="shopCook" data-d="${d}" data-id="${it.id}" data-dd="0.5" aria-label="mehr">+</button></div></div>`;}).join('')}</div>
-      <button class="btn" data-act="shopList" style="margin-top:14px">Zur Einkaufsliste</button>`:'<div class="empty">Für diese Woche sind noch keine Rezepte geplant, die noch nicht gegessen sind.</div>'}`;
+      <button class="btn" data-act="shopList" style="margin-top:14px">Zur Einkaufsliste</button>`:'<div class="empty">Für diese Woche sind noch keine Rezepte geplant, die noch nicht gegessen sind.</div>'}
+    ${skip.length?`<details class="wphelp shskip"><summary>Nicht auf der Liste (${skip.length})</summary>${skip.map(x=>`<div class="shsk"><b>${esc(x.it.name)}</b><small>${DS[wd(x.d)]} ${shortDate(x.d)} · ${esc(x.why)}</small></div>`).join('')}</details>`:''}`;
+}
+/* Geplante Rezepte, die nicht auf die Liste kommen – mit Grund */
+function shopSkipped(mon){const out=[];for(let i=0;i<7;i++){const d=addDays(mon,i);planOf(d).forEach(it=>{if(it.type!=='recipe')return;
+  const why=it.done?'schon gegessen':!shopDayOk(mon,d)?'Tag ist vorbei („Ganze Woche“ nimmt ihn mit)':!recipeBy(it.name)?'Rezept nicht gefunden (umbenannt oder gelöscht?)':'';if(why)out.push({d,it,why});});}return out;
 }
 function shopItems(mon){
   const agg=new Map();
-  for(let i=0;i<7;i++){if(addDays(mon,i)<today())continue;planOf(addDays(mon,i)).forEach(it=>{
+  for(let i=0;i<7;i++){if(!shopDayOk(mon,addDays(mon,i)))continue;planOf(addDays(mon,i)).forEach(it=>{
     if(it.done||it.type!=='recipe')return;const r=recipeBy(it.name);if(!r)return;const f=cookOf(it)/(r.portions||1);
     r.items.forEach(x=>{
       const a=String(x.amount||'').trim(),m=a.match(/^(?:ca\.\s*)?(\d+(?:[.,]\d+)?)\s*(g|kg|ml|l|Stück|Stk\.?|EL|TL|Dose|Dosen|Bund|Prise)?\b/i);
@@ -3638,15 +3675,27 @@ function shopItems(mon){
   return [...agg.values()].map(e=>({key:norm(e.name),name:e.name,amount:Object.entries(e.units).map(([u,n])=>fmt(n,u)).concat(e.raw).join(' + '),from:[...e.from]})).sort((a,b)=>a.name.localeCompare(b.name,'de'));
 }
 const shopKey=mon=>'et-shop-'+mon;
+/* 1.14: Basics, die du immer daheim hast (Salz, Öl …): stehen nicht auf der Liste. Einstellung settings.pantry */
+const PANTRY_DEF=['Salz','Pfeffer','Wasser','Öl'];
+const pantry=()=>{const p=(S.data.settings||{}).pantry;return Array.isArray(p)?p:PANTRY_DEF;};
+function pantryHit(name,list){const n=norm(name),ws=n.split(/[^a-z0-9]+/).filter(Boolean);return (list||pantry()).find(p=>{const q=norm(p).trim();if(!q)return false;
+  return n===q||(q.includes(' ')?n.includes(q):ws.includes(q)||ws.some(w=>w.length>=q.length+3&&w.endsWith(q)));})||null;}
+function shopSplit(list){const buy=[],home=[];list.forEach(x=>(pantryHit(x.name)?home:buy).push(x));return {buy,home};}
+function pantrySave(l){const s=JSON.parse(JSON.stringify(S.data.settings||{}));s.pantry=l;commit('saveSettings',[s],true);}
 function openShop(){
-  const mon=S.pweek,list=shopItems(mon),got=store.get(shopKey(mon))||{};
+  const mon=S.pweek,all=shopItems(mon),got=store.get(shopKey(mon))||{},sp=shopSplit(all),list=sp.buy,pl=pantry();
   const open=list.filter(x=>!got[x.key]),done=list.filter(x=>got[x.key]);
-  const row=x=>`<label class="shop ${got[x.key]?'got':''}"><input type="checkbox" data-shop="${esc(x.key)}" ${got[x.key]?'checked':''}><i>${ICON.check}</i><span><b>${esc(x.name)}</b><small>${esc(x.from.join(', '))}</small></span><em class="num">${esc(x.amount)}</em></label>`;
+  const row=x=>`<label class="shop ${got[x.key]?'got':''}"><input type="checkbox" data-shop="${esc(x.key)}" ${got[x.key]?'checked':''}><i>${ICON.check}</i><span><b>${esc(x.name)}</b><small>${esc(x.from.join(', '))}</small></span><em class="num">${esc(x.amount)}</em><button class="shhome" data-act="pantryAdd" data-n="${esc(x.name)}" aria-label="Hab ich immer daheim" title="Hab ich immer daheim">🏠</button></label>`;
+  const home=`<details class="wphelp shpan" ${S.panOpen?'open':''}><summary>🏠 Hast du immer daheim${sp.home.length?' ('+sp.home.length+' diese Woche)':''}</summary>
+    ${sp.home.length?`<p class="small muted">Nicht auf der Liste: ${sp.home.map(x=>esc(x.name)).join(', ')}</p>`:''}
+    <div class="pchips">${pl.map((p,i)=>`<button class="fchip on" data-act="pantryDel" data-i="${i}">${esc(p)} ×</button>`).join('')}</div>
+    <div class="shpadd"><input class="in-t" id="pantryQ" placeholder="z. B. Essig, Zucker, Mehl" autocomplete="off"><button class="btn sm" data-act="pantryNew">Dazu</button></div>
+    <p class="hint">Tipp: Bei jeder Zutat auf 🏠 tippen. „Öl“ gilt auch für Olivenöl und Rapsöl.</p></details>`;
   openSheet(`<button class="back" data-act="shopOver">${ICON.back}Portionen</button><h2>Einkaufsliste</h2><p class="sub">KW ${isoWeek(mon)} · ${shopRecipes(mon).reduce((a,x)=>a+cookOf(x.it),0).toString().replace('.',',')} Portionen aus ${shopRecipes(mon).length} Rezepten. Abhaken, was du schon hast.</p>
     ${list.length?`${shopGroups(open).map(([c,xs])=>`<div class="res-h">${c}</div><div class="shopl">${xs.map(row).join('')}</div>`).join('')}${done.length?`<div class="res-h">Schon da (${done.length})</div><div class="shopl">${done.map(row).join('')}</div>`:''}
     <div class="pacts" style="margin-top:16px"><button class="btn" data-act="shopShare">Als Liste teilen</button><button class="btn ghost" data-act="shopImg">Als Bild teilen</button></div>
     <div class="pacts" style="margin-top:2px"><button class="linkbtn" data-act="shopCopy">Liste kopieren</button>${done.length?'<button class="linkbtn" data-act="shopReset">Haken entfernen</button>':''}</div>
-    <p class="hint">Teilen öffnet das Menü deines Geräts, z. B. für WhatsApp. Geteilt wird nur, was noch nicht abgehakt ist.</p>`:'<div class="empty">Für diese Woche sind noch keine Rezepte geplant.</div>'}`);
+    <p class="hint">Teilen öffnet das Menü deines Geräts, z. B. für WhatsApp. Geteilt wird nur, was noch nicht abgehakt ist.</p>`:all.length?'<div class="empty">Alles da – nur Basics, die du immer daheim hast.</div>':'<div class="empty">Für diese Woche sind noch keine Rezepte geplant.</div>'}${home}`);
 }
 
 /* --- Rezepte: Liste, Bearbeiten, Neu --- */
@@ -3678,7 +3727,27 @@ function openRecipeEdit(name){
   const r=name?recipeBy(name):null,ins=name?instrFor(name):null;
   const im=r?(S.data.images||{})[r.name]:null;
   S.redit={rating:r?rRating(r.name):0,kb:r?(S.data.kochbuch||[]).some(x=>x.mine&&x.name===r.name):false,img:im?imgCache(im):null,hadImg:!!im,file:null,dropImg:false,want:r?imgWanted(r.name):false,old:r?r.name:null,name:r?r.name:'',portions:r?r.portions:2,items:r?JSON.parse(JSON.stringify(r.items)):[],steps:ins?ins.steps.join('\n'):'',notes:ins?ins.notes.join('\n'):'',fq:'',fres:[],aiImg:true,aiSteps:!(ins&&ins.steps.length)};
+  S.redit.items.forEach(reMark);
   drawRecipeEdit();
+}
+/* 1.14: Ausgangsmenge und -werte je Zutat merken: ändert man nur die Menge, rechnet die App die Werte mit hoch */
+function reMark(x){x.a0=x.amount;x.n0=x.name;x.v0={kcal:x.kcal,p:x.p,c:x.c,f:x.f};}
+function reQty(t){const m=String(t||'').trim().match(/^(?:ca\.\s*)?(\d+(?:[.,]\d+)?)\s*([a-zäöüß]+\.?)?/i);if(!m)return null;let n=parseFloat(m[1].replace(',','.')),u=norm(m[2]||'');
+  if(u==='kg'){n*=1000;u='g';}if(u==='l'){n*=1000;u='ml';}if(/^(stk|stuck)/.test(u))u='stuck';return n>0?{n,u}:null;}
+function reScale(x){
+  if(x.base||!x.v0||x.open||x.v0.kcal===''||x.v0.kcal===undefined)return false;const a=reQty(x.a0),b=reQty(x.amount);if(!a||!b||a.u!==b.u)return false;
+  const f=b.n/a.n;x.kcal=Math.round((+String(x.v0.kcal).replace(',','.')||0)*f);['p','c','f'].forEach(k2=>x[k2]=r1((+String(x.v0[k2]).replace(',','.')||0)*f));return true;
+}
+/* Zutat umbenannt: in der Lebensmittel-Datenbank suchen (Reis, Nudeln & Co. roh), sonst „offen“ für die KI */
+const RE_RAW=/\b(reis|nudel|pasta|spaghetti|penne|fusilli|couscous|bulgur|quinoa|linsen|haferflocken|hirse|graupen|polenta|gnocchi)/;
+function reRename(x){
+  if(!x.n0||norm(x.name).trim()===norm(x.n0).trim()||!String(x.name).trim())return null;
+  let l=S.foods?searchFoods(x.name).slice(0,10):[];const raw=RE_RAW.test(norm(x.name));
+  if(raw){const r=l.filter(f=>/roh|trocken|ungekocht|ungegart/.test(norm(f[0]))&&!/gekocht|gegart/.test(norm(f[0])));l=r.length?r:l.filter(f=>!/gekocht|gegart/.test(norm(f[0])));}
+  const w=norm(x.name).split(/[^a-z0-9]+/).filter(v=>v.length>=4),f=l.find(f=>w.some(v=>norm(f[0]).includes(v.slice(0,Math.max(4,v.length-2)))));
+  x.n0=x.name;
+  if(f){x.base={k:f[2],p:f[3],c:f[4],f:f[6],unit:f[9]||null,uname:f[8]||''};reCalc(x);if(!x.open){x.name=f[0]+(f[1]?' ('+f[1]+')':'');x.n0=x.name;return 'db';}}
+  delete x.base;x.open=true;['kcal','p','c','f'].forEach(k2=>x[k2]='');return 'ai';
 }
 const imgWanted=n=>!!(S.data.imgWanted||{})[n];
 function reImgHtml(){
@@ -3698,7 +3767,8 @@ function reRows(){
   if(!R.items.length)return '<div class="empty">Noch keine Zutaten.</div>';
   const n=v=>v===''||v===null||v===undefined?'':String(v).replace('.',',');
   const nOpen=R.items.filter(x=>x.open).length;
-  return `<div class="rerow rehead"><span>Zutat</span><span>Menge</span><span>kcal</span><span>E</span><span>KH</span><span>F</span><span></span></div>`+R.items.map((x,i)=>`<div class="rerow ${x.open?'open':''}">
+  return `<div class="rerow rehead"><span></span><span>Zutat</span><span>Menge</span><span>kcal</span><span>E</span><span>KH</span><span>F</span><span></span></div>`+R.items.map((x,i)=>`<div class="rerow ${x.open?'open':''}" data-row="${i}">
+    <span class="rehandle" data-i="${i}" aria-label="Zutat verschieben" title="Zum Verschieben ziehen">⠿</span>
     <input class="in-t" data-ri="${i}" data-rf="name" value="${esc(x.name)}" placeholder="Zutat" aria-label="Zutat">
     <input class="in-t" data-ri="${i}" data-rf="amount" value="${esc(x.amount)}" placeholder="z. B. 200 g" aria-label="Menge">
     <input class="in-t num" inputmode="decimal" data-ri="${i}" data-rf="kcal" value="${x.open?'':n(x.kcal)}" placeholder="${x.open?'KI':'kcal'}" aria-label="kcal">
@@ -3759,7 +3829,7 @@ function reCalc(x){
 }
 function reRough(){
   const R=S.redit,q=R.fq.trim();if(!q)return;const s=splitQty(q);
-  R.items.push({name:s.text||q,amount:s.amount,kcal:'',p:'',c:'',f:'',open:true});R.fq='';
+  R.items.push({name:s.text||q,amount:s.amount,kcal:'',p:'',c:'',f:'',open:true,n0:s.text||q});R.fq='';
   $('#reFoodQ').value='';$('#reFoodRes').innerHTML='';$('#reRows').innerHTML=reRows();$('#reSum').innerHTML=reSumHtml();$('#reFoodQ').focus();
 }
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='reFoodQ'){e.preventDefault();reRough();}});
@@ -3814,8 +3884,8 @@ document.addEventListener('click',ev=>{
   case 'planAdd':ev.stopPropagation();openPlanAdd(el.dataset.d,el.dataset.m);break;
   case 'planAddDay':S.padd.d=el.dataset.d;S.padd.m=pickedPlanMeal();el.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el));break;
   case 'planTab':S.padd.m=pickedPlanMeal();S.padd.tab=el.dataset.t;S.padd.q='';drawPlanAdd();break;
-  case 'recClearAll':{S.recQ='';Object.assign(rf(),RF_CLEAR);rfSave();const q=$('#recQ');if(q){q.value='';const s=q.closest('.search');if(s)s.classList.remove('has');}refreshRecipes();break;}
-  case 'planClearAll':{S.padd.q='';Object.assign(prf(),RF_CLEAR);rfSave();const q=$('#planQ');if(q)q.value='';rfRefresh('p');const s=q&&q.closest('.search');if(s)s.classList.remove('has');break;}
+  case 'recClearAll':{S.recQ='';Object.assign(rf(),RF_CLEAR);rfSave('r');const q=$('#recQ');if(q){q.value='';const s=q.closest('.search');if(s)s.classList.remove('has');}refreshRecipes();break;}
+  case 'planClearAll':{S.padd.q='';Object.assign(prf(),RF_CLEAR);rfSave('p');const q=$('#planQ');if(q)q.value='';rfRefresh('p');const s=q&&q.closest('.search');if(s)s.classList.remove('has');break;}
   case 'planPick':planAddItem({type:el.dataset.type,name:el.dataset.n});break;
   case 'planAddText':{const n=val('ptName');if(!n){toast('Bitte eingeben, was es gibt.',true);break;}planAddItem({type:'text',name:n,kcal:numv('ptK')||0,p:numv('ptP')||0});break;}
   case 'planItem':if(S.pdragged){S.pdragged=false;break;}S.open.pins=false;openPlanItem(el.dataset.d,el.dataset.id);break;
@@ -3843,6 +3913,10 @@ document.addEventListener('click',ev=>{
   case 'shopExtra':{const s=JSON.parse(JSON.stringify(S.data.settings||{}));s.shopExtra=Math.max(0,Math.round((shopExtra()+ +el.dataset.dd)*2)/2);commit('saveSettings',[s]);openSheet(shopOverHtml());vibe(5);break;}
   case 'shopCopy':copyText(shopShareText()).then(()=>toast('Liste kopiert.'),()=>{toast('Kopieren nicht möglich.',true);});break;
   case 'shopReset':store.del(shopKey(S.pweek));openShop();break;
+  case 'shopAll':if(el.dataset.v==='1')store.set('et-shopall-'+S.pweek,1);else store.del('et-shopall-'+S.pweek);openSheet(shopOverHtml());break;
+  case 'pantryAdd':{ev.preventDefault();const n=String(el.dataset.n||'').trim();if(!n)break;const l=pantry().slice();if(!pantryHit(n,l))l.push(n);pantrySave(l);openShop();toast('„'+n+'“ steht ab jetzt nicht mehr auf der Liste.',false,{label:'Rückgängig',fn:()=>{pantrySave(l.filter(x=>x!==n));openShop();}});break;}
+  case 'pantryDel':{const l=pantry().slice();l.splice(+el.dataset.i,1);S.panOpen=true;pantrySave(l);openShop();break;}
+  case 'pantryNew':{const q=$('#pantryQ'),v=String(q&&q.value||'').trim();if(!v)break;const l=pantry().slice();v.split(/[,;]+/).map(x=>x.trim()).filter(Boolean).forEach(x=>{if(!l.some(y=>norm(y)===norm(x)))l.push(x);});S.panOpen=true;pantrySave(l);openShop();break;}
   case 'planCopyPrev':{const before=clonePlan(),p=clonePlan();let n=0;for(let i=0;i<7;i++){const from=addDays(S.pweek,i-7),to=addDays(S.pweek,i);(p[from]||[]).forEach(it=>{(p[to]=p[to]||[]).push(Object.assign({},it,{id:pid(),done:false}));n++;});}
     savePlan(p);toast(n+' Gerichte aus der Vorwoche übernommen.',false,{label:'Rückgängig',fn:()=>savePlan(before)});break;}
   case 'recNew':{const fromPlan=!!$('#planList');const pt=fromPlan?{d:S.padd.d,m:pickedPlanMeal()}:null;openRecipeEdit(null);S.redit.planTo=pt;
@@ -3853,7 +3927,7 @@ document.addEventListener('click',ev=>{
   case 'reDel':S.redit.items.splice(+el.dataset.i,1);$('#reRows').innerHTML=reRows();$('#reSum').innerHTML=reSumHtml();break;
   case 'reBlank':S.redit.items.push({name:'',amount:'',kcal:'',p:'',c:'',f:''});$('#reRows').innerHTML=reRows();{const ins=$('#reRows').querySelectorAll('input[data-rf=name]');if(ins.length)ins[ins.length-1].focus();}break;
   case 'reFood':{const f=S.redit.fres[+el.dataset.i];if(!f)break;const qa=splitQty(S.redit.fq).amount;
-    const x={name:f[0]+(f[1]?' ('+f[1]+')':''),amount:qa||(f[8]&&f[9]?'1 '+f[8]:'100 g'),base:{k:f[2],p:f[3],c:f[4],f:f[6],unit:f[9]||null,uname:f[8]||''}};reCalc(x);S.redit.items.push(x);S.redit.fq='';
+    const x={name:f[0]+(f[1]?' ('+f[1]+')':''),amount:qa||(f[8]&&f[9]?'1 '+f[8]:'100 g'),base:{k:f[2],p:f[3],c:f[4],f:f[6],unit:f[9]||null,uname:f[8]||''}};reCalc(x);x.n0=x.name;S.redit.items.push(x);S.redit.fq='';
     $('#reFoodQ').value='';$('#reFoodRes').innerHTML='';$('#reRows').innerHTML=reRows();$('#reSum').innerHTML=reSumHtml();
     const am=$('#reRows').querySelectorAll('input[data-rf=amount]');if(am.length){const i=am[am.length-1];i.focus();i.select();}break;}
   case 'reSave':reSave();break;
@@ -3873,12 +3947,15 @@ document.addEventListener('input',ev=>{
   if(t.id==='reSteps')S.redit.steps=t.value;
   if(t.id==='reNotes')S.redit.notes=t.value;
   if(t.dataset.ri!==undefined&&t.dataset.rf){const x=S.redit.items[+t.dataset.ri];if(!x)return;x[t.dataset.rf]=t.value;
+    if(t.dataset.rf==='amount'&&!x.base&&reScale(x)){const row=t.closest('.rerow');['kcal','p','c','f'].forEach(f=>{const i=row.querySelector('[data-rf='+f+']');if(i)i.value=String(x[f]).replace('.',',');});}
     if(t.dataset.rf==='amount'&&x.base){reCalc(x);const row=t.closest('.rerow');row.classList.toggle('open',!!x.open);['kcal','p','c','f'].forEach(f=>{const i=row.querySelector('[data-rf='+f+']');if(i){i.value=x.open?'':String(x[f]).replace('.',',');i.placeholder=x.open?'Claude':({kcal:'kcal',p:'E',c:'KH',f:'F'})[f];}});}
-    if(/^(kcal|p|c|f)$/.test(t.dataset.rf)){delete x.base;if(x.open&&t.value.trim()){x.open=false;t.closest('.rerow').classList.remove('open');}}
+    if(/^(kcal|p|c|f)$/.test(t.dataset.rf)){delete x.base;x.a0=x.amount;x.v0={kcal:x.kcal,p:x.p,c:x.c,f:x.f};if(x.open&&t.value.trim()){x.open=false;t.closest('.rerow').classList.remove('open');}}
     $('#reSum').innerHTML=reSumHtml();}
 });
 document.addEventListener('change',ev=>{
   const t=ev.target;
+  if(S.redit&&t.dataset&&t.dataset.rf==='name'&&t.dataset.ri!==undefined){const x=S.redit.items[+t.dataset.ri];if(!x)return;x.name=t.value;const r=reRename(x);
+    if(r){$('#reRows').innerHTML=reRows();$('#reSum').innerHTML=reSumHtml();toast(r==='db'?'Werte aus der Lebensmittel-Datenbank übernommen: '+x.name:(geminiPrimary()?'Neue Zutat: die KI rechnet die Werte aus (✨ Mit KI verfeinern oder einfach speichern).':'Neue Zutat: die KI rechnet die Werte beim nächsten Gespräch aus.'));}return;}
   if(t.dataset&&t.dataset.link!==undefined&&t.value){commit('linkInstruction',[t.dataset.link,t.value]);toast('Anleitung gehört jetzt zu „'+t.value+'“.');return;}
   if(t.id==='pTarget'){S.ptarget=t.value;render();return;}
   if(picIs(t,'reFile')&&t.files&&t.files[0]){const f=t.files[0];shrinkImage(f,720,0.8).then(u=>{S.redit.file=f;S.redit.img=u;S.redit.want=false;S.redit.pick=null;$('#reImg').innerHTML=reImgHtml();}).catch(e=>toast(e.message,true));return;}
@@ -3927,6 +4004,22 @@ function planMenuHtml(d,id){const it=findPlan(d,id);if(!it)return '';
   /* Loslassen nach langem Drücken darf das Gericht nicht zusätzlich öffnen (Android schickt contextmenu und Klick) */
   document.addEventListener('click',e=>{if(eat&&Date.now()-fired<4000&&e.target.closest('.pitem')){eat=false;e.stopPropagation();e.preventDefault();}},true);
 })();
+
+/* 1.14: Zutaten verschieben (am Griff ⠿ ziehen, Maus oder Finger) */
+document.addEventListener('pointerdown',e=>{
+  const h=e.target.closest('#reRows .rehandle');if(!h||!S.redit)return;e.preventDefault();
+  const box=$('#reRows'),i=+h.dataset.i,rows=[...box.querySelectorAll('.rerow[data-row]')],row=rows[i],sh=$('#sheet');if(!row)return;
+  const y0=e.clientY,s0=sh?sh.scrollTop:0;let to=i,last=e.clientY;row.classList.add('drag');try{h.setPointerCapture(e.pointerId);}catch(x){}
+  const mids=()=>rows.map(r=>{const b=r.getBoundingClientRect();return b.top+b.height/2;});
+  const mv=ev=>{last=ev.clientY;const ds=sh?sh.scrollTop-s0:0;row.style.transform=`translateY(${ev.clientY-y0+ds}px)`;
+    if(sh){const b=sh.getBoundingClientRect();if(ev.clientY<b.top+70)sh.scrollTop-=10;else if(ev.clientY>b.bottom-70)sh.scrollTop+=10;}
+    const m=mids();to=m.filter((v,j)=>j!==i&&v<ev.clientY).length;rows.forEach((r,j)=>r.classList.toggle('dropat',j!==i&&(to>i?j===to:j===to)&&j!==i));};
+  const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up);
+    row.classList.remove('drag');row.style.transform='';rows.forEach(r=>r.classList.remove('dropat'));
+    if(to!==i){const it=S.redit.items.splice(i,1)[0];S.redit.items.splice(to,0,it);vibe(8);}
+    $('#reRows').innerHTML=reRows();};
+  h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);
+});
 
 /* ================= PC und Tablet =================
    Seitenleiste ab 1000 px Breite, Tastatur, Installieren, Verbindungslink für weitere Geräte */
@@ -4536,10 +4629,12 @@ const FILTER_SVG='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" st
 const RF_DEF={view:'grid',sort:'name',kmin:'',kmax:'',src:'',fit:false,freq:false,star:0,por:'',open:false};
 /* 1.11: Filter und Sortierung liegen in den Einstellungen (alle Geräte gleich) */
 function rf(){if(!S.rf)S.rf=Object.assign({},RF_DEF,uiPref('rf',{}),{open:false});return S.rf;}
-function rfSave(){if(S.rf){const o=Object.assign({},S.rf);delete o.open;uiSet('rf',o);}
+/* 1.14: Filter gelten überall gleich (Rezepte, Planen, …) und bleiben, bis man sie löscht; Ansicht und Sortierung je Liste */
+function rfSave(sc){if(sc){const a=sc==='p'?prf():rf(),b=sc==='p'?rf():prf();Object.keys(RF_CLEAR).forEach(k=>{b[k]=a[k];});}
+  if(S.rf){const o=Object.assign({},S.rf);delete o.open;uiSet('rf',o);}
   if(S.prf){const p=Object.assign({},S.prf);delete p.open;uiSet('prf',p);}}
 /* v33: eigene Filter fürs Planen-Fenster (sc='p'), gleiche Bedienung wie in Rezepte (sc='r') */
-function prf(){if(!S.prf)S.prf=Object.assign({},RF_DEF,{sort:'geplant'},uiPref('prf',{}),{open:false});return S.prf;}
+function prf(){if(!S.prf){S.prf=Object.assign({},RF_DEF,{sort:'geplant'},uiPref('prf',{}),{open:false});const r=rf();Object.keys(RF_CLEAR).forEach(k=>{S.prf[k]=r[k];});}return S.prf;}
 const rfS=sc=>sc==='p'?prf():rf();
 const RF_CLEAR={kmin:'',kmax:'',src:'',fit:false,freq:false,star:0,por:''};
 /* 1.12: Filter nach Anzahl Portionen des Rezepts */
@@ -4631,18 +4726,18 @@ const rfScOf=el=>{const w=el.closest('[data-sc]');return w?w.dataset.sc:'r';};
 document.addEventListener('click',ev=>{
   const el=ev.target.closest('[data-act]');if(!el||!/^rf/.test(el.dataset.act))return;const a=el.dataset.act,sc=rfScOf(el),F=rfS(sc),refreshRecipes=()=>rfRefresh(sc);
   if(a==='rfOpen'){F.open=!F.open;refreshRecipes();return;}
-  if(a==='rfView'){F.view=el.dataset.v;rfSave();refreshRecipes();return;}
-  if(a==='rfK'){const same=F.kmin===el.dataset.a&&F.kmax===el.dataset.b;F.kmin=same?'':el.dataset.a;F.kmax=same?'':el.dataset.b;rfSave();refreshRecipes();return;}
-  if(a==='rfStar'){F.star=F.star===+el.dataset.v?0:+el.dataset.v;rfSave();refreshRecipes();return;}
-  if(a==='rfPor'){F.por=F.por===el.dataset.v?'':el.dataset.v;rfSave();refreshRecipes();return;}
-  if(a==='rfSrc'){F.src=F.src===el.dataset.s?'':el.dataset.s;rfSave();refreshRecipes();return;}
-  if(a==='rfReset'){Object.assign(F,RF_CLEAR);rfSave();refreshRecipes();toast('Filter gelöscht.');return;}
+  if(a==='rfView'){F.view=el.dataset.v;rfSave(sc);refreshRecipes();return;}
+  if(a==='rfK'){const same=F.kmin===el.dataset.a&&F.kmax===el.dataset.b;F.kmin=same?'':el.dataset.a;F.kmax=same?'':el.dataset.b;rfSave(sc);refreshRecipes();return;}
+  if(a==='rfStar'){F.star=F.star===+el.dataset.v?0:+el.dataset.v;rfSave(sc);refreshRecipes();return;}
+  if(a==='rfPor'){F.por=F.por===el.dataset.v?'':el.dataset.v;rfSave(sc);refreshRecipes();return;}
+  if(a==='rfSrc'){F.src=F.src===el.dataset.s?'':el.dataset.s;rfSave(sc);refreshRecipes();return;}
+  if(a==='rfReset'){Object.assign(F,RF_CLEAR);rfSave(sc);refreshRecipes();toast('Filter gelöscht.');return;}
 });
 document.addEventListener('change',ev=>{
   const t=ev.target;if(!t.dataset||!(t.dataset.rfsort||t.dataset.rf||t.dataset.rfk))return;const sc=rfScOf(t),F=rfS(sc),refreshRecipes=()=>rfRefresh(sc);
-  if(t.dataset.rfsort){F.sort=t.value;rfSave();refreshRecipes();return;}
-  if(t.dataset.rf){F[t.dataset.rf]=t.checked;rfSave();refreshRecipes();return;}
-  if(t.dataset.rfk){F[t.dataset.rfk]=t.value.replace(/[^\d]/g,'');rfSave();refreshRecipes();}
+  if(t.dataset.rfsort){F.sort=t.value;rfSave(sc);refreshRecipes();return;}
+  if(t.dataset.rf){F[t.dataset.rf]=t.checked;rfSave(sc);refreshRecipes();return;}
+  if(t.dataset.rfk){F[t.dataset.rfk]=t.value.replace(/[^\d]/g,'');rfSave(sc);refreshRecipes();}
 });
 
 /* v33: ✕ in jedem Suchfeld – leert die Suche (löst dasselbe aus wie Tippen) */
@@ -4772,7 +4867,7 @@ function kbImg(x){const id=x.img||(x.mine?(S.data.images||{})[x.name]:'');if(!id
   return `<div class="rimg mini" data-img="${esc(id)}" style="${c?`background-image:url('${c}')`:''}">${c?'':'<span class="sp"></span>'}</div>`;}
 function rTabsHtml(){
   if(!canKB())return '';const n=(S.data.kochbuch||[]).filter(x=>!x.mine).length;
-  return `<div class="seg2 rtabs"><button class="${S.rtab!=='kb'?'on':''}" data-act="rTab" data-v="mine">Meine Rezepte</button><button class="${S.rtab==='kb'?'on':''}" data-act="rTab" data-v="kb">Öffentliches Kochbuch${n?' <small>'+n+'</small>':''}</button></div>`;
+  return `<div class="seg2 rtabs"><button class="${S.rtab!=='kb'?'on':''}" data-act="rTab" data-v="mine">Meine Rezepte</button><button class="${S.rtab==='kb'?'on':''}" data-act="rTab" data-v="kb">Öffentl. Kochbuch${n?' <small>'+n+'</small>':''}</button></div>`;
 }
 
 /* „Was passt noch?“ auf Heute: ab 14 Uhr, wenn fürs Abendessen noch nichts eingetragen oder geplant ist */
@@ -7815,9 +7910,10 @@ function neuAfterUpdate(){
    Mealprep: Abendessen → nächster Tag Mittag. Kochtage: an anderen Tagen wird vom letzten Kochtag gegessen (prep).
    Pro Tag maximale Kochzeit (kurz ≤ 20, mittel ≤ 35 min); vorgekochte Gerichte zählen am Kochtag. */
 const WP_M=['Frühstück','Mittagessen','Abendessen','Snacks / Sonstiges'],WP_ML={'Frühstück':'Früh','Mittagessen':'Mittag','Abendessen':'Abend','Snacks / Sonstiges':'Snack'};
+const WP_DEF_X={minStar:0,unrated:true};
 const WP_DEF={sel:{0:[0,1,2],1:[0,1,2],2:[0,1,2],3:[0,1,2],4:[0,1,2],5:[0,1,2],6:[0,1,2]},warm:['','','w',''],time:{},left:500,prep:false,keep:true,week:false,avoidEst:true,maxRep:2,maxSrc:2,combos:true,foreign:false,cookDays:[]};
-const WP_TIME={l:{t:'lang',max:0},k:{t:'kurz',max:20},m:{t:'mittel',max:35}};
-const wpCfg=()=>{const c=Object.assign({},WP_DEF,uiPref('wp',{}));c.sel=Object.assign({},WP_DEF.sel,c.sel||{});c.time=Object.assign({},c.time||{});c.warm=(c.warm||WP_DEF.warm).slice(0,4);if(!c.cw){c.cw={};for(let i=0;i<7;i++)(c.sel[i]||[]).forEach(j=>{if(c.warm[j])c.cw[i+'-'+j]=c.warm[j];});}else c.cw=Object.assign({},c.cw);c.cookDays=(c.cookDays||[]).slice();c.fixed=[];c.wish='';return c;};
+const WP_TIME={'':{t:'egal',max:0},l:{t:'egal',max:0},k:{t:'kurz',max:20},m:{t:'mittel',max:35},g:{t:'lang',max:0,min:36}};
+const wpCfg=()=>{const c=Object.assign({},WP_DEF,WP_DEF_X,uiPref('wp',{}));c.sel=Object.assign({},WP_DEF.sel,c.sel||{});c.time=Object.assign({},c.time||{});c.warm=(c.warm||WP_DEF.warm).slice(0,4);if(!c.cw){c.cw={};for(let i=0;i<7;i++)(c.sel[i]||[]).forEach(j=>{if(c.warm[j])c.cw[i+'-'+j]=c.warm[j];});}else c.cw=Object.assign({},c.cw);c.cookDays=(c.cookDays||[]).slice();c.fixed=[];c.wish='';return c;};
 /* --- was die Rezepte dafür wissen müssen --- */
 const WP_BF=/musli|porridge|haferflocken|overnight|oats|pancake|pfannkuchen|waffel|quark|skyr|joghurt|smoothie|brot|brotchen|toast|omelett|ruhrei|fruhstuck|granola|chia|shake/;
 const WP_HOT=/braten|kochen|backen|ofen|pfanne|garen|gart |kocheln|dunsten|erhitzen|grillen|rosten|aufkochen|simmern|airfryer|heissluft|schmoren|mikrowelle|anschwitzen|blanchieren|garzeit|zum kochen|kochend/;
@@ -7911,6 +8007,8 @@ function wpCatalog(cfg){
   (S.wpIdeas||[]).forEach((x,i)=>add('ai:'+x.name,Object.assign({},x,{kind:'ai'})));
   return cat;
 }
+/* Sterne-Filter (0–10 = halbe Sterne): nur eigene Rezepte, Unbewertete je nach Schalter */
+const wpStarOk=(c,cfg)=>{if(!cfg.minStar||(c.kind!=='recipe'))return true;const r=rRating(c.name);return r?r>=cfg.minStar:!!cfg.unrated;};
 const wpFitsC=(c,m)=>c.kind==='ai'?c.meal===m||(c.meal!=='Frühstück'&&m!=='Frühstück'&&m!=='Snacks / Sonstiges'):wpFitsName(c.name,c.per.kcal,m,c.counts);
 
 /* --- Aufgabe bauen: Plätze (Tag × Mahlzeit), feste Einträge, Ziele --- */
@@ -7922,14 +8020,17 @@ function wpTask(cfg,mon,wish){
     const free=past?[]:want.filter(m=>!cfg.keep||!its.some(x=>x.meal===m));
     const fixed=its.filter(x=>!free.includes(x.meal)),fv=daySum(fixed);
     const fk=fv.kcal+fx.reduce((a,f)=>a+(+f.kcal||0),0),fp=fv.p+fx.reduce((a,f)=>a+(+f.p||0),0);
-    days.push({d,i,goal:g.kcalDay||2000,pg:g.proteinDay||0,T:Math.max(300,(g.kcalDay||2000)-(+cfg.left||0)),fixed,fx,fk,fp,past,free,fmin:fx.reduce((a,f)=>a+(+f.min||0),0),lim:(WP_TIME[cfg.time[i]||'l']||WP_TIME.l).max});
+    const tm=WP_TIME[cfg.time[i]||'']||WP_TIME[''];
+    days.push({d,i,goal:g.kcalDay||2000,pg:g.proteinDay||0,T:Math.max(300,(g.kcalDay||2000)-(+cfg.left||0)),fixed,fx,fk,fp,past,free,fmin:fx.reduce((a,f)=>a+(+f.min||0),0),lim:tm.max,long:!!tm.min});
     free.forEach(m=>{let ci=i;
       if(cd.length&&(m==='Mittagessen'||m==='Abendessen')){const prev=cd.filter(x=>x<=i);ci=prev.length?prev[prev.length-1]:i;}
       slots.push({i,d,m,left:-1,ci});});
   }
   if(cfg.prep)slots.forEach(s=>{if(s.m!=='Mittagessen'||!s.i)return;const a=slots.findIndex(x=>x.i===s.i-1&&x.m==='Abendessen');if(a>=0)s.left=a;});
   slots.forEach(s=>{if(s.left>=0){s.cands=[];return;}const w=(cfg.cw||{})[s.i+'-'+WP_M.indexOf(s.m)]||'',lim=days[s.ci].lim;s.w=w;
-    s.cands=Object.values(cat).filter(c=>wpFitsC(c,s.m)&&(!w||c.warm!==(w==='w'?'k':'w'))&&(!lim||c.min<=lim));});
+    let l=Object.values(cat).filter(c=>wpFitsC(c,s.m)&&(!w||c.warm!==(w==='w'?'k':'w'))&&(!lim||c.min<=lim)&&wpStarOk(c,cfg));
+    if(days[s.ci].long&&(s.m==='Mittagessen'||s.m==='Abendessen')){const lg=l.filter(c=>c.min>35);if(lg.length)l=lg;}
+    s.cands=l;});
   /* Vorlieben aus dem Tagebuch: Sterne, lange nicht gegessen, letzte Woche schon geplant, ♥, Wünsche */
   const lastW=new Set();for(let i=0;i<7;i++)planOf(addDays(mon,i-7)).forEach(x=>lastW.add(x.name));
   const W=wish||{caps:[],more:[]},pref={};
@@ -7994,20 +8095,20 @@ function wpCfgHtml(){
   const c=S.wpc||(S.wpc=wpCfg());if(S.wpFix)return wpFixHtml();
   const mon=wpWeek(),t=today(),ML=['Früh','Mittag','Abend','Snack'],WL={'':'egal',w:'warm',k:'kalt'};
   let g=`<div class="wpgrid"><span></span>${ML.map((l,j)=>`<button class="wpch" data-act="wpCol" data-j="${j}">${l}</button>`).join('')}<span class="wpch wpct">Kochen</span>`;
-  for(let i=0;i<7;i++){const d=addDays(mon,i),past=d<t,on=c.sel[i]||[],tm=c.time[i]||'l',cdOn=c.cookDays.includes(i);
+  for(let i=0;i<7;i++){const d=addDays(mon,i),past=d<t,on=c.sel[i]||[],tm=c.time[i]==='l'?'':c.time[i]||'',cdOn=c.cookDays.includes(i);
     g+=`<button class="wprl ${past?'past':''}" data-act="wpRow" data-i="${i}" ${past?'disabled':''}><b>${DS[i]}</b><small>${shortDate(d)}</small></button>`
       +[0,1,2,3].map(j=>{const fx=c.fixed.find(f=>f.i===i&&f.m===WP_M[j]);
         return fx?`<button class="wpc fx" data-act="wpFixDel" data-i="${i}" data-j="${j}" title="${esc(fx.name)}" aria-label="${DAYS[i]} ${ML[j]}: ${esc(fx.name)} (antippen = entfernen)">📌</button>`
           :(()=>{const o=!past&&on.includes(j),w=o?c.cw[i+'-'+j]||'':'';return `<button class="wpc ${o?'on':''} ${w?'w-'+w:''}" data-act="wpCell" data-i="${i}" data-j="${j}" ${past?'disabled':''} aria-label="${DAYS[i]} ${ML[j]}: ${o?WL[w]:'aus'}">${o?(w?`<span>${WL[w]}</span>`:ICON.check):''}</button>`;})();}).join('')
-      +`<button class="wptime t-${tm} ${cdOn?'cd':''}" data-act="wpTime" data-i="${i}" ${past?'disabled':''}>${c.cookDays.length&&!cdOn?'–':WP_TIME[tm].t}</button>`;}
+      +`<button class="wptime t-${tm||'e'} ${cdOn?'cd':''}" data-act="wpTime" data-i="${i}" ${past?'disabled':''}>${c.cookDays.length&&!cdOn?'–':WP_TIME[tm].t}</button>`;}
   g+=`</div>`;
   const tg=(k,b,s)=>`<div class="sw"><div><b>${b}</b><span>${s}</span></div><label class="tg"><input type="checkbox" data-wpo="${k}" ${c[k]?'checked':''}><i></i></label></div>`;
-  const ch=(k,vals)=>`<div class="fchips">${vals.map(v=>`<button class="fchip ${c[k]===v?'on':''}" data-act="wpNum" data-k="${k}" data-v="${v}"><span>${v}×</span></button>`).join('')}</div>`;
+  const ch=(k,vals)=>`<div class="fchips">${vals.map(v=>`<button type="button" class="fchip ${c[k]===v?'on':''}" data-act="wpNum" data-k="${k}" data-v="${v}"><span>${v}×</span></button>`).join('')}</div>`;
   const nR=(S.data.recipes||[]).length,P=prefs();
-  return `<h2>Woche planen</h2><p class="sub">KW ${isoWeek(mon)} · ${shortDate(mon)} bis ${shortDate(addDays(mon,6))} · aus deinen ${nR} Rezepten, je 1 Portion</p>
+  return `<h2>Woche planen</h2><p class="sub wpsub">KW ${isoWeek(mon)} · ${shortDate(mon).slice(0,3)}–${shortDate(addDays(mon,6))} · ${nR} Rezepte · je 1 Portion</p>
     ${g}<details class="wphelp" ${uiPref('wpHelp',true)?'open':''}><summary>So geht das Raster</summary><ul>
       <li>Kästchen antippen: <b>✓</b> planen → <b>warm</b> → <b>kalt</b> → leer</li><li>Lange drücken (am PC Rechtsklick): selbst etwas fest einplanen (📌), z. B. ein Rezept, ein Lebensmittel oder „Essen gehen“</li>
-      <li>Tag oder Spaltenkopf antippen: ganze Zeile oder Spalte an/aus</li><li>Kochen: wie lange höchstens (kurz bis 20, mittel bis 35 Minuten, lang = egal)</li></ul></details>
+      <li>Tag oder Spaltenkopf antippen: ganze Zeile oder Spalte an/aus</li><li>Kochen: egal, kurz (bis 20 Minuten), mittel (bis 35) oder lang (aufwendig, über 35)</li></ul></details>
     <div class="wpfixes">${c.fixed.map((f,x)=>`<span class="kpw">📌 ${DS[f.i]} ${WP_ML[f.m]}: ${esc(f.name)}<button data-act="wpFixRm" data-x="${x}" aria-label="Entfernen">✕</button></span>`).join('')}
       <button class="pbtn" data-act="wpFixNew">📌 Etwas fest einplanen</button></div>
     <label class="f" style="margin-top:12px"><span>Wünsche für diese Woche (frei)</span><textarea class="in-t" id="wpWish" rows="2" placeholder="z. B. nur 1x Hähnchen, kein Fisch, mehr Gemüse">${esc(c.wish||'')}</textarea></label>
@@ -8018,7 +8119,9 @@ function wpCfgHtml(){
     ${tg('keep','Schon Geplantes behalten','Nur leere Mahlzeiten füllen')}
     ${tg('combos','Auch ohne Rezept','Frühstücke und Snacks, die du schon öfter gegessen hast (z. B. Skyr mit Früchten, Shake), und deine Vorlagen')}
     ${tg('foreign','Neue Rezepte zulassen','Aus dem Öffentlichen Kochbuch und, im Plan, „✨ Neue Rezepte vorschlagen“')}
-    <details class="wpmore"><summary>Mehr Optionen</summary>
+    <details class="wpmore" ${c._more?'open':''}><summary>Mehr Optionen${c.minStar?' · ab '+fmtN(c.minStar/2)+' ★':''}</summary>
+      <div class="rfh">Nur Rezepte mit mindestens</div><div class="fchips">${[[0,'alle'],[6,'3 ★'],[7,'3,5 ★'],[8,'4 ★'],[9,'4,5 ★']].map(([v,l])=>`<button type="button" class="fchip ${(c.minStar||0)===v?'on':''}" data-act="wpNum" data-k="minStar" data-v="${v}"><span>${l}</span></button>`).join('')}</div>
+      ${c.minStar?tg('unrated','Unbewertete auch','Rezepte ohne Sterne trotzdem nehmen'):''}
       ${tg('week','Über die Woche ausgleichen','Ein Tag darf drüber sein, wenn ein anderer drunter ist')}
       ${tg('avoidEst','Rezepte mit offenen Werten auslassen','Nur Rezepte, deren Werte komplett sind')}
       <div class="rfh">Gleiches Rezept höchstens</div>${ch('maxRep',[1,2,3])}
@@ -8030,12 +8133,12 @@ function wpCfgHtml(){
    Lange gedrückt (oder aus der Vorschau): Tag und Mahlzeit stehen schon fest. Dazu die geschätzte Kochdauer. */
 function wpFixHtml(){
   const F=S.wpFix,mon=wpWeek(),pre=F.preset||F.slot!=null;F.tab=F.tab||'rez';
-  const tabs=[['rez','Rezepte'],['dc','Schon gegessen'],['food','Lebensmittel'],['txt','Eigener Eintrag']];
+  const tabs=[['rez','Rezepte'],['dc','Vorlage'],['food','Lebensmittel'],['txt','Eigener']];
   let h=`<button class="back" data-act="wpFixBack">${ICON.back}Zurück</button><h2>Planen${pre?' · '+DAYS[F.i]+' '+WP_ML[WP_M[F.j]]:''}</h2>
-    <p class="sub">${pre?'Gericht antippen.':'Tag und Mahlzeit wählen, dann ein Gericht antippen.'} Wird fest eingeplant (📌).</p>`;
+    <p class="wpsmall">${pre?'Antippen = fest einplanen (📌)':'Tag und Mahlzeit wählen, dann antippen = fest einplanen (📌)'}</p>`;
   if(!pre)h+=`<div class="pdays">${[0,1,2,3,4,5,6].map(i=>`<button class="${F.i===i?'on':''}" data-act="wpFixDay" data-i="${i}" ${addDays(mon,i)<today()?'disabled':''}><b>${DS[i]}</b><small>${shortDate(addDays(mon,i))}</small></button>`).join('')}</div>
     <div class="fchips">${[0,1,2,3].map(j=>`<button class="fchip ${F.j===j?'on':''}" data-act="wpFixMeal" data-j="${j}"><span>${WP_ML[WP_M[j]]}</span></button>`).join('')}</div>`;
-  h+=`<div class="sw wpmin"><div><b>Geschätzte Kochdauer</b><span>Zählt für „Kochen“ an dem Tag. Leer = so wie beim Rezept geschätzt</span></div><div class="gramrow"><input class="in-t num" id="wpFixMin" inputmode="numeric" placeholder="–" value="${F.min||''}"><span>min</span></div></div>
+  h+=`<div class="wpmin"><span>Kochdauer ca.</span><input class="in-t num" id="wpFixMin" inputmode="numeric" placeholder="auto" value="${F.min||''}"><span>min</span></div>
     <div class="seg wpfseg">${tabs.map(([k2,l])=>`<button class="${F.tab===k2?'on':''}" data-act="wpFixTab" data-t="${k2}">${l}</button>`).join('')}</div>`;
   if(F.tab==='txt')h+=`<label class="f"><span>Was gibt es?</span><input class="in-t" id="wpTxtN" placeholder="z. B. Essen gehen, Kantine, Proteinshake"></label>
       <div class="row2"><label class="f"><span>kcal</span><input class="in-t num" inputmode="numeric" id="wpTxtK" value="${F.out||''}"></label><label class="f"><span>Eiweiß g (optional)</span><input class="in-t num" inputmode="decimal" id="wpTxtP"></label></div>
@@ -8068,9 +8171,9 @@ function wpRedraw(){const w=$('#wpWish');if(w&&S.wpc)S.wpc.wish=w.value;const sc
 /* --- Fenster 2: Vorschau --- */
 async function wpGo(seed){
   const c=S.wpc,w=$('#wpWish');if(w)c.wish=w.value.trim();
-  const save=Object.assign({},c);delete save.fixed;delete save.wish;uiSet('wp',save);
+  const save=Object.assign({},c);delete save.fixed;delete save.wish;delete save._more;uiSet('wp',save);
   let wish=wpWishLocal(c.wish);
-  if(c.wish&&LIVE&&typeof hasAI==='function'&&hasAI()){
+  if(c.wish&&LIVE&&typeof hasAI==='function'&&hasAI()&&(+S.data.scriptVersion||0)>=46){
     openSheet('<h2>Woche planen</h2><p class="sub">✨ Die KI liest deine Wünsche …</p><div class="loading" style="height:90px"><div class="sp"></div></div>');
     try{const r=await callT(30000,'aiPlanWish',{wish:c.wish,recipes:(S.data.recipes||[]).map(x=>x.name)});
       if(r&&!r.limit){wish={caps:(r.caps||[]).concat(wish.caps.filter(x=>!(r.caps||[]).some(y=>norm(y.term)===norm(x.term)))),more:(r.more||[]).concat(wish.more),fixed:r.fixed||[],note:r.note||''};
@@ -8115,6 +8218,7 @@ function wpPrevHtml(){
   const few=WP_M.filter(m=>T.slots.some(s=>s.m===m&&s.left<0)).map(m=>[m,new Set(T.slots.filter(s=>s.m===m).flatMap(s=>s.cands.map(r=>r.key))).size,T.slots.filter(s=>s.m===m&&s.left<0).length]).filter(([,n,need])=>n<Math.ceil(need/T.cfg.maxRep));
   if(few.length)h+=`<div class="note">${few.map(([m,n])=>`Für ${MEAL_SHORT[m]} passen nur ${n}`).join(' · ')}, deshalb kommt manches öfter vor.</div>`;
   h+=`<button class="pbtn wpidea" data-act="wpIdeas">✨ Neue Rezepte vorschlagen</button>`;
+  if(S.wpIdeas&&S.wpIdeas.length&&S.wpSrc&&S.wpSrc.length)h+=`<details class="wphelp"><summary>Gefunden im Web (${S.wpSrc.length})</summary><ul>${S.wpSrc.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title||x.url)}</a></li>`).join('')}</ul></details>`;
   if(T.slots.some(s=>s.ci!==s.i&&s.i-s.ci>3))h+=`<div class="note">⚠ Zwischen den Kochtagen liegen mehr als 3 Tage. Vorgekochtes dann lieber einfrieren.</div>`;
   T.days.forEach((x,i)=>{
     const ks=T.slots.map((s,k)=>s.i===i?k:-1).filter(k=>k>=0);
@@ -8160,16 +8264,18 @@ async function wpIdeas(){
   if(!(LIVE&&typeof hasAI==='function'&&hasAI())){
     const txt='Auftrag: 3 neue Rezepte anlegen für '+MEAL_SHORT[m]+', je ca. '+kc+' kcal pro Portion'+(req.p?', viel Eiweiß (ca. '+req.p+' g)':'')+(req.warm?', '+(req.warm==='w'?'warm':'kalt'):'')+(req.maxMin?', höchstens '+req.maxMin+' Minuten':'')+(P.like.length?'. Isst gern: '+P.like.join(', '):'')+(P.no.length?'. Isst nicht: '+P.no.join(', '):'')+'. Mit Anleitung, ins Tab Rezepte.';
     commit('addInbox',[{date:today(),meal:'',time:nowHM(),what:txt,amount:''}]);toast('Auftrag an Claude: 3 neue Rezepte für '+MEAL_SHORT[m]+'. Danach „Woche planen“ nochmal.');return;}
-  const b=$('#sheet [data-act=wpIdeas]');if(b){b.disabled=true;b.textContent='✨ Die KI denkt sich Rezepte aus …';}
+  if((+S.data.scriptVersion||0)<47){toast('Dafür bitte zuerst das neue Script (Code.gs) einspielen.',true);return;}
+  const b=$('#sheet [data-act=wpIdeas]');if(b){b.disabled=true;b.textContent='✨ Die KI sucht im Web und denkt sich Rezepte aus …';}
   try{const r=await callT(100000,'aiPlanIdeas',req);
     if(r.limit){toast('Die KI ist ausgelastet, wieder '+geminiReset()+'.',true);if(b){b.disabled=false;b.textContent='✨ Neue Rezepte vorschlagen';}return;}
-    const add=(r.ideas||[]).map(x=>wpIdeaToCand(x,m));S.wpIdeas=(S.wpIdeas||[]).concat(add);
+    const add=((r&&r.ideas)||[]).filter(x=>x&&Array.isArray(x.items)&&x.items.length).map(x=>wpIdeaToCand(Object.assign({steps:[]},x),m));S.wpIdeas=(S.wpIdeas||[]).concat(add);
+    S.wpSrc=(r&&r.sources)||[];if(!add.length){toast('Die KI hat diesmal nichts Passendes gefunden. Bitte nochmal versuchen.',true);if(b){b.disabled=false;b.textContent='✨ Neue Rezepte vorschlagen';}return;}
     const keep=S.wp.asg.slice(),lock=new Set(S.wp.lock);
     const T2=wpTask(T.cfg,T.mon,T.wish);S.wp.T=T2;S.wp.asg=keep;S.wp.lock=lock;
     /* neue Ideen bevorzugt einsetzen: je Idee den besten freien Platz der Mahlzeit */
     add.forEach(c=>{const key='ai:'+c.name;let bi=-1,bc=1e18;T2.slots.forEach((s,k)=>{if(s.left>=0||lock.has(k)||!s.cands.some(x=>x.key===key))return;const a=S.wp.asg.slice();a[k]=key;const cc=wpCost(T2,a);if(cc<bc){bc=cc;bi=k;}});if(bi>=0){S.wp.asg[bi]=key;S.wp.lock.add(bi);}});
-    wpRefreshPrev();toast(add.length+' neue Rezepte für '+MEAL_SHORT[m]+' eingeplant (✨ neu). Gespeichert werden sie beim Übernehmen.');
-  }catch(e){toast(e.message||String(e),true);if(b){b.disabled=false;b.textContent='✨ Neue Rezepte vorschlagen';}}
+    wpRefreshPrev();toast(add.length+' neue Rezepte für '+MEAL_SHORT[m]+' eingeplant (✨ neu)'+(S.wpSrc.length?', aus dem Web':'')+'. Gespeichert werden sie beim Übernehmen.');
+  }catch(e){console.warn(e);toast(/apply|undefined|Unbekannt/i.test(e.message||'')?'Dafür bitte zuerst das neue Script (Code.gs) einspielen.':(e.message||String(e)),true);const b2=$('#sheet [data-act=wpIdeas]');if(b2){b2.disabled=false;b2.textContent='✨ Neue Rezepte vorschlagen';}}
 }
 async function wpApply(){
   const T=S.wp.T,p=clonePlan(),before=clonePlan();let n=0;
@@ -8257,7 +8363,7 @@ document.addEventListener('click',ev=>{
   if(a==='wpOpen'){wpOpen();return;}
   if(a==='kpOpen0'){kpOpen();return;}
   if(a==='wpRest'){wpOpen();S.wpc.keep=true;openSheet(wpCfgHtml());return;}
-  if(a==='wpTime'){const i=+el.dataset.i,v=c.time[i]||'l';c.time[i]=v==='l'?'k':v==='k'?'m':'l';wpRedraw();return;}
+  if(a==='wpTime'){const i=+el.dataset.i,v=c.time[i]==='l'?'':c.time[i]||'';c.time[i]=v===''?'k':v==='k'?'m':v==='m'?'g':'';if(!c.time[i])delete c.time[i];wpRedraw();return;}
   if(a==='wpCD'){const i=+el.dataset.i,x=c.cookDays.indexOf(i);if(x>=0)c.cookDays.splice(x,1);else c.cookDays.push(i);wpRedraw();return;}
   if(a==='wpFixNew'){const w=$('#wpWish');if(w)c.wish=w.value;const t=today(),mon=wpWeek();let i=0;while(i<6&&addDays(mon,i)<t)i++;S.wpFix={i,j:3,q:'',out:900};openSheet(wpCfgHtml());return;}
   if(a==='wpFixBack'){const sl=S.wpFix&&S.wpFix.slot!=null;S.wpFix=null;if(sl&&S.wp)wpRefreshPrev();else openSheet(wpCfgHtml());return;}
@@ -8287,7 +8393,7 @@ document.addEventListener('click',ev=>{
   if(a==='wpCol'){const j=+el.dataset.j,t=today(),mon=wpWeek(),act=[0,1,2,3,4,5,6].filter(i=>addDays(mon,i)>=t),all=act.every(i=>(c.sel[i]||[]).includes(j));
     act.forEach(i=>{const l=(c.sel[i]||[]).filter(x=>x!==j);if(!all)l.push(j);else delete c.cw[i+'-'+j];c.sel[i]=l.sort();});wpRedraw();return;}
   if(a==='wpLeft'){c.left=Math.max(0,Math.min(1500,(+c.left||0)+(+el.dataset.dd)));wpRedraw();return;}
-  if(a==='wpNum'){c[el.dataset.k]=+el.dataset.v;wpRedraw();const m=$('#sheet .wpmore');if(m)m.open=true;return;}
+  if(a==='wpNum'){ev.preventDefault();c[el.dataset.k]=+el.dataset.v;c._more=true;wpRedraw();return;}
   if(a==='wpGo'){wpGo();loadImages();return;}
   if(!S.wp&&/^wp/.test(a)&&!/^wpNew/.test(a))return;
   if(a==='wpBack'){S.wp=null;openSheet(wpCfgHtml());return;}
@@ -8331,7 +8437,7 @@ document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='wpFixQ'&&S.w
   ['touchmove','touchend','touchcancel'].forEach(n=>document.addEventListener(n,()=>{clearTimeout(t);t=null;},{passive:true}));
   document.addEventListener('contextmenu',e=>{const b=e.target.closest('#sheet .wpc[data-act=wpCell]');if(!b||b.disabled)return;e.preventDefault();open(b);});
 })();
-document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('wphelp'))uiSet('wpHelp',e.target.open);},true);
+document.addEventListener('toggle',e=>{const t=e.target;if(!t.classList)return;if(t.classList.contains('wphelp')&&!t.closest('.wpday')&&$('#wpWish'))uiSet('wpHelp',t.open);if(t.classList.contains('wpmore')&&S.wpc)S.wpc._more=t.open;},true);
 /* ================= 1.12: Kochmodus =================
    Rezept antippen → Portionen wählen → „Los geht's“ → Vollbild: Zutaten (abhaken), dann Schritt für Schritt wischen.
    Bildschirm bleibt an (Wake Lock, wo der Browser es kann). Abschaltbar unter Einstellungen → Extras (settings.cookMode). */
