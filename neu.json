@@ -1,5 +1,13 @@
 [
  {
+  "v": "1.24",
+  "d": "03.12.2026",
+  "items": [
+   "„Makros genau prüfen“ und KI-Eintragen: Lebensmittel aus der eigenen Liste, bei denen KH oder Fett fehlen, nimmt die KI nicht mehr als Vorlage – sie schlägt die Werte selbst nach",
+   "Passt eine Zutat nach dem Prüfen immer noch nicht, bleibt sie rot und die Meldung sagt es"
+  ]
+ },
+ {
   "v": "1.23",
   "d": "03.12.2026",
   "items": [
