@@ -1,5 +1,13 @@
 [
  {
+  "v": "1.23",
+  "d": "03.12.2026",
+  "items": [
+   "Ist Gemini ausgelastet (503, „high demand“, Zeitlimit), kommt statt der roten Meldung ein Fenster: „Mit Claude machen“ oder später nochmal. Die Aufgabe (Eintrag, Rezept, Makros prüfen, Nachpflegen) wartet so lange unter „Wartet auf KI“",
+   "Claude wird angeboten, sobald er eingerichtet ist – auch ohne „Claude als Ausweich“"
+  ]
+ },
+ {
   "v": "1.22",
   "d": "03.12.2026",
   "items": [
