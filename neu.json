@@ -1,5 +1,17 @@
 [
  {
+  "v": "1.22",
+  "d": "03.12.2026",
+  "items": [
+   "Rezept bearbeiten: neuer Knopf „✨ Makros genau prüfen“ – die KI schlägt jede Zutat mit ihrer Menge neu nach, Korrekturen sind grün markiert",
+   "Zutaten, bei denen kcal und Eiweiß/KH/Fett nicht zusammenpassen (z. B. Öl ohne Fett), sind rot markiert und werden beim Speichern von der KI mitgeprüft. Auf der Rezeptkarte steht dann „⚠ Makros prüfen“",
+   "Neue Rezepte: nur Zutat und Menge eintragen, Werte leer lassen – die KI rechnet kcal, Eiweiß, KH und Fett aus",
+   "Einträge aus eigenen Rezepten gelten nicht mehr als „unvollständig“ (Rezepte haben keinen Zucker usw.)",
+   "„Mit KI eintragen“: hängt Gemini, steht nach 20 s „Gemini braucht gerade länger …“; klappt es nicht, kannst du es an Claude geben oder unter „Wartet auf KI“ ablegen – nichts geht verloren",
+   "Script 1.13: Gemini-Versuche brechen rechtzeitig ab, statt die App warten zu lassen"
+  ]
+ },
+ {
   "v": "1.21",
   "d": "03.12.2026",
   "items": [
