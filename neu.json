@@ -1,5 +1,21 @@
 [
  {
+  "v": "1.20",
+  "d": "03.12.2026",
+  "items": [
+   "Gesamtdurchsicht auf Handy, iPhone, Tablet und PC – kleine Fehler und Unschönheiten behoben",
+   "„Wartet auf KI“: Aufträge (Rezept anlegen, Bild suchen …) öffnen ein eigenes kleines Fenster – nur Text ändern oder löschen, ohne Menge, Mahlzeit und Uhrzeit",
+   "Wochenrückblick: Gewicht nur noch als Veränderung (wie im Monatsrückblick und beim Teilen), nie das Körpergewicht",
+   "Verlauf: erst die letzten 60 Tage, darunter „Weitere Tage zeigen“ – lädt mit vielen Daten schneller",
+   "Tagebuch: „Weitere … laden“ steht wieder sauber in einer Zeile. Einstellungen → Vorlieben: normales Eingabefeld",
+   "iPhone: kein Hineinzoomen mehr beim Antippen von Feldern, Datumsfelder wie die anderen Felder, Hinweise für Safari statt Chrome (Kamera, Person verbinden)",
+   "Tablet: Reiterleiste nutzt die ganze Breite, keine Tastatur-Hinweise ohne Tastatur",
+   "PC: Pfeiltasten blättern auch in die nächsten Tage, die Einführung erklärt Maus und Tasten",
+   "Kleine Textknöpfe wie „Zurück“ lassen sich leichter treffen. Favoriten schließen auch mit der Zurück-Taste",
+   "Schnellerer Start bei schlechtem Netz (Schriften laden nebenher)"
+  ]
+ },
+ {
   "v": "1.19",
   "d": "03.12.2026",
   "items": [
