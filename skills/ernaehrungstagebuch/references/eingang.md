@@ -14,5 +14,6 @@
 - Andere Aufträge ausführen (Löschungen nach Bestätigung).
 
 ## „Nachpflegen“
+- Nennt die Nachricht konkrete Einträge („nur diese: …“) oder „Zusatzwerte nur nötig: …“, nur diese Einträge bzw. Werte bearbeiten. Alles andere lassen (die Person hat es ignoriert oder braucht es nicht).
 Alle Zeilen aus Status B25 (vorläufig) und B21 (unvollständig) normal nachschlagen und korrigieren (alle Spalten). Gefunden: „vorläufig“ aus Menge entfernen; nur geschätzt: „vorläufig“ → „geschätzt“. Danach Auftragszeile leeren.
 App-Einträge (Menge endet auf „(App)“) mit leeren K–P: ohne Rückfrage ergänzen, sobald B21 sie nennt. Quelle „Open Food Facts (EAN …)“ = Barcode, wie Packungswerte behandeln.

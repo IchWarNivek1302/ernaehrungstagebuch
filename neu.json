@@ -1,5 +1,16 @@
 [
  {
+  "v": "1.25",
+  "d": "04.12.2026",
+  "items": [
+   "Findet die KI unsichere Werte nicht, fragt sie nicht jedes Mal neu: Die Einträge stehen im ✨ unter „Nicht gefunden“ – selbst nachtragen (jetzt mit Salz, Süßstoff, Laktose, Koffein) oder ignorieren",
+   "Einstellungen → Heute: „Was muss eingetragen sein?“ – du legst fest, welche Zusatzwerte fehlen dürfen, ohne dass ein Eintrag „unvollständig“ ist",
+   "Rezepte: „Passt zu“ Frühstück, Mittag, Abend, Snack und warm/kalt im Rezept einstellen; Filter dafür in Rezepte und beim Einplanen. Der Wochenplaner hält sich daran",
+   "Eintrag antippen zeigt die Quelle (Gemini oder Claude)",
+   "Wischen in „Passt noch“ und anderen Leisten wechselt nicht mehr den Reiter"
+  ]
+ },
+ {
   "v": "1.24",
   "d": "03.12.2026",
   "items": [
