@@ -1,5 +1,22 @@
 [
  {
+  "v": "1.28",
+  "d": "04.12.2026",
+  "items": [
+   "Final Release 🎉: beim ersten Öffnen eine Tour durch alles, was die App kann, auch durch das, was in den Einstellungen versteckt ist. Später wieder aufrufbar unter Einstellungen → „Was kann die App?“"
+  ]
+ },
+ {
+  "v": "1.27",
+  "d": "04.12.2026",
+  "items": [
+   "Kochzeit in fünf Stufen (sehr kurz bis sehr lang). Unter Einstellungen → Kochzeit legst du selbst fest, bis wie viele Minuten was gilt",
+   "Im Rezept: „Kochzeit“ und „Gegessen“ (warm/kalt) als Knopf zum Durchtippen. Ohne Angabe steht die Schätzung der App dabei",
+   "Wochenplaner: Spalte „Kochen“ mit den fünf Stufen; einstellbar, ob „höchstens“ (Standard) oder „ungefähr“ so lange",
+   "Rezepte filtern nach Kochzeit"
+  ]
+ },
+ {
   "v": "1.26",
   "d": "04.12.2026",
   "items": [

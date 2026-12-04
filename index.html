@@ -2099,6 +2099,49 @@ button.more{display:block;width:100%;text-align:center}
 .needbox .fchip,.retag .fchip{font-weight:500}
 .needbox .fchip.on,.retag .fchip.on{background:var(--brand);color:#fff}
 .rfp .fchips.rtf{flex-wrap:wrap;overflow:visible}
+/* 1.27: Kochzeit */
+.kzh{text-align:left;margin:2px 0 8px}
+.kzgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-bottom:6px}
+.kzgrid label{display:flex;flex-direction:column;gap:2px;font-size:13px}
+.kzgrid label>span:first-child{color:var(--muted)}
+.kzin{display:flex;align-items:center;gap:6px;font-size:14px}
+.kzin input{width:64px;padding:6px 8px;text-align:center}
+.kzseg{margin:6px 0 2px}
+.recyc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 10px}
+.cyc{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:8px 12px;border-radius:12px;background:var(--soft);border:1px solid transparent;color:var(--ink);min-height:58px}
+.cyc .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.cyc b{font-size:15px;font-weight:600}
+.cyc small{font-size:11.5px;color:var(--muted);line-height:1.25}
+.cyc.on{background:color-mix(in srgb,var(--brand) 12%,var(--card));border-color:color-mix(in srgb,var(--brand) 35%,transparent)}
+.wptime{white-space:nowrap}
+/* 1.28: Final Release – Feuerwerk + Tour */
+.final{position:fixed;inset:0;z-index:95;background:radial-gradient(120% 80% at 50% 20%,rgba(40,52,64,.78),rgba(18,24,30,.88));display:flex;align-items:center;justify-content:center;padding:16px 16px calc(20px + var(--safe-b));-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.final canvas.fw{position:absolute;inset:0;pointer-events:auto;transition:opacity .8s}
+.final canvas.fw.done{opacity:0;pointer-events:none}
+.fn-c{position:relative;background:var(--card);border-radius:26px;padding:24px 20px 18px;width:min(520px,100%);max-height:calc(100dvh - 40px);overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:6px}
+.fn-c.pop{animation:fnPop .55s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes fnPop{from{opacity:0;transform:scale(.82) translateY(18px)}to{opacity:1;transform:none}}
+.fn-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:18px;color:var(--muted);font-size:16px}
+.fn-ic{font-size:40px;line-height:1;margin-top:2px}
+.fn-tag{align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,var(--card));padding:3px 10px;border-radius:99px}
+.fn-c h2{margin:2px 0 4px;font-size:24px;line-height:1.15}
+.fn-c [data-n="0"] h2,.fn-c.pop h2{font-size:28px}
+.fnl{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:7px;font-size:14.5px;line-height:1.4}
+.fnl li::marker{color:var(--brand)}
+.fnl.hero{list-style:none;padding:0;font-size:15.5px;gap:10px}
+.fnset{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.fnsec{display:grid;grid-template-columns:1fr auto;width:100%;text-align:left;padding:9px 2px;border-bottom:1px solid var(--line);gap:0 8px;align-items:center}
+.fnset li:last-child .fnsec{border-bottom:0}
+.fnsec b{font-size:14.5px;font-weight:600}
+.fnsec span{grid-column:1;font-size:12.5px;color:var(--muted);line-height:1.3}
+.fnsec i{grid-column:2;grid-row:1/3;font-style:normal;color:var(--faint);font-size:20px}
+.fn-go{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px}
+.fn-go .linkbtn{font-size:13.5px;padding:6px 0}
+.fn-c .dots{justify-content:center;margin:12px 0 4px;flex-wrap:wrap}
+.fn-c .dots i{width:7px;height:7px}.fn-c .dots i.on{width:18px}
+.fn-c .row2{display:flex;gap:10px;margin-top:6px}
+.fn-c .row2 .btn{flex:1}
+@media (min-width:700px){.fn-c{padding:30px 30px 22px}}
 </style>
 </head>
 <body>
@@ -2126,7 +2169,7 @@ button.more{display:block;width:100%;text-align:center}
 <div class="toast" id="toast"></div>
 
 <script>
-const NEU_LOG=[{"v": "1.26", "d": "04.12.2026", "items": ["Rezept: „Passt zu“ und warm/kalt zeigen beim erneuten Öffnen deine gespeicherte Auswahl (vorher wieder den Vorschlag der App)", "„egal“ bei warm/kalt bleibt jetzt auch „egal“"]}, {"v": "1.25", "d": "04.12.2026", "items": ["Findet die KI unsichere Werte nicht, fragt sie nicht jedes Mal neu: Die Einträge stehen im ✨ unter „Nicht gefunden“ – selbst nachtragen (jetzt mit Salz, Süßstoff, Laktose, Koffein) oder ignorieren", "Einstellungen → Heute: „Was muss eingetragen sein?“ – du legst fest, welche Zusatzwerte fehlen dürfen, ohne dass ein Eintrag „unvollständig“ ist", "Rezepte: „Passt zu“ Frühstück, Mittag, Abend, Snack und warm/kalt im Rezept einstellen; Filter dafür in Rezepte und beim Einplanen. Der Wochenplaner hält sich daran", "Eintrag antippen zeigt die Quelle (Gemini oder Claude)", "Wischen in „Passt noch“ und anderen Leisten wechselt nicht mehr den Reiter"]}, {"v": "1.24", "d": "03.12.2026", "items": ["„Makros genau prüfen“ und KI-Eintragen: Lebensmittel aus der eigenen Liste, bei denen KH oder Fett fehlen, nimmt die KI nicht mehr als Vorlage – sie schlägt die Werte selbst nach", "Passt eine Zutat nach dem Prüfen immer noch nicht, bleibt sie rot und die Meldung sagt es"]}, {"v": "1.23", "d": "03.12.2026", "items": ["Ist Gemini ausgelastet (503, „high demand“, Zeitlimit), kommt statt der roten Meldung ein Fenster: „Mit Claude machen“ oder später nochmal. Die Aufgabe (Eintrag, Rezept, Makros prüfen, Nachpflegen) wartet so lange unter „Wartet auf KI“", "Claude wird angeboten, sobald er eingerichtet ist – auch ohne „Claude als Ausweich“"]}, {"v": "1.22", "d": "03.12.2026", "items": ["Rezept bearbeiten: neuer Knopf „✨ Makros genau prüfen“ – die KI schlägt jede Zutat mit ihrer Menge neu nach, Korrekturen sind grün markiert", "Zutaten, bei denen kcal und Eiweiß/KH/Fett nicht zusammenpassen (z. B. Öl ohne Fett), sind rot markiert und werden beim Speichern von der KI mitgeprüft. Auf der Rezeptkarte steht dann „⚠ Makros prüfen“", "Neue Rezepte: nur Zutat und Menge eintragen, Werte leer lassen – die KI rechnet kcal, Eiweiß, KH und Fett aus", "Einträge aus eigenen Rezepten gelten nicht mehr als „unvollständig“ (Rezepte haben keinen Zucker usw.)", "„Mit KI eintragen“: hängt Gemini, steht nach 20 s „Gemini braucht gerade länger …“; klappt es nicht, kannst du es an Claude geben oder unter „Wartet auf KI“ ablegen – nichts geht verloren", "Script 1.13: Gemini-Versuche brechen rechtzeitig ab, statt die App warten zu lassen"]}, {"v": "1.21", "d": "03.12.2026", "items": ["KH- und Fett-Ringe verschwinden nicht mehr, wenn ein neues Ziel ohne KH/Fett gespeichert wurde – es gelten die letzten bekannten Werte weiter", "Ringfarben: kcal grüner und heller, Fett etwas dunkler – gleiche Farben in den Balken darunter"]}, {"v": "1.20", "d": "03.12.2026", "items": ["Gesamtdurchsicht auf Handy, iPhone, Tablet und PC – kleine Fehler und Unschönheiten behoben", "„Wartet auf KI“: Aufträge (Rezept anlegen, Bild suchen …) öffnen ein eigenes kleines Fenster – nur Text ändern oder löschen, ohne Menge, Mahlzeit und Uhrzeit", "Wochenrückblick: Gewicht nur noch als Veränderung (wie im Monatsrückblick und beim Teilen), nie das Körpergewicht", "Verlauf: erst die letzten 60 Tage, darunter „Weitere Tage zeigen“ – lädt mit vielen Daten schneller", "Tagebuch: „Weitere … laden“ steht wieder sauber in einer Zeile. Einstellungen → Vorlieben: normales Eingabefeld", "iPhone: kein Hineinzoomen mehr beim Antippen von Feldern, Datumsfelder wie die anderen Felder, Hinweise für Safari statt Chrome (Kamera, Person verbinden)", "Tablet: Reiterleiste nutzt die ganze Breite, keine Tastatur-Hinweise ohne Tastatur", "PC: Pfeiltasten blättern auch in die nächsten Tage, die Einführung erklärt Maus und Tasten", "Kleine Textknöpfe wie „Zurück“ lassen sich leichter treffen. Favoriten schließen auch mit der Zurück-Taste", "Schnellerer Start bei schlechtem Netz (Schriften laden nebenher)"]}, {"v": "1.19", "d": "03.12.2026", "items": ["Heute: nach vorne blättern (bis 7 Tage) und schon eintragen, was du morgen isst. Das steht blass da und zählt erst ab dem Tag – nicht in Serien und Rückblicken", "Im kcal-Ring stecken jetzt drei dünne Ringe für Eiweiß, Kohlenhydrate und Fett. Über dem Ziel läuft ein Ring weiter: Makros etwas dunkler, kcal erst leicht rot, je weiter drüber, desto kräftiger", "Die Kästchen unter dem Ring sind flacher und zeigen alle einen Balken mit Spur bis zum Ziel. Antippen (auch Zucker, Koffein & Co. unter „Mehr Werte“) zeigt, welche Lebensmittel wie viel davon hatten", "Unter jeder Mahlzeit stehen die 2 Sachen, die du um diese Uhrzeit sonst einträgst (Wochentag und Wochenende getrennt). Ein Tipp trägt ein. Abschaltbar unter Einstellungen → Heute, dort auch Getränke-Karte und Wasser-Zeile", "Versteckt: im Plus-Fenster die Symbolreihe (Mikro, ✨, Kamera, Barcode) nach links wischen → Schnell hinzufügen, nur kcal und auf Wunsch Eiweiß, KH, Fett. Die zwei kleinen Punkte darunter zeigen, dass es da weitergeht", "Lange auf das große Plus drücken: deine Favoriten um diese Uhrzeit (Top 10, auch ganze Mahlzeiten). Antippen trägt ein, › passt die Menge an", "Lebensmittel eintragen (auch nach dem Scannen): alles auf einen Blick – Menge mit − und +, Mahlzeiten in einer Zeile, „Eintragen“ bleibt unten stehen, der Stift zum Ändern der Werte ist größer und weiter weg vom ✕", "Training: lange auf eine Übung drücken → in einen anderen Plan verschieben oder kopieren", "Ist Gemini ausgelastet und Claude als Ausweich eingerichtet, sagt die App das jetzt und gibt es mit einem Tipp an Claude weiter", "„Das ist neu“ zeigt unten auch die früheren Änderungen"]}, {"v": "1.18", "d": "02.12.2026", "items": ["Rezept aus einem Link: bei „Neues Rezept → ✨ Rezept einfach hinschreiben“ einfach den Link einfügen (Chefkoch, Blogs, YouTube, TikTok). Zutaten, Schritte und Zeit kommen von der Seite, die Nährwerte rechnet die KI", "Android: im Browser, in TikTok oder YouTube auf „Teilen“ → Tagebuch – das Rezept wird direkt geholt (eventuell App einmal neu installieren, damit sie im Teilen-Menü erscheint)", "Instagram gibt den Text ohne Anmeldung leider nicht heraus: dann Screenshots von den Zutaten machen und als Foto geben", "Reste vom Vorkochen: im Kochplan „Ganzes Rezept kochen“ oder „+1 Portion für später“, die App zeigt, was übrig ist, und plant es mit einem Tipp auf eine freie Mahlzeit ein (kauft nichts doppelt)", "Heute zeigt „Im Kühlschrank“, der Wochenplan die Reste oben", "Vorwoche übernehmen: „Kochen am“ wandert jetzt mit in die neue Woche", "Braucht das neue Script 1.12"]}, {"v": "1.17", "d": "02.12.2026", "items": ["Tagebuch: sortiert nach Datum und Uhrzeit. Nachträge landen beim richtigen Tag, kein Tag steht mehr doppelt", "Mehrere Geräte: Der Wochenplan speichert nur noch die geänderten Tage. Ein Handy mit altem Stand überschreibt nicht mehr, was am PC an anderen Tagen geplant wurde", "Ist das Sheet kurz belegt, wird der Eintrag gleich nochmal geschickt statt verworfen", "Selbst eintragen: auf Wunsch gleich in deine Lebensmittel übernehmen („1 Riegel (45 g)“ wird zur Portion)", "Nährwerte ändern speichert nur, wenn du wirklich etwas geändert hast", "Kleine Knöpfe (Kochen, Einplanen, „!“, Serien) lassen sich leichter treffen; unten verdeckt der Plus-Knopf nichts mehr", "PC: Wochenplan-Kopf kompakter, Tooltips für die Knöpfe oben; Rezept-Editor mit breiterer Mengen-Spalte", "Braucht das neue Script 1.11"]}, {"v": "1.16", "d": "02.12.2026", "items": ["Falsche Werte aus dem Netz? Beim Lebensmittel auf ✏️ tippen und die Werte pro 100 g von der Packung eintragen. Wird fürs nächste Mal gespeichert", "Schon eingetragen? Eintrag antippen → Ändern → „✏️ Nährwerte ändern“; auf Wunsch wird das Lebensmittel gleich mit korrigiert", "Braucht das neue Script 1.10"]}, {"v": "1.15", "d": "02.12.2026", "items": ["Wochen- und Monatsrückblick: wie viel du seit deinem Höchststand runter hast (und seit Beginn), im Rückblick und beim Teilen – ohne dein Gewicht selbst"]}, {"v": "1.14", "d": "02.12.2026", "items": ["Einkaufsliste: Basics, die du immer daheim hast (Salz, Pfeffer, Öl …), stehen nicht mehr drauf. Mit 🏠 bei einer Zutat dazunehmen oder unten selbst eintragen", "Einkaufsliste: zeigt, welche geplanten Rezepte nicht drauf sind und warum; „Ganze Woche“ nimmt auch schon vergangene Tage mit", "Rezept bearbeiten: Menge ändern rechnet die Nährwerte automatisch mit (20 g → 30 g)", "Rezept bearbeiten: Zutat umbenannt → Werte aus der Datenbank (Reis, Nudeln & Co. roh gewogen), sonst rechnet die KI", "Rezept bearbeiten: Zutaten am Griff ⠿ verschieben", "Woche planen: Kochzeit pro Tag egal (Standard), kurz, mittel oder lang", "Woche planen: nur Rezepte ab z. B. 4 Sternen (Mehr Optionen)", "Woche planen: neue Rezepte sucht die KI jetzt auch im Web", "Woche planen: kompaktere Auswahl, Knöpfe unter „Mehr Optionen“ funktionieren wieder", "Rezeptfilter gelten überall gleich und bleiben gespeichert, bis du sie zurücksetzt", "„Öffentl. Kochbuch“ mit kleineren Knöpfen in einer Zeile"]}, {"v": "1.13", "d": "02.12.2026", "items": ["Woche planen: Kästchen antippen = planen → warm → kalt → leer, lange drücken = selbst etwas fest einplanen (📌), z. B. einen bestimmten Snack oder „Essen gehen“", "Woche planen: pro Tag „Kochen“ kurz (bis 20 min), mittel (bis 35 min) oder lang", "Woche planen: nur an bestimmten Tagen kochen, dazwischen gibt es Vorgekochtes", "Woche planen: „Rest ergänzen“ füllt nur die Lücken, wenn du schon etwas von Hand geplant hast", "Woche planen: in der Vorschau „Selbst auswählen …“ (Rezept, Vorlage oder Lebensmittel) und „Nichts (leer)“", "Woche planen: Frühstücke und Snacks ohne Rezept (z. B. Skyr mit Früchten, Shake, Proteinriegel), die du schon öfter gegessen hast, und deine Vorlagen", "Woche planen: Wünsche frei eintippen („nur 1x Hähnchen, kein Fisch“)", "Woche planen: neue Rezepte aus dem Öffentlichen Kochbuch und „✨ Neue Rezepte vorschlagen“ (Gemini, sonst Auftrag an Claude); nach dem Ausprobieren: behalten oder löschen", "Vorlieben in den Einstellungen: ♥ esse ich gern, ✕ esse ich nicht (steht auch für Claude und Gemini in der Tabelle)", "Barcode geht jetzt auch am iPhone und am PC, dazu „Strichcode fotografieren“ ohne KI", "„Das ist neu“ bei neuen Versionen"]}, {"v": "1.12", "d": "02.12.2026", "items": ["✨ Woche planen aus deinen Rezepten, mit Wischen für andere Rezepte", "🍳 Kochplan: was an welchem Tag gekocht wird, Vorkochen für spätere Tage", "Kochmodus: Rezept im Vollbild Schritt für Schritt", "Rezepte nach Portionen filtern", "Rückmeldungen sind beim „!“ zu sehen, Bilder im Öffentlichen Kochbuch"]}, {"v": "1.11", "d": "01.12.2026", "items": ["Einstellungen gelten auf allen Geräten, mit Sicherung zum Zurückholen", "Verlauf: Ø für 7, 30 oder 90 Tage", "Gewicht: erwartete Linie aus deinem Essen"]}];
+const NEU_LOG=[{"v": "1.28", "d": "04.12.2026", "items": ["Final Release 🎉: beim ersten Öffnen eine Tour durch alles, was die App kann, auch durch das, was in den Einstellungen versteckt ist. Später wieder aufrufbar unter Einstellungen → „Was kann die App?“"]}, {"v": "1.27", "d": "04.12.2026", "items": ["Kochzeit in fünf Stufen (sehr kurz bis sehr lang). Unter Einstellungen → Kochzeit legst du selbst fest, bis wie viele Minuten was gilt", "Im Rezept: „Kochzeit“ und „Gegessen“ (warm/kalt) als Knopf zum Durchtippen. Ohne Angabe steht die Schätzung der App dabei", "Wochenplaner: Spalte „Kochen“ mit den fünf Stufen; einstellbar, ob „höchstens“ (Standard) oder „ungefähr“ so lange", "Rezepte filtern nach Kochzeit"]}, {"v": "1.26", "d": "04.12.2026", "items": ["Rezept: „Passt zu“ und warm/kalt zeigen beim erneuten Öffnen deine gespeicherte Auswahl (vorher wieder den Vorschlag der App)", "„egal“ bei warm/kalt bleibt jetzt auch „egal“"]}, {"v": "1.25", "d": "04.12.2026", "items": ["Findet die KI unsichere Werte nicht, fragt sie nicht jedes Mal neu: Die Einträge stehen im ✨ unter „Nicht gefunden“ – selbst nachtragen (jetzt mit Salz, Süßstoff, Laktose, Koffein) oder ignorieren", "Einstellungen → Heute: „Was muss eingetragen sein?“ – du legst fest, welche Zusatzwerte fehlen dürfen, ohne dass ein Eintrag „unvollständig“ ist", "Rezepte: „Passt zu“ Frühstück, Mittag, Abend, Snack und warm/kalt im Rezept einstellen; Filter dafür in Rezepte und beim Einplanen. Der Wochenplaner hält sich daran", "Eintrag antippen zeigt die Quelle (Gemini oder Claude)", "Wischen in „Passt noch“ und anderen Leisten wechselt nicht mehr den Reiter"]}, {"v": "1.24", "d": "03.12.2026", "items": ["„Makros genau prüfen“ und KI-Eintragen: Lebensmittel aus der eigenen Liste, bei denen KH oder Fett fehlen, nimmt die KI nicht mehr als Vorlage – sie schlägt die Werte selbst nach", "Passt eine Zutat nach dem Prüfen immer noch nicht, bleibt sie rot und die Meldung sagt es"]}, {"v": "1.23", "d": "03.12.2026", "items": ["Ist Gemini ausgelastet (503, „high demand“, Zeitlimit), kommt statt der roten Meldung ein Fenster: „Mit Claude machen“ oder später nochmal. Die Aufgabe (Eintrag, Rezept, Makros prüfen, Nachpflegen) wartet so lange unter „Wartet auf KI“", "Claude wird angeboten, sobald er eingerichtet ist – auch ohne „Claude als Ausweich“"]}, {"v": "1.22", "d": "03.12.2026", "items": ["Rezept bearbeiten: neuer Knopf „✨ Makros genau prüfen“ – die KI schlägt jede Zutat mit ihrer Menge neu nach, Korrekturen sind grün markiert", "Zutaten, bei denen kcal und Eiweiß/KH/Fett nicht zusammenpassen (z. B. Öl ohne Fett), sind rot markiert und werden beim Speichern von der KI mitgeprüft. Auf der Rezeptkarte steht dann „⚠ Makros prüfen“", "Neue Rezepte: nur Zutat und Menge eintragen, Werte leer lassen – die KI rechnet kcal, Eiweiß, KH und Fett aus", "Einträge aus eigenen Rezepten gelten nicht mehr als „unvollständig“ (Rezepte haben keinen Zucker usw.)", "„Mit KI eintragen“: hängt Gemini, steht nach 20 s „Gemini braucht gerade länger …“; klappt es nicht, kannst du es an Claude geben oder unter „Wartet auf KI“ ablegen – nichts geht verloren", "Script 1.13: Gemini-Versuche brechen rechtzeitig ab, statt die App warten zu lassen"]}, {"v": "1.21", "d": "03.12.2026", "items": ["KH- und Fett-Ringe verschwinden nicht mehr, wenn ein neues Ziel ohne KH/Fett gespeichert wurde – es gelten die letzten bekannten Werte weiter", "Ringfarben: kcal grüner und heller, Fett etwas dunkler – gleiche Farben in den Balken darunter"]}, {"v": "1.20", "d": "03.12.2026", "items": ["Gesamtdurchsicht auf Handy, iPhone, Tablet und PC – kleine Fehler und Unschönheiten behoben", "„Wartet auf KI“: Aufträge (Rezept anlegen, Bild suchen …) öffnen ein eigenes kleines Fenster – nur Text ändern oder löschen, ohne Menge, Mahlzeit und Uhrzeit", "Wochenrückblick: Gewicht nur noch als Veränderung (wie im Monatsrückblick und beim Teilen), nie das Körpergewicht", "Verlauf: erst die letzten 60 Tage, darunter „Weitere Tage zeigen“ – lädt mit vielen Daten schneller", "Tagebuch: „Weitere … laden“ steht wieder sauber in einer Zeile. Einstellungen → Vorlieben: normales Eingabefeld", "iPhone: kein Hineinzoomen mehr beim Antippen von Feldern, Datumsfelder wie die anderen Felder, Hinweise für Safari statt Chrome (Kamera, Person verbinden)", "Tablet: Reiterleiste nutzt die ganze Breite, keine Tastatur-Hinweise ohne Tastatur", "PC: Pfeiltasten blättern auch in die nächsten Tage, die Einführung erklärt Maus und Tasten", "Kleine Textknöpfe wie „Zurück“ lassen sich leichter treffen. Favoriten schließen auch mit der Zurück-Taste", "Schnellerer Start bei schlechtem Netz (Schriften laden nebenher)"]}, {"v": "1.19", "d": "03.12.2026", "items": ["Heute: nach vorne blättern (bis 7 Tage) und schon eintragen, was du morgen isst. Das steht blass da und zählt erst ab dem Tag – nicht in Serien und Rückblicken", "Im kcal-Ring stecken jetzt drei dünne Ringe für Eiweiß, Kohlenhydrate und Fett. Über dem Ziel läuft ein Ring weiter: Makros etwas dunkler, kcal erst leicht rot, je weiter drüber, desto kräftiger", "Die Kästchen unter dem Ring sind flacher und zeigen alle einen Balken mit Spur bis zum Ziel. Antippen (auch Zucker, Koffein & Co. unter „Mehr Werte“) zeigt, welche Lebensmittel wie viel davon hatten", "Unter jeder Mahlzeit stehen die 2 Sachen, die du um diese Uhrzeit sonst einträgst (Wochentag und Wochenende getrennt). Ein Tipp trägt ein. Abschaltbar unter Einstellungen → Heute, dort auch Getränke-Karte und Wasser-Zeile", "Versteckt: im Plus-Fenster die Symbolreihe (Mikro, ✨, Kamera, Barcode) nach links wischen → Schnell hinzufügen, nur kcal und auf Wunsch Eiweiß, KH, Fett. Die zwei kleinen Punkte darunter zeigen, dass es da weitergeht", "Lange auf das große Plus drücken: deine Favoriten um diese Uhrzeit (Top 10, auch ganze Mahlzeiten). Antippen trägt ein, › passt die Menge an", "Lebensmittel eintragen (auch nach dem Scannen): alles auf einen Blick – Menge mit − und +, Mahlzeiten in einer Zeile, „Eintragen“ bleibt unten stehen, der Stift zum Ändern der Werte ist größer und weiter weg vom ✕", "Training: lange auf eine Übung drücken → in einen anderen Plan verschieben oder kopieren", "Ist Gemini ausgelastet und Claude als Ausweich eingerichtet, sagt die App das jetzt und gibt es mit einem Tipp an Claude weiter", "„Das ist neu“ zeigt unten auch die früheren Änderungen"]}, {"v": "1.18", "d": "02.12.2026", "items": ["Rezept aus einem Link: bei „Neues Rezept → ✨ Rezept einfach hinschreiben“ einfach den Link einfügen (Chefkoch, Blogs, YouTube, TikTok). Zutaten, Schritte und Zeit kommen von der Seite, die Nährwerte rechnet die KI", "Android: im Browser, in TikTok oder YouTube auf „Teilen“ → Tagebuch – das Rezept wird direkt geholt (eventuell App einmal neu installieren, damit sie im Teilen-Menü erscheint)", "Instagram gibt den Text ohne Anmeldung leider nicht heraus: dann Screenshots von den Zutaten machen und als Foto geben", "Reste vom Vorkochen: im Kochplan „Ganzes Rezept kochen“ oder „+1 Portion für später“, die App zeigt, was übrig ist, und plant es mit einem Tipp auf eine freie Mahlzeit ein (kauft nichts doppelt)", "Heute zeigt „Im Kühlschrank“, der Wochenplan die Reste oben", "Vorwoche übernehmen: „Kochen am“ wandert jetzt mit in die neue Woche", "Braucht das neue Script 1.12"]}, {"v": "1.17", "d": "02.12.2026", "items": ["Tagebuch: sortiert nach Datum und Uhrzeit. Nachträge landen beim richtigen Tag, kein Tag steht mehr doppelt", "Mehrere Geräte: Der Wochenplan speichert nur noch die geänderten Tage. Ein Handy mit altem Stand überschreibt nicht mehr, was am PC an anderen Tagen geplant wurde", "Ist das Sheet kurz belegt, wird der Eintrag gleich nochmal geschickt statt verworfen", "Selbst eintragen: auf Wunsch gleich in deine Lebensmittel übernehmen („1 Riegel (45 g)“ wird zur Portion)", "Nährwerte ändern speichert nur, wenn du wirklich etwas geändert hast", "Kleine Knöpfe (Kochen, Einplanen, „!“, Serien) lassen sich leichter treffen; unten verdeckt der Plus-Knopf nichts mehr", "PC: Wochenplan-Kopf kompakter, Tooltips für die Knöpfe oben; Rezept-Editor mit breiterer Mengen-Spalte", "Braucht das neue Script 1.11"]}, {"v": "1.16", "d": "02.12.2026", "items": ["Falsche Werte aus dem Netz? Beim Lebensmittel auf ✏️ tippen und die Werte pro 100 g von der Packung eintragen. Wird fürs nächste Mal gespeichert", "Schon eingetragen? Eintrag antippen → Ändern → „✏️ Nährwerte ändern“; auf Wunsch wird das Lebensmittel gleich mit korrigiert", "Braucht das neue Script 1.10"]}, {"v": "1.15", "d": "02.12.2026", "items": ["Wochen- und Monatsrückblick: wie viel du seit deinem Höchststand runter hast (und seit Beginn), im Rückblick und beim Teilen – ohne dein Gewicht selbst"]}, {"v": "1.14", "d": "02.12.2026", "items": ["Einkaufsliste: Basics, die du immer daheim hast (Salz, Pfeffer, Öl …), stehen nicht mehr drauf. Mit 🏠 bei einer Zutat dazunehmen oder unten selbst eintragen", "Einkaufsliste: zeigt, welche geplanten Rezepte nicht drauf sind und warum; „Ganze Woche“ nimmt auch schon vergangene Tage mit", "Rezept bearbeiten: Menge ändern rechnet die Nährwerte automatisch mit (20 g → 30 g)", "Rezept bearbeiten: Zutat umbenannt → Werte aus der Datenbank (Reis, Nudeln & Co. roh gewogen), sonst rechnet die KI", "Rezept bearbeiten: Zutaten am Griff ⠿ verschieben", "Woche planen: Kochzeit pro Tag egal (Standard), kurz, mittel oder lang", "Woche planen: nur Rezepte ab z. B. 4 Sternen (Mehr Optionen)", "Woche planen: neue Rezepte sucht die KI jetzt auch im Web", "Woche planen: kompaktere Auswahl, Knöpfe unter „Mehr Optionen“ funktionieren wieder", "Rezeptfilter gelten überall gleich und bleiben gespeichert, bis du sie zurücksetzt", "„Öffentl. Kochbuch“ mit kleineren Knöpfen in einer Zeile"]}, {"v": "1.13", "d": "02.12.2026", "items": ["Woche planen: Kästchen antippen = planen → warm → kalt → leer, lange drücken = selbst etwas fest einplanen (📌), z. B. einen bestimmten Snack oder „Essen gehen“", "Woche planen: pro Tag „Kochen“ kurz (bis 20 min), mittel (bis 35 min) oder lang", "Woche planen: nur an bestimmten Tagen kochen, dazwischen gibt es Vorgekochtes", "Woche planen: „Rest ergänzen“ füllt nur die Lücken, wenn du schon etwas von Hand geplant hast", "Woche planen: in der Vorschau „Selbst auswählen …“ (Rezept, Vorlage oder Lebensmittel) und „Nichts (leer)“", "Woche planen: Frühstücke und Snacks ohne Rezept (z. B. Skyr mit Früchten, Shake, Proteinriegel), die du schon öfter gegessen hast, und deine Vorlagen", "Woche planen: Wünsche frei eintippen („nur 1x Hähnchen, kein Fisch“)", "Woche planen: neue Rezepte aus dem Öffentlichen Kochbuch und „✨ Neue Rezepte vorschlagen“ (Gemini, sonst Auftrag an Claude); nach dem Ausprobieren: behalten oder löschen", "Vorlieben in den Einstellungen: ♥ esse ich gern, ✕ esse ich nicht (steht auch für Claude und Gemini in der Tabelle)", "Barcode geht jetzt auch am iPhone und am PC, dazu „Strichcode fotografieren“ ohne KI", "„Das ist neu“ bei neuen Versionen"]}, {"v": "1.12", "d": "02.12.2026", "items": ["✨ Woche planen aus deinen Rezepten, mit Wischen für andere Rezepte", "🍳 Kochplan: was an welchem Tag gekocht wird, Vorkochen für spätere Tage", "Kochmodus: Rezept im Vollbild Schritt für Schritt", "Rezepte nach Portionen filtern", "Rückmeldungen sind beim „!“ zu sehen, Bilder im Öffentlichen Kochbuch"]}, {"v": "1.11", "d": "01.12.2026", "items": ["Einstellungen gelten auf allen Geräten, mit Sicherung zum Zurückholen", "Verlauf: Ø für 7, 30 oder 90 Tage", "Gewicht: erwartete Linie aus deinem Essen"]}];
 /* ================= Grundlagen ================= */
 const MEALS=['Frühstück','Mittagessen','Abendessen','Snacks / Sonstiges','Getränke'];
 const DRINK_MEAL='Getränke',PLAN_MEALS=MEALS.slice(0,4);   /* 1.4: Getränke = über den Tag getrunken; Wochenplan bleibt bei 4 Mahlzeiten */
@@ -2192,8 +2235,8 @@ function navTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{}
 function topTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{},top=navTopOf(s);return tabOrder(s).filter(key=>tabOn(key,s)&&top.includes(key)).map(key=>ALL_TABS.find(t=>t[0]===key));}
 
 var DEMO_IMG={};
-const APP_VERSION='1.26';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
-const MIN_SCRIPT=51;   /* so neu muss Code.gs mindestens sein */
+const APP_VERSION='1.28';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
+const MIN_SCRIPT=52;   /* so neu muss Code.gs mindestens sein */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf0=new Intl.NumberFormat('de-DE',{maximumFractionDigits:0});
@@ -2674,7 +2717,7 @@ const L={
   logTraining(e){const L2=TRD().log,i=L2.findIndex(r=>r[0]===e.date&&r[1]===e.plan&&r[2]===(e.dev||''));if(i>=0)L2.splice(i,1);
     if(!e.remove){const n=v=>v===''||v===null||v===undefined||isNaN(+v)?null:+v,pd=(e.pads||[]).concat(['','','','','']);L2.push([e.date,e.plan,e.dev||'',n(e.kg),n(e.sets),n(e.reps),pd[0]||'',pd[1]||'',pd[2]||'',n(e.level),n(e.dur),e.note||'',pd[3]||'',pd[4]||'',e.counts===false?0:1]);}return {};},
   deleteTraining(q){const it=q.items?q.items.map(x=>x.plan+'\u0001'+(x.dev||'')):null;const T=TRD();T.log=T.log.filter(r=>!(r[0]===q.date&&(!it||it.includes(r[1]+'\u0001'+r[2]))));return {};},
-  setRecipeTags(name,t){const st=S.data.recipeStats=S.data.recipeStats||{},o=st[name]=Object.assign({n:0},st[name]||{});if(t&&t.meals)o.meals=t.meals.slice();if(t&&t.warm!==undefined)o.warm=t.warm;return {};},
+  setRecipeTags(name,t){const st=S.data.recipeStats=S.data.recipeStats||{},o=st[name]=Object.assign({n:0},st[name]||{});if(t&&t.meals)o.meals=t.meals.slice();if(t&&t.warm!==undefined)o.warm=t.warm;if(t&&t.ck!==undefined){if(+t.ck)o.ck=+t.ck;else delete o.ck;}return {};},
   setRating(name,v){const st=S.data.recipeStats=S.data.recipeStats||{};st[name]=Object.assign({n:0},st[name]||{},{rating:v});return {};},
   deleteRecipe(name){const oi=instrFor(name);S.data.recipes=(S.data.recipes||[]).filter(r=>r.name!==name);S.data.instructions=(S.data.instructions||[]).filter(x=>x!==oi);return {};}
 };
@@ -4123,7 +4166,7 @@ function reSave(){
   const rec={name,portions:P,per:{kcal:Math.round(s('kcal')/P),p:r1(s('p')/P),c:r1(s('c')/P),f:r1(s('f')/P)},items};
   if((R.rating||0)!==(R.old?rRating(R.old):0))rec.rating=R.rating||0;
   /* 1.25: Passt zu / warm-kalt (nur wenn selbst angetippt) */
-  if(R.tagM||R.tagW!==undefined){rec.tags={};if(R.tagM)rec.tags.meals=R.tagM;if(R.tagW!==undefined)rec.tags.warm=R.tagW;}
+  if(R.tagM||R.tagW!==undefined||R.tagCk!==undefined){rec.tags={};if(R.tagM)rec.tags.meals=R.tagM;if(R.tagW!==undefined)rec.tags.warm=R.tagW;if(R.tagCk!==undefined)rec.tags.ck=R.tagCk;}
   const kbEl=$('#reKB');if(kbEl&&kbEl.checked!==R.kb)rec.kochbuch=kbEl.checked;
   const steps=$('#reSteps').value.split('\n').map(x=>x.replace(/^\s*\d+[.)]\s*/,'').trim()).filter(Boolean),notes=$('#reNotes').value.split('\n').map(x=>x.trim()).filter(Boolean);
   const oi=instrFor(R.old||name),ing=oi?oi.ingredients:[];
@@ -4931,7 +4974,7 @@ document.addEventListener('click',ev=>{
 const __openSheet=openSheet;openSheet=function(){incpopClose();return __openSheet.apply(this,arguments);};
 /* ================= Rezepte: Liste/Kacheln, Filter, Sortierung (v21) ================= */
 const FILTER_SVG='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>';
-const RF_DEF={view:'grid',sort:'name',kmin:'',kmax:'',src:'',fit:false,freq:false,star:0,por:'',meal:'',warm:'',open:false};
+const RF_DEF={view:'grid',sort:'name',kmin:'',kmax:'',src:'',fit:false,freq:false,star:0,por:'',meal:'',warm:'',ck:'',open:false};
 /* 1.11: Filter und Sortierung liegen in den Einstellungen (alle Geräte gleich) */
 function rf(){if(!S.rf)S.rf=Object.assign({},RF_DEF,uiPref('rf',{}),{open:false});return S.rf;}
 /* 1.14: Filter gelten überall gleich (Rezepte, Planen, …) und bleiben, bis man sie löscht; Ansicht und Sortierung je Liste */
@@ -4941,7 +4984,7 @@ function rfSave(sc){if(sc){const a=sc==='p'?prf():rf(),b=sc==='p'?rf():prf();Obj
 /* v33: eigene Filter fürs Planen-Fenster (sc='p'), gleiche Bedienung wie in Rezepte (sc='r') */
 function prf(){if(!S.prf){S.prf=Object.assign({},RF_DEF,{sort:'geplant'},uiPref('prf',{}),{open:false});const r=rf();Object.keys(RF_CLEAR).forEach(k=>{S.prf[k]=r[k];});}return S.prf;}
 const rfS=sc=>sc==='p'?prf():rf();
-const RF_CLEAR={kmin:'',kmax:'',src:'',fit:false,freq:false,star:0,por:'',meal:'',warm:''};
+const RF_CLEAR={kmin:'',kmax:'',src:'',fit:false,freq:false,star:0,por:'',meal:'',warm:'',ck:''};
 /* 1.12: Filter nach Anzahl Portionen des Rezepts */
 const RF_POR=[['1','1'],['2','2'],['3-4','3–4'],['5+','5 und mehr']];
 const porOk=(r,v)=>{if(!v)return true;const n=+r.portions||1;return v==='1'?n<=1:v==='2'?n>1&&n<=2:v==='3-4'?n>2&&n<=4:n>4;};
@@ -4990,7 +5033,7 @@ function recipeList(sc){
 }
 const rSinceKey=r=>{const st=rStat(r);return st.created||st.first||'';};
 const RSORTS=[['name','Name A–Z'],['sterne','Beste zuerst'],['neu','Neueste zuerst'],['oft','Am häufigsten gegessen'],['zuletzt','Zuletzt gegessen'],['kauf','Kalorien aufsteigend'],['kab','Kalorien absteigend'],['eiw','Meiste Eiweiß pro Portion'],['dichte','Eiweiß pro kcal']];
-function rfCount(sc){const F=rfS(sc);return (F.kmin!==''||F.kmax!==''?1:0)+(F.src?1:0)+(F.fit?1:0)+(F.freq?1:0)+(F.star?1:0)+(F.por?1:0)+(F.meal?1:0)+(F.warm?1:0);}
+function rfCount(sc){const F=rfS(sc);return (F.kmin!==''||F.kmax!==''?1:0)+(F.src?1:0)+(F.fit?1:0)+(F.freq?1:0)+(F.star?1:0)+(F.por?1:0)+(F.meal?1:0)+(F.warm?1:0)+(F.ck?1:0);}
 function recipeBar(sc){
   sc=sc||'r';const F=rfS(sc),n=rfCount(sc),srt=sc==='p'?[['geplant','Am häufigsten geplant']].concat(RSORTS):RSORTS,srcs=[...new Set((S.data.recipes||[]).map(protSrc))].sort((a,b)=>a==='Sonstiges'?1:b==='Sonstiges'?-1:a.localeCompare(b,'de'));
   const kc=[['','400','bis 400'],['400','600','400–600'],['600','800','600–800'],['800','','über 800']];
@@ -5037,6 +5080,7 @@ document.addEventListener('click',ev=>{
   if(a==='rfStar'){F.star=F.star===+el.dataset.v?0:+el.dataset.v;rfSave(sc);refreshRecipes();return;}
   if(a==='rfPor'){F.por=F.por===el.dataset.v?'':el.dataset.v;rfSave(sc);refreshRecipes();return;}
   if(a==='rfMeal'){F.meal=F.meal===el.dataset.v?'':el.dataset.v;rfSave(sc);refreshRecipes();return;}
+  if(a==='rfCk'){F.ck=+F.ck===+el.dataset.v?'':+el.dataset.v;rfSave(sc);refreshRecipes();return;}
   if(a==='rfWarm'){F.warm=F.warm===el.dataset.v?'':el.dataset.v;rfSave(sc);refreshRecipes();return;}
   if(a==='rfSrc'){F.src=F.src===el.dataset.s?'':el.dataset.s;rfSave(sc);refreshRecipes();return;}
   if(a==='rfReset'){Object.assign(F,RF_CLEAR);rfSave(sc);refreshRecipes();toast('Filter gelöscht.');return;}
@@ -7839,7 +7883,7 @@ function wrAuto(){
   const mon=monday(today()),last=addDays(mon,-7);let seen=null;try{seen=localStorage.getItem('et-wr');}catch(e){}
   if(seen===mon||S.data.settings.wrSeen===mon){S.wrDone=true;return;}
   const x=wrData(last);if(x.used.length<2){S.wrDone=true;return;}
-  if($('#sheet.on')||$('#incpop')||$('#intro')||$('#wrpop'))return;   /* später nochmal beim nächsten Zeichnen */
+  if($('#sheet.on')||$('#incpop')||$('#intro')||$('#final')||$('#wrpop'))return;   /* später nochmal beim nächsten Zeichnen */
   S.wrDone=true;
   const el=document.createElement('div');el.id='wrpop';el.className='incpop wrpop';el.setAttribute('role','dialog');
   el.innerHTML=`<div class="incpop-i">${ICON.woche||ICON.check}</div><div class="incpop-t"><b>Wochenrückblick KW ${isoWeek(last)} ansehen?</b><span>${x.inK} von ${x.used.length} Tagen im kcal-Ziel · Ø ${k(x.avgK)} kcal</span></div>
@@ -8155,7 +8199,7 @@ function mrAuto(){
   const cur=ymOf(today()),last=prevYm(cur);let seen=null;try{seen=localStorage.getItem('et-mr');}catch(e){}
   if(seen===cur||S.data.settings.mrSeen===cur){S.mrDone=true;return false;}
   const x=mrData(last);if(x.used.length<7){S.mrDone=true;return false;}
-  if($('#sheet.on')||$('#incpop')||$('#intro')||$('#wrpop')||$('#mrpop'))return true;
+  if($('#sheet.on')||$('#incpop')||$('#intro')||$('#final')||$('#wrpop')||$('#mrpop'))return true;
   S.mrShown=true;
   const el=document.createElement('div');el.id='mrpop';el.className='incpop wrpop';el.setAttribute('role','dialog');
   el.innerHTML=`<div class="incpop-i">${ICON.monat||ICON.woche||ICON.check}</div><div class="incpop-t"><b>Monatsrückblick ${MONTHS[+last.slice(5,7)-1]} ansehen?</b><span>${x.inK} von ${x.used.length} Tagen im kcal-Ziel · Ø ${k(x.avgK)} kcal</span></div>
@@ -8216,7 +8260,10 @@ function uiApply(fromCache){
   if(S.prf){const o=S.prf.open;S.prf=Object.assign({},RF_DEF,{sort:'geplant'},uiPref('prf',{}),{open:o});}
   if(S.calc&&typeof calcIn==='function'){const kg=S.calc.kg;S.calc=null;calcIn();if(kg)S.calc.kg=kg;}
   if(!fromCache)uiMigrate();
-  if(!S.introChk&&(!fromCache||uiPref('intro'))){S.introChk=true;if(!uiPref('intro')&&!window.PREVIEW)setTimeout(()=>{if(!uiPref('intro')&&!$('#intro'))introStep(0);},900);}
+  /* 1.28: Final-Release-Tour ersetzt beim ersten Mal die kurze Einführung */
+  const finWill=typeof finalSeen==='function'&&!finalSeen()&&!window.PREVIEW&&!(DEMO&&!window.FINAL_TEST);
+  if(!fromCache&&finWill){S.introChk=true;finalAuto();}
+  if(!S.introChk&&(!fromCache||uiPref('intro'))){S.introChk=true;if(!uiPref('intro')&&!window.PREVIEW&&!finWill)setTimeout(()=>{if(!uiPref('intro')&&!$('#intro'))introStep(0);},900);}
 }
 
 /* ---------- Sicherung der Einstellungen (Script 1.6) ---------- */
@@ -8306,7 +8353,7 @@ document.addEventListener('click',ev=>{const el=ev.target.closest('[data-act=neu
 /* nach einem Update einmal kurz zeigen, was neu ist */
 function neuAfterUpdate(){
   try{const seen=localStorage.getItem('et-ver');localStorage.setItem('et-ver',APP_VERSION);
-    if(seen&&verGt(APP_VERSION,seen)&&!window.PREVIEW&&!window.DEMO)setTimeout(()=>toast('Neu in Version '+APP_VERSION+'.',false,{label:'Ansehen',fn:()=>neuShow(NEU_LOG.filter(e=>verGt(e.v,seen)),null)}),2500);}catch(e){}
+    if(seen&&verGt(APP_VERSION,seen)&&!window.PREVIEW&&!window.DEMO&&!(typeof finalSeen==='function'&&!finalSeen()))setTimeout(()=>toast('Neu in Version '+APP_VERSION+'.',false,{label:'Ansehen',fn:()=>neuShow(NEU_LOG.filter(e=>verGt(e.v,seen)),null)}),2500);}catch(e){}
 }
 /* ================= 1.12/1.13: Woche planen und Kochplan =================
    Die App plant selbst (rechnet genau, sofort, offline). Immer Montag bis Sonntag, immer 1 Portion je Mahlzeit.
@@ -8319,8 +8366,7 @@ function neuAfterUpdate(){
 const WP_M=['Frühstück','Mittagessen','Abendessen','Snacks / Sonstiges'],WP_ML={'Frühstück':'Früh','Mittagessen':'Mittag','Abendessen':'Abend','Snacks / Sonstiges':'Snack'};
 const WP_DEF_X={minStar:0,unrated:true};
 const WP_DEF={sel:{0:[0,1,2],1:[0,1,2],2:[0,1,2],3:[0,1,2],4:[0,1,2],5:[0,1,2],6:[0,1,2]},warm:['','','w',''],time:{},left:500,prep:false,keep:true,week:false,avoidEst:true,maxRep:2,maxSrc:2,combos:true,foreign:false,cookDays:[]};
-const WP_TIME={'':{t:'egal',max:0},l:{t:'egal',max:0},k:{t:'kurz',max:20},m:{t:'mittel',max:35},g:{t:'lang',max:0,min:36}};
-const wpCfg=()=>{const c=Object.assign({},WP_DEF,WP_DEF_X,uiPref('wp',{}));c.sel=Object.assign({},WP_DEF.sel,c.sel||{});c.time=Object.assign({},c.time||{});c.warm=(c.warm||WP_DEF.warm).slice(0,4);if(!c.cw){c.cw={};for(let i=0;i<7;i++)(c.sel[i]||[]).forEach(j=>{if(c.warm[j])c.cw[i+'-'+j]=c.warm[j];});}else c.cw=Object.assign({},c.cw);c.cookDays=(c.cookDays||[]).slice();c.fixed=[];c.wish='';return c;};
+const wpCfg=()=>{const c=Object.assign({},WP_DEF,WP_DEF_X,uiPref('wp',{}));c.sel=Object.assign({},WP_DEF.sel,c.sel||{});c.time=Object.assign({},c.time||{});Object.keys(c.time).forEach(x=>{const v=c.time[x];c.time[x]=typeof v==='number'?v:({k:2,m:3,g:4})[v]||0;if(!(c.time[x]>=1&&c.time[x]<=5))delete c.time[x];});c.warm=(c.warm||WP_DEF.warm).slice(0,4);if(!c.cw){c.cw={};for(let i=0;i<7;i++)(c.sel[i]||[]).forEach(j=>{if(c.warm[j])c.cw[i+'-'+j]=c.warm[j];});}else c.cw=Object.assign({},c.cw);c.cookDays=(c.cookDays||[]).slice();c.fixed=[];c.wish='';return c;};
 /* --- was die Rezepte dafür wissen müssen --- */
 const WP_BF=/musli|porridge|haferflocken|overnight|oats|pancake|pfannkuchen|waffel|quark|skyr|joghurt|smoothie|brot|brotchen|toast|omelett|ruhrei|fruhstuck|granola|chia|shake/;
 const WP_HOT=/braten|kochen|backen|ofen|pfanne|garen|gart |kocheln|dunsten|erhitzen|grillen|rosten|aufkochen|simmern|airfryer|heissluft|schmoren|mikrowelle|anschwitzen|blanchieren|garzeit|zum kochen|kochend/;
@@ -8400,9 +8446,9 @@ function wpCombos(){
 }
 function wpCatalog(cfg){
   const cat={},P=prefs(),blocked=txt=>P.no.some(x=>wpHas(txt,x)),liked=txt=>P.like.filter(x=>wpHas(txt,x)).length;
-  const add=(key,o)=>{const txt=norm(o.name+' '+(o.items||[]).map(x=>x.name).join(' '));if(blocked(txt))return;o.key=key;o.txt=txt;o.like=liked(txt);cat[key]=o;};
+  const add=(key,o)=>{if(!o.ck)o.ck=ckOf(o.min||0);const txt=norm(o.name+' '+(o.items||[]).map(x=>x.name).join(' '));if(blocked(txt))return;o.key=key;o.txt=txt;o.like=liked(txt);cat[key]=o;};
   (S.data.recipes||[]).forEach(r=>{if(!r.per||!(r.per.kcal>0))return;if(cfg.avoidEst&&wpEst(r))return;
-    add(r.name,{kind:'recipe',name:r.name,per:{kcal:r.per.kcal,p:r.per.p},items:r.items,src:protSrc(r),min:wpMin(r),warm:wpWarm(r),est:wpEst(r),counts:wpMealCounts()[r.name]});});
+    add(r.name,{kind:'recipe',name:r.name,per:{kcal:r.per.kcal,p:r.per.p},items:r.items,src:protSrc(r),min:recCkOwn(r.name)?ckMid(recCkOwn(r.name)):wpMin(r),ck:recCk(r),warm:wpWarm(r),est:wpEst(r),counts:wpMealCounts()[r.name]});});
   if(cfg.combos){
     (S.data.templates||[]).forEach(t=>{const s=i=>t.rows.reduce((a,x)=>a+(+x[i]||0),0),m=(t.rows[0]||[])[2];if(!(s(5)>0))return;
       add('tpl:'+t.name,{kind:'tpl',name:t.name,per:{kcal:s(5),p:s(6)},items:t.rows.map(x=>({name:x[3]})),src:'Sonstiges',min:5,warm:'k',counts:m?{[m]:2}:{}});});
@@ -8428,16 +8474,18 @@ function wpTask(cfg,mon,wish){
     const free=past?[]:want.filter(m=>!cfg.keep||!its.some(x=>x.meal===m));
     const fixed=its.filter(x=>!free.includes(x.meal)),fv=daySum(fixed);
     const fk=fv.kcal+fx.reduce((a,f)=>a+(+f.kcal||0),0),fp=fv.p+fx.reduce((a,f)=>a+(+f.p||0),0);
-    const tm=WP_TIME[cfg.time[i]||'']||WP_TIME[''];
-    days.push({d,i,goal:g.kcalDay||2000,pg:g.proteinDay||0,T:Math.max(300,(g.kcalDay||2000)-(+cfg.left||0)),fixed,fx,fk,fp,past,free,fmin:fx.reduce((a,f)=>a+(+f.min||0),0),lim:tm.max,long:!!tm.min});
+    const tv=cfg.time[i],lv=typeof tv==='string'?({k:2,m:3,g:4})[tv]||0:+tv||0;   /* 1.27: Kochzeit-Stufe 0 (egal) … 5, alte Buchstaben verstanden */
+    days.push({d,i,goal:g.kcalDay||2000,pg:g.proteinDay||0,T:Math.max(300,(g.kcalDay||2000)-(+cfg.left||0)),fixed,fx,fk,fp,past,free,fmin:fx.reduce((a,f)=>a+(+f.min||0),0),lim:ckHi(lv),lv});
     free.forEach(m=>{let ci=i;
       if(cd.length&&(m==='Mittagessen'||m==='Abendessen')){const prev=cd.filter(x=>x<=i);ci=prev.length?prev[prev.length-1]:i;}
       slots.push({i,d,m,left:-1,ci});});
   }
   if(cfg.prep)slots.forEach(s=>{if(s.m!=='Mittagessen'||!s.i)return;const a=slots.findIndex(x=>x.i===s.i-1&&x.m==='Abendessen');if(a>=0)s.left=a;});
   slots.forEach(s=>{if(s.left>=0){s.cands=[];return;}const w=(cfg.cw||{})[s.i+'-'+WP_M.indexOf(s.m)]||'',lim=days[s.ci].lim;s.w=w;
-    let l=Object.values(cat).filter(c=>wpFitsC(c,s.m)&&(!w||c.warm!==(w==='w'?'k':'w'))&&(!lim||c.min<=lim)&&wpStarOk(c,cfg));
-    if(days[s.ci].long&&(s.m==='Mittagessen'||s.m==='Abendessen')){const lg=l.filter(c=>c.min>35);if(lg.length)l=lg;}
+    const lv=days[s.ci].lv,base=Object.values(cat).filter(c=>wpFitsC(c,s.m)&&(!w||c.warm!==(w==='w'?'k':'w'))&&wpStarOk(c,cfg)),ckc=c=>c.ck||ckOf(c.min||0);
+    /* Kochzeit: Vorlagen/„wie schon gegessen“ brauchen keine Kochzeit; „ungefähr“ fällt auf „höchstens“ zurück, wenn nichts passt */
+    const fit=mode=>base.filter(c=>c.kind==='dc'||c.kind==='tpl'||!lv||ckOk(ckc(c),lv,mode));
+    let l=fit();if(!l.length&&ckFit()==='approx')l=fit('max');
     s.cands=l;});
   /* Vorlieben aus dem Tagebuch: Sterne, lange nicht gegessen, letzte Woche schon geplant, ♥, Wünsche */
   const lastW=new Set();for(let i=0;i<7;i++)planOf(addDays(mon,i-7)).forEach(x=>lastW.add(x.name));
@@ -8457,7 +8505,9 @@ function wpCost(T,asg,noise){
     if(s.left>=0)return;
     cnt[n]=(cnt[n]||0)+1;const sr=r.src;if(sr&&sr!=='Sonstiges')scnt[sr]=(scnt[sr]||0)+1;
     T.caps.forEach((x,j)=>{if(wpHas(r.txt,x.term))cap[j]++;});
-    if(r.kind!=='dc'&&r.kind!=='tpl')cook[s.ci]+=r.min||0;
+    if(r.kind!=='dc'&&r.kind!=='tpl'){cook[s.ci]+=r.min||0;
+      /* „höchstens“ an langen Tagen: längere Gerichte etwas lieber */
+      const dl=T.days[s.ci].lv;if(dl>=4&&ckFit()==='max'&&(s.m==='Mittagessen'||s.m==='Abendessen')&&(r.ck||ckOf(r.min||0))<dl-1)c+=6;}
     const kd=s.i+'|'+n;dayN[kd]=(dayN[kd]||0)+1;if(dayN[kd]>1)c+=200;
     if(sr&&sr!=='Sonstiges'){const ks=s.i+'|'+sr;daySrc[ks]=(daySrc[ks]||0)+1;if(daySrc[ks]>1)c+=25;}
     if(s.i>0&&eat[s.i-1].has(n)&&r.kind!=='dc'&&r.kind!=='tpl')c+=60;   /* nicht zwei Tage hintereinander dasselbe (Reste ausgenommen) */
@@ -8503,12 +8553,12 @@ function wpCfgHtml(){
   const c=S.wpc||(S.wpc=wpCfg());if(S.wpFix)return wpFixHtml();
   const mon=wpWeek(),t=today(),ML=['Früh','Mittag','Abend','Snack'],WL={'':'egal',w:'warm',k:'kalt'};
   let g=`<div class="wpgrid"><span></span>${ML.map((l,j)=>`<button class="wpch" data-act="wpCol" data-j="${j}">${l}</button>`).join('')}<span class="wpch wpct">Kochen</span>`;
-  for(let i=0;i<7;i++){const d=addDays(mon,i),past=d<t,on=c.sel[i]||[],tm=c.time[i]==='l'?'':c.time[i]||'',cdOn=c.cookDays.includes(i);
+  for(let i=0;i<7;i++){const d=addDays(mon,i),past=d<t,on=c.sel[i]||[],tm=+c.time[i]||0,cdOn=c.cookDays.includes(i);
     g+=`<button class="wprl ${past?'past':''}" data-act="wpRow" data-i="${i}" ${past?'disabled':''}><b>${DS[i]}</b><small>${shortDate(d)}</small></button>`
       +[0,1,2,3].map(j=>{const fx=c.fixed.find(f=>f.i===i&&f.m===WP_M[j]);
         return fx?`<button class="wpc fx" data-act="wpFixDel" data-i="${i}" data-j="${j}" title="${esc(fx.name)}" aria-label="${DAYS[i]} ${ML[j]}: ${esc(fx.name)} (antippen = entfernen)">📌</button>`
           :(()=>{const o=!past&&on.includes(j),w=o?c.cw[i+'-'+j]||'':'';return `<button class="wpc ${o?'on':''} ${w?'w-'+w:''}" data-act="wpCell" data-i="${i}" data-j="${j}" ${past?'disabled':''} aria-label="${DAYS[i]} ${ML[j]}: ${o?WL[w]:'aus'}">${o?(w?`<span>${WL[w]}</span>`:ICON.check):''}</button>`;})();}).join('')
-      +`<button class="wptime t-${tm||'e'} ${cdOn?'cd':''}" data-act="wpTime" data-i="${i}" ${past?'disabled':''}>${c.cookDays.length&&!cdOn?'–':WP_TIME[tm].t}</button>`;}
+      +`<button class="wptime t-${['e','k','k','m','g','g'][tm]} ${cdOn?'cd':''}" data-act="wpTime" data-i="${i}" ${past?'disabled':''} aria-label="${DAYS[i]} kochen: ${tm?CK_L[tm]+', '+ckRange(tm):'egal'}" title="${tm?CK_L[tm]+' · '+ckRange(tm):'egal'}">${c.cookDays.length&&!cdOn?'–':tm?ckShort(tm):'egal'}</button>`;}
   g+=`</div>`;
   const tg=(k,b,s)=>`<div class="sw"><div><b>${b}</b><span>${s}</span></div><label class="tg"><input type="checkbox" data-wpo="${k}" ${c[k]?'checked':''}><i></i></label></div>`;
   const ch=(k,vals)=>`<div class="fchips">${vals.map(v=>`<button type="button" class="fchip ${c[k]===v?'on':''}" data-act="wpNum" data-k="${k}" data-v="${v}"><span>${v}×</span></button>`).join('')}</div>`;
@@ -8516,7 +8566,7 @@ function wpCfgHtml(){
   return `<h2>Woche planen</h2><p class="sub wpsub">KW ${isoWeek(mon)} · ${shortDate(mon).slice(0,3)}–${shortDate(addDays(mon,6))} · ${nR} Rezepte · je 1 Portion</p>
     ${g}<details class="wphelp" ${uiPref('wpHelp',true)?'open':''}><summary>So geht das Raster</summary><ul>
       <li>Kästchen antippen: <b>✓</b> planen → <b>warm</b> → <b>kalt</b> → leer</li><li>Lange drücken (am PC Rechtsklick): selbst etwas fest einplanen (📌), z. B. ein Rezept, ein Lebensmittel oder „Essen gehen“</li>
-      <li>Tag oder Spaltenkopf antippen: ganze Zeile oder Spalte an/aus</li><li>Kochen: egal, kurz (bis 20 Minuten), mittel (bis 35) oder lang (aufwendig, über 35)</li></ul></details>
+      <li>Tag oder Spaltenkopf antippen: ganze Zeile oder Spalte an/aus</li><li>Kochen: antippen wechselt egal → ${[1,2,3,4,5].map(x=>ckShort(x)).join(' → ')} Minuten (${ckFit()==='approx'?'ungefähr so lange':'höchstens so lange'}; Stufen unter Einstellungen → Kochzeit)</li></ul></details>
     <div class="wpfixes">${c.fixed.map((f,x)=>`<span class="kpw">📌 ${DS[f.i]} ${WP_ML[f.m]}: ${esc(f.name)}<button data-act="wpFixRm" data-x="${x}" aria-label="Entfernen">✕</button></span>`).join('')}
       <button class="pbtn" data-act="wpFixNew">📌 Etwas fest einplanen</button></div>
     <label class="f" style="margin-top:12px"><span>Wünsche für diese Woche (frei)</span><textarea class="in-t" id="wpWish" rows="2" placeholder="z. B. nur 1x Hähnchen, kein Fisch, mehr Gemüse">${esc(c.wish||'')}</textarea></label>
@@ -8614,7 +8664,7 @@ function wpRowHtml(si){
     h+=`<div class="wpalts">${al.map(({r:x})=>{const df=base+x.per.kcal-day.T;return `<button class="wpalt ${x.key===n?'on':''}" data-act="wpPick" data-k="${si}" data-n="${esc(x.key)}">${wpThumb(x)}<span class="wpn"><b>${esc(x.name)}</b><small class="num">${k(x.per.kcal)} kcal · ${g1(x.per.p)} g E · Tag dann ${df>0?'+':''}${k(df)}${WP_KL[x.kind]?' · '+WP_KL[x.kind]:''}</small></span></button>`;}).join('')}
       <div class="wpaltf"><button class="pbtn" data-act="wpSelf" data-k="${si}">Selbst auswählen …</button><button class="pbtn bad" data-act="wpPick" data-k="${si}" data-n="">Nichts (leer)</button>
       ${r&&(r.kind==='recipe'||r.kind==='kb')?`<span class="wprt"><span>Gericht ist</span><button class="fchip ${r.warm==='w'?'on':''}" data-act="wpRT" data-n="${esc(r.name)}" data-v="w"><span>warm</span></button><button class="fchip ${r.warm==='k'?'on':''}" data-act="wpRT" data-n="${esc(r.name)}" data-v="k"><span>kalt</span></button></span>
-        <span class="wprt"><span>Dauer</span>${[[15,'kurz'],[30,'mittel'],[50,'lang']].map(([v,l])=>`<button class="fchip ${(r.min<=20?15:r.min<=35?30:50)===v?'on':''}" data-act="wpRM" data-n="${esc(r.name)}" data-v="${v}"><span>${l}</span></button>`).join('')}</span>`:''}</div></div>`;
+        <span class="wprt"><span>Dauer</span>${[1,2,3,4,5].map(v=>`<button class="fchip ${(r.ck||ckOf(r.min||0))===v?'on':''}" data-act="wpRM" data-n="${esc(r.name)}" data-v="${v}" title="${CK_L[v]}"><span>${ckShort(v)}</span></button>`).join('')}</span>`:''}</div></div>`;
   }
   return h;
 }
@@ -8818,7 +8868,7 @@ document.addEventListener('click',ev=>{
   if(a==='wpOpen'){wpOpen();return;}
   if(a==='kpOpen0'){kpOpen();return;}
   if(a==='wpRest'){wpOpen();S.wpc.keep=true;openSheet(wpCfgHtml());return;}
-  if(a==='wpTime'){const i=+el.dataset.i,v=c.time[i]==='l'?'':c.time[i]||'';c.time[i]=v===''?'k':v==='k'?'m':v==='m'?'g':'';if(!c.time[i])delete c.time[i];wpRedraw();return;}
+  if(a==='wpTime'){const i=+el.dataset.i;c.time[i]=((+c.time[i]||0)+1)%6;if(!c.time[i])delete c.time[i];wpRedraw();return;}
   if(a==='wpCD'){const i=+el.dataset.i,x=c.cookDays.indexOf(i);if(x>=0)c.cookDays.splice(x,1);else c.cookDays.push(i);wpRedraw();return;}
   if(a==='wpFixNew'){const w=$('#wpWish');if(w)c.wish=w.value;const t=today(),mon=wpWeek();let i=0;while(i<6&&addDays(mon,i)<t)i++;S.wpFix={i,j:3,q:'',out:900};openSheet(wpCfgHtml());return;}
   if(a==='wpFixBack'){const sl=S.wpFix&&S.wpFix.slot!=null;S.wpFix=null;if(sl&&S.wp)wpRefreshPrev();else openSheet(wpCfgHtml());return;}
@@ -8859,7 +8909,7 @@ document.addEventListener('click',ev=>{
   if(a==='wpRT'){const o=Object.assign({},uiPref('rt',{}));o[el.dataset.n]=el.dataset.v;uiSet('rt',o);if(typeof recTagSet==='function'&&recipeBy(el.dataset.n))recTagSet(el.dataset.n,{warm:el.dataset.v});Object.values(S.wp.T.cat).forEach(x=>{if(x.name===el.dataset.n)x.warm=el.dataset.v;});wpRefreshPrev();toast('Gemerkt: „'+el.dataset.n+'“ ist '+(el.dataset.v==='w'?'warm':'kalt')+'. Gilt ab dem nächsten Plan.');return;}
   if(a==='wpApply'){el.disabled=true;wpApply();return;}
   if(a==='wpIdeas'){wpIdeas();return;}
-  if(a==='wpRM'){const o=Object.assign({},uiPref('rmin',{}));o[el.dataset.n]=+el.dataset.v;uiSet('rmin',o);Object.values(S.wp.T.cat).forEach(x=>{if(x.name===el.dataset.n)x.min=+el.dataset.v;});wpRefreshPrev();return;}
+  if(a==='wpRM'){const lv=+el.dataset.v;if(recipeBy(el.dataset.n))recTagSet(el.dataset.n,{ck:lv});Object.values(S.wp.T.cat).forEach(x=>{if(x.name===el.dataset.n){x.ck=lv;x.min=ckMid(lv);}});wpRefreshPrev();return;}
   /* Kochplan */
   if(a==='kpOpen'){S.kpOpen=S.kpOpen===el.dataset.key?null:el.dataset.key;kpRedraw();return;}
   if(a==='kpMore'){S.kpMore=el.dataset.d||null;kpRedraw();return;}
@@ -9392,17 +9442,16 @@ function recWarm(r){const o=recWarmOwn(r.name);if(o)return o;if(recSt(r.name).wa
 /* lokal merken + ans Script (für den Planer: wpRT) */
 function recTagSet(name,t){
   const st=S.data.recipeStats=S.data.recipeStats||{},o=st[name]=Object.assign({n:0},st[name]||{});
-  if(t.meals)o.meals=t.meals.slice();if(t.warm!==undefined)o.warm=t.warm;
+  if(t.meals)o.meals=t.meals.slice();if(t.warm!==undefined)o.warm=t.warm;if(t.ck!==undefined){if(+t.ck)o.ck=+t.ck;else delete o.ck;}
   commit('setRecipeTags',[name,t],true);
 }
 function reTagHtml(){
   const R=S.redit;if(!R)return '';
   /* 1.26: gespeicherte Angabe vor dem Vorschlag (vorher zeigte der Editor nach dem Speichern wieder den Vorschlag) */
   const r={name:R.name||'',per:{kcal:reKcalPer()}},own=R.old?recMealsOwn(R.old):null,auto=R.tagM||own?null:recMealsAuto(r),ms=R.tagM||own||auto||[];
-  const w=R.tagW!==undefined?R.tagW:!R.old?'':recSt(R.old).warm==='e'?'e':recWarm(recipeBy(R.old)||{name:R.old,per:r.per});
   return `<div class="retag"><span class="lbl">Passt zu</span><div class="fchips">${RT_MEALS.map(m=>`<button type="button" class="fchip ${ms.includes(m)?'on':''}" data-act="reTagM" data-m="${m}" style="--mc:${MEAL_COLOR[m]}"><span>${RT_ML[m]}</span></button>`).join('')}</div>
     ${!R.tagM&&!own&&ms.length?'<small class="muted">Vorschlag der App – antippen zum Ändern</small>':''}
-    <span class="lbl">Gegessen</span><div class="fchips">${[['w','warm'],['k','kalt'],['e','egal']].map(([v,l])=>`<button type="button" class="fchip ${w===v?'on':''}" data-act="reTagW" data-v="${v}"><span>${l}</span></button>`).join('')}</div></div>`;
+    </div><div id="reCyc" class="recyc">${typeof reCycHtml==='function'?reCycHtml():''}</div>`;
 }
 function reKcalPer(){const R=S.redit,P=+String(R.portions).replace(',','.')||1;return R.items.reduce((a,x)=>a+(+String(x.kcal).replace(',','.')||0),0)/P;}
 document.addEventListener('click',ev=>{
@@ -9410,21 +9459,189 @@ document.addEventListener('click',ev=>{
   if(el.dataset.act==='reTagM'){
     const cur=new Set(R.tagM||(R.old&&recMealsOwn(R.old))||recMealsAuto({name:R.name||R.old||'',per:{kcal:reKcalPer()}}));
     const m=el.dataset.m;if(cur.has(m))cur.delete(m);else cur.add(m);R.tagM=RT_MEALS.filter(x=>cur.has(x));
-  }else R.tagW=el.dataset.v||'e';   /* „egal“ wird ausdrücklich gespeichert */
+  }else{const cur=typeof reWCur==='function'?reWCur():'';R.tagW=RT_WCYC[(RT_WCYC.indexOf(cur)+1)%RT_WCYC.length];}   /* keine Angabe → warm → kalt → egal */
   const b=$('#reTag');if(b)b.innerHTML=reTagHtml();
 });
 /* Filter (Rezepte und Einplanen): F.meal = eine Mahlzeit, F.warm = 'w' | 'k' */
-const rtFilterOk=(r,F)=>(!F.meal||recMeals(r).includes(F.meal))&&(!F.warm||recWarm(r)===F.warm);
+const rtFilterOk=(r,F)=>(!F.meal||recMeals(r).includes(F.meal))&&(!F.warm||recWarm(r)===F.warm)&&(!F.ck||typeof recCk!=='function'||recCk(r)<=+F.ck);
 function rtFilterHtml(F){
   return `<div class="rfh">Passt zu</div>
     <div class="fchips rtf">${RT_MEALS.map(m=>`<button class="fchip ${F.meal===m?'on':''}" data-act="rfMeal" data-v="${m}" style="--mc:${MEAL_COLOR[m]}"><span>${RT_ML[m]}</span></button>`).join('')}
-      <button class="fchip ${F.warm==='w'?'on':''}" data-act="rfWarm" data-v="w"><span>warm</span></button><button class="fchip ${F.warm==='k'?'on':''}" data-act="rfWarm" data-v="k"><span>kalt</span></button></div>`;
+      <button class="fchip ${F.warm==='w'?'on':''}" data-act="rfWarm" data-v="w"><span>warm</span></button><button class="fchip ${F.warm==='k'?'on':''}" data-act="rfWarm" data-v="k"><span>kalt</span></button></div>
+    ${typeof ckFilterHtml==='function'?ckFilterHtml(F):''}`;
 }
 
 /* ---------- Quelle ---------- */
 function srcHtml(rows){
   const s=[...new Set(rows.map(e=>e.src).filter(Boolean))];if(!s.length)return '';
   return `<p class="srcl"><span>Quelle</span> ${esc(s.join(' / '))}</p>`;
+}
+/* ================= 1.27: Kochzeit-Stufen =================
+ * 5 Stufen: sehr kurz / kurz / mittel / lang / sehr lang. Grenzen in Einstellungen → Kochzeit (settings.ckLv, 4 Zahlen, Standard 10/20/35/60).
+ * Rezept: eigene Stufe in Rezeptinfo G (recipeStats[name].ck 1–5), sonst Schätzung aus der Anleitung (wpMin).
+ * Planer: Spalte „Kochen“ je Wochentag 0 (egal) … 5 (cfg.time[i]). settings.ckFit 'max' (Standard: höchstens) | 'approx' (ungefähr: gleiche Stufe oder eine darunter). */
+const CK_L=['keine Angabe','sehr kurz','kurz','mittel','lang','sehr lang'];
+const CK_DEF=[10,20,35,60];
+const ckLv=()=>{const v=(S.data&&S.data.settings&&S.data.settings.ckLv)||[];return CK_DEF.map((x,i)=>+v[i]>0?+v[i]:x);};
+const ckOf=min=>{const l=ckLv();for(let i=0;i<4;i++)if((+min||0)<=l[i])return i+1;return 5;};
+const ckHi=lv=>{const l=ckLv();return lv>=1&&lv<=4?l[lv-1]:lv===5?Math.round(l[3]*1.5):0;};
+const ckLo=lv=>lv<=1?0:ckLv()[lv-2]+1;
+const ckMid=lv=>lv===5?Math.round(ckLv()[3]*1.3):Math.round((ckLo(lv)+ckHi(lv))/2);
+const ckRange=lv=>lv===5?'über '+ckLv()[3]+' Min.':lv===1?'bis '+ckHi(1)+' Min.':ckLo(lv)+'–'+ckHi(lv)+' Min.';
+const ckShort=lv=>lv===5?'>'+ckLv()[3]:'≤'+ckHi(lv);
+const ckFit=()=>((S.data&&S.data.settings)||{}).ckFit==='approx'?'approx':'max';
+const recCkOwn=n=>{const v=+recSt(n).ck;return v>=1&&v<=5?v:0;};
+const recCk=r=>recCkOwn(r.name)||ckOf(wpMin(r));
+/* passt das Gericht (Stufe ck) zum Tag (Stufe lv)? */
+const ckOk=(ck,lv,mode)=>!lv||((mode||ckFit())==='approx'?(ck===lv||ck===lv-1):ck<=lv);
+
+/* ---------- Einstellungen → Kochzeit ---------- */
+function kzSub(){const l=ckLv();return CK_L.slice(1,5).map((n,i)=>n+' ≤'+l[i]).join(' · ')+' · '+(ckFit()==='approx'?'ungefähr':'höchstens');}
+function kzSetHtml(){
+  const l=ckLv(),f=ckFit();
+  return `<div class="kzbox"><p class="hint kzh">Bis wie viele Minuten gilt was? Gilt für Rezepte, Filter und den Wochenplaner.</p>
+    <div class="kzgrid">${[1,2,3,4].map(i=>`<label><span>${CK_L[i]}</span><span class="kzin">bis <input class="in-t num" inputmode="numeric" data-ck="${i-1}" value="${l[i-1]}" aria-label="${CK_L[i]} bis Minuten"> Min.</span></label>`).join('')}
+      <label><span>sehr lang</span><span class="kzin muted">über ${l[3]} Min.</span></label></div>
+    <div class="sw"><div><b>Kochen-Spalte im Planer</b><span>${f==='approx'?'Ungefähr: nur Gerichte dieser Stufe oder eine darunter. Strenger, du brauchst mehr Rezepte zur Auswahl. Findet sich nichts, gilt „höchstens“.':'Höchstens: alles bis zu dieser Dauer. An Tagen mit „lang“ oder „sehr lang“ nimmt der Planer längere Gerichte etwas lieber.'}</span></div></div>
+    <div class="seg kzseg">${[['max','höchstens'],['approx','ungefähr']].map(([v,t])=>`<button data-act="ckFit" data-v="${v}" class="${f===v?'on':''}">${t}</button>`).join('')}</div></div>`;
+}
+function kzRedraw(){const b=document.querySelector('[data-sec=kz] .sec-b');if(b)b.innerHTML=kzSetHtml();const sm=document.querySelector('[data-sec=kz] summary small');if(sm)sm.textContent=kzSub();}
+document.addEventListener('change',ev=>{
+  const t=ev.target.closest&&ev.target.closest('[data-ck]');if(!t||!S.data)return;
+  const l=ckLv(),i=+t.dataset.ck,v=Math.round(+String(t.value).replace(',','.'));
+  if(!(v>0)||v>600){toast('Bitte eine Minutenzahl eingeben.',true);kzRedraw();return;}
+  l[i]=v;for(let j=0;j<4;j++)if(l[j]<=(j?l[j-1]:0)){toast(CK_L[j+1]+' muss länger sein als '+(j?CK_L[j]:'0 Minuten')+'.',true);kzRedraw();return;}
+  S.data.settings.ckLv=l;setSave(600,true);kzRedraw();
+});
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest('[data-act=ckFit]');if(!el||!S.data)return;
+  S.data.settings.ckFit=el.dataset.v==='approx'?'approx':'max';setSave(500,true);kzRedraw();
+});
+
+/* ---------- Rezept-Editor: Kochzeit und warm/kalt als Wechsel-Knöpfe ---------- */
+const RT_WCYC=['','w','k','e'],RT_WL={'':'keine Angabe',w:'warm',k:'kalt',e:'egal'};
+function reEstMin(){const R=S.redit;const st=String(R.steps||'').split('\n').map(x=>x.trim()).filter(Boolean);return wpMinOf(R.name||R.old||'',st,R.items.length);}
+function reCkCur(){const R=S.redit;return R.tagCk!==undefined?R.tagCk:R.old?recCkOwn(R.old):0;}
+function reWCur(){const R=S.redit;if(R.tagW!==undefined)return R.tagW;const w=R.old?recSt(R.old).warm:'';return w==='w'||w==='k'||w==='e'?w:'';}
+function reCycHtml(){
+  const ck=reCkCur(),w=reWCur(),m=reEstMin(),gw=w?'':(typeof wpWarmOf==='function'?wpWarmOf(S.redit.name||S.redit.old||'',String(S.redit.steps||'').split('\n').filter(Boolean)):'');
+  return `<button type="button" class="cyc ${ck?'on':''}" data-act="reCk"><span class="lbl">Kochzeit</span><b>${CK_L[ck]}</b><small>${ck?ckRange(ck):'geschätzt ca. '+m+' Min. · '+CK_L[ckOf(m)]}</small></button>
+    <button type="button" class="cyc ${w?'on':''}" data-act="reTagW"><span class="lbl">Gegessen</span><b>${RT_WL[w]}</b><small>${w?'antippen zum Ändern':gw?'geschätzt: '+RT_WL[gw]:'antippen zum Festlegen'}</small></button>`;
+}
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest('[data-act=reCk]');if(!el||!S.redit)return;
+  S.redit.tagCk=(reCkCur()+1)%6;const b=$('#reCyc');if(b)b.innerHTML=reCycHtml();
+},true);
+
+/* ---------- Filter: Kochzeit höchstens ---------- */
+function ckFilterHtml(F){
+  return `<div class="rfh">Kochzeit</div><div class="fchips rtf">${[1,2,3,4].map(i=>`<button class="fchip ${+F.ck===i?'on':''}" data-act="rfCk" data-v="${i}"><span>bis ${ckHi(i)} Min.</span></button>`).join('')}</div>`;
+}
+/* ================= 1.28: Final Release – Feuerwerk + Tour durch alle Funktionen =================
+ * Einmal pro Person (settings.ui.final, gilt für alle Geräte). Ersetzt bei neuen Personen die kurze Einführung.
+ * Überspringen jederzeit; wieder aufrufen: Einstellungen → „Was kann die App?“.
+ * Knöpfe „In den Einstellungen zeigen“ öffnen den Abschnitt; die Tour merkt sich die Seite (S.finalPage). */
+const FINAL_SEC={ziele:'Ziele',pref:'Vorlieben',wtr:'Gewicht',heu:'Heute',kz:'Kochzeit',fun:'Extras',look:'Aussehen',tabs:'Leisten & Bereiche',bed:'Bedienung',cl:'KI einrichten',bak:'Einstellungen sichern',ger:'PC, Tablet und weitere Geräte',pers:'Personen',train:'Training'};
+function finalPages(){
+  const M=(S.data&&S.data.settings&&S.data.settings.modules)||{},P=[];
+  P.push({ic:'🎉',t:'Final Release',hero:true,l:['Die App ist fertig. In ein paar Seiten siehst du, was alles drinsteckt, auch das, was in den Einstellungen versteckt ist.','Mit „Überspringen“ kommst du sofort zur App. Die Tour findest du später unter Einstellungen → <b>Was kann die App?</b>']});
+  P.push({ic:'➕',t:'Eintragen',l:['<b>Plus</b> unten: suchen, „Zuletzt gegessen“, eigene Rezepte, Strichcode scannen oder ein Foto der Packung','<b>🎤 Sprechen</b> oder mehreres auf einmal tippen: „2 Eier und ein Toast mit Butter zum Frühstück“','<b>Im Plus nach links wischen:</b> Schnell hinzufügen, nur kcal und Eiweiß','<b>Plus lange drücken:</b> deine Favoriten zu dieser Uhrzeit','Unter jeder Mahlzeit <b>Vorschläge nach Uhrzeit</b>: einmal antippen trägt ein','Einträge gehen bis <b>7 Tage im Voraus</b>, z. B. für morgen']});
+  P.push({ic:'✨',t:'Die KI hilft mit',l:['<b>✨ oben</b> sammelt alles, was die KI noch erledigen soll, und Werte, die unsicher sind','„Alles erledigen“ gibt alles auf einmal an Gemini oder Claude','Findet die KI etwas nicht, steht es unter <b>Nicht gefunden</b>: selbst nachtragen oder ignorieren','Einen Eintrag antippen zeigt die <b>Quelle</b>, also welche KI ihn eingetragen hat'],go:[['KI einrichten','cl']]});
+  P.push({ic:'⭕',t:'Heute im Blick',l:['<b>Ring:</b> außen die Kalorien, innen Eiweiß, Kohlenhydrate und Fett. Über dem Ziel läuft er eine zweite Runde','<b>Kästchen antippen</b> (z. B. Zucker): woher der Wert kommt','<b>Getränke-Karte</b> mit Wasser in 0,2-l-Schritten und Koffein','<b>Serien</b> unter Heute: Tage am Stück eingetragen bzw. im Ziel','Was als „unvollständig“ zählt, legst du selbst fest'],go:[['Heute einstellen','heu'],['Ziele','ziele']]});
+  P.push({ic:'🍲',t:'Rezepte',l:['<b>Rezept aus Link:</b> Chefkoch, YouTube, TikTok … einfügen oder am Android aus einer App <b>teilen</b>','<b>✨ Makros genau prüfen</b> rechnet jede Zutat nach, Unstimmiges wird rot','Im Rezept: <b>Passt zu</b> (Frühstück, Mittag …), <b>Kochzeit</b> und <b>warm/kalt</b> durchtippen','<b>Filter</b> nach Mahlzeit, Kochzeit, Kalorien, Sternen, Eiweißquelle','<b>Kochmodus:</b> Vollbild mit Zutaten zum Abhaken und Schritt für Schritt, Bildschirm bleibt an','<b>Öffentliches Kochbuch:</b> Rezepte mit allen teilen, die mit deiner App verbunden sind'],go:[['Kochzeit-Stufen','kz']]});
+  P.push({ic:'🧑‍🍳',t:'Woche planen',l:['<b>✨ Woche planen</b> füllt die Woche passend zu deinem Kalorienziel','Im Raster: Kästchen antippen = planen → warm → kalt. <b>Lange drücken</b> = selbst etwas festlegen','Spalte <b>Kochen</b>: wie lange du an dem Tag kochen willst','<b>Wünsche</b> frei eintippen: „max 2× Hähnchen, kein Fisch“','<b>Kochplan</b> mit Vorkochen und <b>Resten</b> („Im Kühlschrank“ unter Heute)','<b>Einkaufsliste</b> ohne die Basics, die du immer daheim hast (🏠)'],go:[['Vorlieben','pref']]});
+  if(M.gewicht)P.push({ic:'⚖️',t:'Gewicht und Verbrauch',l:['<b>Verbrauch</b> wird aus deinem Essen und den Wiegungen geschätzt (Kachel antippen)','Gestrichelte Linie <b>„erwartet“</b>: wohin dein Essen dich rechnerisch bringt','<b>Meilensteine</b> beim Abnehmen (in den Extras einschalten)','Wiegungen können automatisch kommen, z. B. über Home Assistant'],go:[['Gewicht','wtr']]});
+  P.push({ic:'📊',t:'Rückblicke',l:['<b>Wochenrückblick</b> beim ersten Öffnen der Woche, <b>Monatsrückblick</b> Anfang des Monats','Beide als <b>Bild teilen</b>, ohne dein Körpergewicht','<b>Jahresübersicht</b> oben im Verlauf, Ø-Kacheln antippen = 7 / 30 / 90 Tage'],go:[['Extras','fun']]});
+  if(M.training)P.push({ic:'🏋️',t:'Training',l:['<b>Übungskatalog</b> mit über 100 Übungen, Bildern und Filtern','Plan-Vorlagen, Supersätze per <b>langem Drücken</b>, Wischen löscht','Geräte mit Foto, Polster-Einstellungen und Video'],go:[['Training','train']]});
+  P.push({ic:'⚙️',t:'Versteckt in den Einstellungen',set:true,l:[['look','Designs, Schriftgröße, Animationen, dein Design als Standard'],['tabs','welche Reiter unten oder oben stehen'],['ziele','Ziele mit „gilt ab“ und Zielverlauf, Ziel-Rechner'],['heu','Getränke-Karte, Wasser-Zeile, Vorschläge, was eingetragen sein muss'],['kz','was für dich kurz, mittel, lang ist'],['pref','„Das esse ich nicht“ und Lieblingssachen'],['fun','Serien, Rückblicke, Kochmodus, Meilensteine'],['bed','Wischen zwischen Reitern, „Rückgängig“-Dauer'],['bak','Einstellungen sichern und zurückholen'],['ger','App am PC oder Tablet']]});
+  P.push({ic:'💡',t:'Kleine Tricks',l:['<b>Lange drücken</b> auf Einträge: mehrere auswählen, verschieben, kopieren','<b>Links/rechts wischen</b> wechselt zwischen den Reitern','<b>↶ oben</b>: das Letzte rückgängig machen','<b>Am PC:</b> Rezepte in den Wochenplan ziehen, Einträge auf einen anderen Tag ziehen, Pfeiltasten wechseln den Tag','Das <b>!</b> oben: Rückmeldung oder Fehler schicken']});
+  P.push({ic:'💚',t:'Viel Spaß!',end:true,l:['Die Tour findest du jederzeit unter Einstellungen → <b>Was kann die App?</b>']});
+  return P;
+}
+const finalSeen=()=>!!(typeof uiPref==='function'&&uiPref('final'));
+/* beim Start (nach dem Laden der Daten) */
+function finalAuto(){
+  if(S.finalChk||!S.data||finalSeen()||window.PREVIEW)return;
+  if(DEMO&&!window.FINAL_TEST)return;
+  S.finalChk=true;setTimeout(()=>{if(!finalSeen()&&!$('#final'))finalOpen(0,true);},700);
+}
+function finalOpen(n,fx){
+  const io=$('#intro');if(io)io.remove();
+  let o=$('#final');if(!o){o=document.createElement('div');o.id='final';o.className='final';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o);try{histPush();S.finalHist=true;}catch(e){}}
+  S.finalN=Math.max(0,Math.min(n||0,finalPages().length-1));
+  const calm=(S.data&&S.data.settings&&S.data.settings.anim===false)||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(fx&&!calm){o.innerHTML='<canvas class="fw"></canvas>';finalFireworks(o.querySelector('canvas'),()=>finalDraw(true));}
+  else finalDraw(false);
+}
+function finalDraw(first){
+  const o=$('#final');if(!o)return;const L=finalPages(),n=S.finalN,p=L[n];
+  let cv=o.querySelector('canvas.fw');
+  const body=p.set?`<ul class="fnset">${p.l.map(([k2,txt])=>`<li><button class="fnsec" data-act="finalGo" data-sec="${k2}"><b>${FINAL_SEC[k2]||k2}</b><span>${txt}</span><i>›</i></button></li>`).join('')}</ul>`
+    :`<ul class="fnl${p.hero?' hero':''}">${p.l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  const html=`<div class="fn-c${first?' pop':''}" data-n="${n}">
+    <button class="fn-x" data-act="finalSkip" aria-label="Überspringen">✕</button>
+    <div class="fn-ic">${p.ic}</div>
+    ${p.hero?`<div class="fn-tag">Version ${APP_VERSION}</div>`:''}
+    <h2>${p.t}</h2>${body}
+    ${p.go&&p.go.length?`<div class="fn-go">${p.go.map(([l,k2])=>`<button class="linkbtn" data-act="finalGo" data-sec="${k2}">⚙️ ${l} ansehen</button>`).join('')}</div>`:''}
+    <div class="dots">${L.map((_,i)=>`<i class="${i===n?'on':''}"></i>`).join('')}</div>
+    <div class="row2">${n===0?`<button class="btn ghost" data-act="finalSkip">Überspringen</button>`:`<button class="btn ghost" data-act="finalNav" data-d="-1">Zurück</button>`}
+      <button class="btn" data-act="${p.end?'finalDone':'finalNav'}" data-d="1">${p.end?'Los geht’s':n===0?'Zeig mir alles':'Weiter'}</button></div></div>`;
+  o.innerHTML=html;if(cv)o.prepend(cv);
+}
+function finalClose(done){
+  const o=$('#final');if(o){if(o._fwStop)o._fwStop();o.remove();}
+  if(done!==false)uiSet('final',1);
+  if(!uiPref('intro'))uiSet('intro',1);
+  if(S.finalHist){S.finalHist=false;try{if(history.state&&history.state.s)history.back();}catch(e){}}
+  setTimeout(()=>{try{render();}catch(e){}},50);
+}
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest('[data-act^=final]');if(!el)return;const a=el.dataset.act;
+  if(a==='finalTour'){closeSheet();setTimeout(()=>finalOpen(0,true),200);return;}
+  if(!$('#final'))return;
+  if(a==='finalNav'){S.finalN+=+el.dataset.d;finalDraw(false);return;}
+  if(a==='finalSkip'||a==='finalDone'){finalClose(true);return;}
+  if(a==='finalGo'){S.finalPage=S.finalN;finalClose(true);
+    setTimeout(()=>{openSettings();setTimeout(()=>{const d=document.querySelector('[data-sec="'+el.dataset.sec+'"]');if(d){d.open=true;d.scrollIntoView({block:'start',behavior:'smooth'});}
+      toast('Die Tour geht weiter unter Einstellungen → Was kann die App?',false,{label:'Weiter',fn:()=>{closeSheet();finalOpen(S.finalPage||0,false);}});},250);},120);return;}
+});
+/* Wischen auf der Karte, Pfeiltasten, Escape */
+(function(){let s=null;
+  document.addEventListener('touchstart',e=>{if(!e.target.closest||!e.target.closest('#final .fn-c'))return;s={x:e.touches[0].clientX,y:e.touches[0].clientY};},{passive:true});
+  document.addEventListener('touchend',e=>{if(!s||!$('#final'))return;const dx=e.changedTouches[0].clientX-s.x,dy=e.changedTouches[0].clientY-s.y;s=null;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){const L=finalPages().length,n=S.finalN+(dx<0?1:-1);if(n>=0&&n<L){S.finalN=n;finalDraw(false);}}},{passive:true});
+  document.addEventListener('keydown',e=>{if(!$('#final')||$('#final canvas.fw:only-child'))return;
+    if(e.key==='Escape'){finalClose(true);}else if(e.key==='ArrowRight'&&S.finalN<finalPages().length-1){S.finalN++;finalDraw(false);}else if(e.key==='ArrowLeft'&&S.finalN>0){S.finalN--;finalDraw(false);}});
+})();
+
+/* Feuerwerk: Pastell-Raketen, ca. 2,8 s, Antippen überspringt; danach läuft es leise hinter der Karte aus */
+function finalFireworks(cv,then){
+  const o=cv.parentElement,dpr=Math.min(2,window.devicePixelRatio||1);let W,H;
+  const size=()=>{W=o.clientWidth;H=o.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';};size();
+  const c=cv.getContext('2d');c.scale(dpr,dpr);
+  const COL=['#F4A6B8','#A8D8C8','#F7D08A','#B7B3E8','#9CC8EE','#F6B693','#C6E2A0'];
+  const rk=[],pt=[];let t0=performance.now(),last=t0,shown=false,stop=false,raf=0,launched=0;
+  const launch=()=>{rk.push({x:W*(.18+Math.random()*.64),y:H+10,vy:-(H*.016+Math.random()*H*.004),ty:H*(.16+Math.random()*.3),col:COL[(launched++)%COL.length]});};
+  const burst=(x,y,col)=>{const n=64+Math.random()*30|0;for(let i=0;i<n;i++){const a=Math.PI*2*i/n+Math.random()*.2,v=1.6+Math.random()*3.4;
+      pt.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,col:Math.random()<.25?'#ffffff':col,r:1.8+Math.random()*2.2});}};
+  const show=()=>{if(shown)return;shown=true;then();};
+  const step=now=>{if(stop)return;const dt=Math.min(40,now-last)/16.7;last=now;const el=now-t0;
+    if(el<3000&&rk.length<4&&Math.random()<.12*dt)launch();
+    c.clearRect(0,0,W,H);
+    for(let i=rk.length-1;i>=0;i--){const r=rk[i];r.y+=r.vy*dt;c.fillStyle=r.col;c.beginPath();c.arc(r.x,r.y,2.4,0,7);c.fill();
+      c.fillStyle='rgba(255,255,255,.5)';c.fillRect(r.x-.6,r.y+3,1.2,10);if(r.y<=r.ty){burst(r.x,r.y,r.col);rk.splice(i,1);}}
+    for(let i=pt.length-1;i>=0;i--){const p=pt[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.035*dt;p.vx*=.985;p.vy*=.985;p.life-=.012*dt;
+      if(p.life<=0){pt.splice(i,1);continue;}c.globalAlpha=Math.max(0,p.life);c.fillStyle=p.col;c.beginPath();c.arc(p.x,p.y,p.r,0,7);c.fill();}
+    c.globalAlpha=1;
+    if(el>2400)show();
+    if(el>3000&&!rk.length&&!pt.length){stop=true;cv.classList.add('done');return;}
+    raf=requestAnimationFrame(step);};
+  launch();setTimeout(launch,180);setTimeout(launch,420);
+  raf=requestAnimationFrame(step);
+  o._fwStop=()=>{stop=true;cancelAnimationFrame(raf);};
+  cv.addEventListener('click',()=>show(),{once:true});
+  window.addEventListener('resize',()=>{if(!stop){size();c.setTransform(dpr,0,0,dpr,0,0);}});
 }
 
 /* ================= Sheets (Overlays) ================= */
@@ -9440,7 +9657,7 @@ function openSheet(html,o){
 function closeSheet(){stopScan();if(S.vrec&&typeof vRecCancel==='function')vRecCancel();S.sheetOpen=false;const sh=$('#sheet');sh.querySelectorAll('iframe').forEach(f=>f.remove());sh.style.transform='';$('#ov').classList.remove('on');sh.classList.remove('on');if(document.activeElement)document.activeElement.blur();}
 /* Zurück-Taste von Android schließt das Fenster */
 function histPush(){try{history.pushState({s:1},'');}catch(e){}}
-function onBack(){S.histPushed=false;if(document.getElementById('favpop')&&typeof favClose==='function'){favClose();return;}   /* 1.20: Favoriten-Fenster schließt auch mit Zurück */
+function onBack(){S.histPushed=false;if(document.getElementById('final')&&typeof finalClose==='function'){S.finalHist=false;finalClose(true);return;}if(document.getElementById('favpop')&&typeof favClose==='function'){favClose();return;}   /* 1.20: Favoriten-Fenster schließt auch mit Zurück */
   if(typeof cookIsOpen==='function'&&cookIsOpen()){cookEnd();return;}if(S.sheetOpen)closeSheet();}
 window.addEventListener('popstate',onBack);
 /* Nach unten wischen schließt das Fenster */
@@ -9681,6 +9898,7 @@ function openSettings(){
   <details class="look" ${S.lookOpen?'open':''}><summary data-act="lookToggle">Design „${THEMES.find(x=>x[0]===curTheme())[1]}“ anpassen</summary><div id="lookBox">${lookHtml()}</div></details>
   ${S.data.isOwner&&(DEMO||(+S.data.scriptVersion||0)>=39)?`<div class="sw" id="ddBox">${ddHtml()}</div>`:''}`)}
   ${sec('heu','Heute',heuSub(),heuSetHtml())}
+  ${typeof kzSetHtml==='function'?sec('kz','Kochzeit',kzSub(),kzSetHtml()):''}
   ${sec('fun','Extras',funSub(),funSetHtml())}
   ${sec('bed','Bedienung','Wischen, Anzahl „Zuletzt gegessen“, Einführung',`
   <div class="sw"><div><b>Zwischen Reitern wischen</b><span>Links/rechts wischen wechselt Heute, Woche, Monat …</span></div><label class="tg"><input type="checkbox" data-opt="swipe" ${S.data.settings.swipe!==false?'checked':''}><i></i></label></div>
@@ -9697,6 +9915,7 @@ function openSettings(){
   ${sec('ger','PC, Tablet und weitere Geräte','App auch am Computer nutzen',deviceHtml())}
   ${LIVE?sec('con','Verbindung','Mit deinem Google Sheet verbunden',`<button class="btn ghost" data-act="disconnect">Verbindung trennen</button>`):''}
   <p class="hint">${LIVE?'Daten kommen live aus deinem Google Sheet.':'Vorschau: Änderungen werden nicht gespeichert.'}<br>App-Version ${APP_VERSION}${LIVE?' · Script-Version '+(S.data.scriptRelease||('alt ('+(S.data.scriptVersion||'?')+')')):''}${mods().training?'<br>Übungsabbildungen: '+CAT_CREDIT:''}</p>
+  <button class="linkbtn" data-act="finalTour" style="display:block;margin:8px auto 0;font-size:14px;font-weight:600">🎉 Was kann die App?</button>
   <button class="linkbtn" data-act="neuOpen" style="display:block;margin:4px auto 0;font-size:13px">Was ist neu?</button>
   <button class="linkbtn" data-act="appReload" style="display:block;margin:4px auto 0;font-size:13px">App neu laden (falls etwas veraltet aussieht)</button>
   ${scriptOld()?`<div class="note" style="margin-top:10px"><b>Script veraltet.</b> Im Sheet: Erweiterungen → Apps Script → Code durch die neue Code.gs ersetzen → speichern → Bereitstellen → Bereitstellungen verwalten → Stift → Neue Version.</div>`:''}`);
@@ -10104,6 +10323,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState!==
   let s=null;
   document.addEventListener('touchstart',e=>{
     if(S.sheetOpen||S.selMode||!S.data||S.data.settings.swipe===false||e.target.closest('.tabs,.top,.sheet,.ov,.fab,.cbtn,#intro,input,select,textarea,.fchips,.qs,.wt-chart,.swr,.rbar,.stars,.trp,.trstrip')){s=null;return;}
+    if(e.target.closest&&e.target.closest('#final,#intro')){s=null;return;}   /* 1.28: nicht hinter der Tour */
     /* 1.25: nicht in waagerecht scrollbaren Leisten („Passt noch“, Chips …) */
     for(let n=e.target;n&&n!==document.body;n=n.parentElement){if(n.scrollWidth>n.clientWidth+2){const o=getComputedStyle(n).overflowX;if(o==='auto'||o==='scroll'){s=null;return;}}}
     s={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()};},{passive:true});
