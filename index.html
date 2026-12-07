@@ -2235,7 +2235,7 @@ function navTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{}
 function topTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{},top=navTopOf(s);return tabOrder(s).filter(key=>tabOn(key,s)&&top.includes(key)).map(key=>ALL_TABS.find(t=>t[0]===key));}
 
 var DEMO_IMG={};
-const APP_VERSION='1.29';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
+const APP_VERSION='1.29.1';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
 const MIN_SCRIPT=53;   /* so neu muss Code.gs mindestens sein */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2756,7 +2756,7 @@ function commit(fn,args,quiet){
 }
 function resolveArgs(op){
   const a=JSON.parse(JSON.stringify(op.args));
-  const must=v=>{const r=resolveId(v);if(r===null||r===undefined)throw new Error('Eintrag wurde nicht gespeichert.');return r;};
+  const must=v=>{const r=resolveId(v);if(r===null||r===undefined){const er=new Error('Eintrag wurde nicht gespeichert.');const par=typeof v==='string'?Q.q.find(o=>o!==op&&o.temp&&o.temp.indexOf(v)>=0):null;if(par){er.wait=true;er.until=par.hold||0;}throw er;}return r;};
   if(op.fn==='repeatRows')a[0]=a[0].map(must);
   if(op.fn==='updateRows'||op.fn==='deleteRows'||op.fn==='setAmount')a[0]=a[0].map(it=>Object.assign({},it,{row:must(it.row)}));
   if(op.fn==='updateInbox'||op.fn==='deleteInbox')a[0]=must(a[0]);
@@ -2765,22 +2765,40 @@ function resolveArgs(op){
 }
 function pump(){
   if(!LIVE||Q.busy||!Q.q.length){updateSyncBadge();return;}
+  /* 1.29.1: Eine Änderung, die immer wieder scheitert, hält nicht mehr die ganze Warteschlange auf:
+     sie wird 10 Minuten zurückgestellt (op.hold), der Rest läuft durch. */
+  const now=Date.now(),op=Q.q.find(o=>!o.hold||o.hold<=now);
+  if(!op){clearTimeout(Q.ht);Q.ht=setTimeout(pump,Math.max(1000,Math.min.apply(null,Q.q.map(o=>o.hold))-now));updateSyncBadge();return;}
   Q.busy=true;updateSyncBadge();
-  const op=Q.q[0];let args;
-  try{args=resolveArgs(op);}catch(e){Q.q.shift();qSave();Q.busy=false;toast('Konnte nicht speichern: '+e.message,true);Q.ver++;pump();scheduleResync(true);return;}
+  const drop=()=>{const i=Q.q.indexOf(op);if(i>=0)Q.q.splice(i,1);};
+  let args;
+  try{args=resolveArgs(op);}catch(e){
+    /* gehört zu einer Änderung, die noch aussteht: abwarten, nicht verwerfen */
+    if(e.wait){op.hold=Math.max(Date.now()+5000,e.until||0);qSave();Q.busy=false;pump();return;}
+    drop();qSave();Q.busy=false;toast('Konnte nicht speichern: '+e.message,true);Q.ver++;pump();scheduleResync(true);return;}
   api(CONN.url,CONN.key,op.fn,args).then(r=>{
     if(op.temp&&r){const real=r.added||(r.row!=null?[r.row]:[]);op.temp.forEach((t,i)=>{if(real[i]!=null)Q.map[t]=real[i];});}
     if(op.fn==='deleteWeight'){const d=args[0].row;for(const key in Q.map){const v=Q.map[key];if(key[0]==='w'&&typeof v==='number'&&v>d)Q.map[key]=v-1;}}
     if(op.fn==='deleteRows'){const del=args[0].map(i=>i.row).sort((x,y)=>x-y);
       for(const key in Q.map){const v=Q.map[key];if(key[0]==='t'&&typeof v==='number'){let n=0;for(const d of del)if(d<v)n++;Q.map[key]=v-n;}}}
-    Q.q.shift();Q.fails=0;qSave();Q.busy=false;
+    drop();Q.fails=0;qSave();Q.busy=false;
     if(Q.q.length)pump();else{updateSyncBadge();scheduleResync();}
   }).catch(e=>{
     Q.busy=false;
-    if(e.net){Q.fails++;updateSyncBadge();if(Q.fails===1)toast('Gerade keine Verbindung. Wird gespeichert, sobald wieder Netz da ist.');setTimeout(pump,Math.min(60000,4000*Q.fails));}
+    if(e.net){
+      Q.fails++;
+      if(navigator.onLine===false){updateSyncBadge();if(Q.fails===1)toast('Gerade keine Verbindung. Wird gespeichert, sobald wieder Netz da ist.');setTimeout(pump,Math.min(60000,4000*Q.fails));return;}
+      /* Netz ist da, aber das Script antwortet nicht richtig: nach 4 Versuchen diese Änderung zurückstellen */
+      op.nf=(op.nf||0)+1;
+      if(op.nf>=4&&Q.q.length>1){op.nf=0;op.pk=(op.pk||0)+1;op.hold=Date.now()+10*60000;qSave();updateSyncBadge();
+        toast('Eine Änderung ('+op.fn+') klemmt und wird später nochmal versucht. Der Rest wird gespeichert.',true);setTimeout(pump,500);return;}
+      qSave();updateSyncBadge();
+      if(Q.fails===1)toast('Das Sheet antwortet gerade nicht. Wird gleich nochmal versucht.');
+      setTimeout(pump,Math.min(60000,4000*Q.fails));
+    }
     /* 1.17: Sheet gerade belegt (Sperre) → nichts verloren, gleich nochmal */
     else if(e.busy&&(op.busy=(op.busy||0)+1)<=6){qSave();if(op.busy===1)toast('Das Sheet ist gerade beschäftigt. Wird gleich nochmal versucht.');setTimeout(pump,2500*op.busy);}
-    else{Q.q.shift();qSave();toast('Nicht gespeichert: '+e.message,true);Q.ver++;if(Q.q.length)pump();else scheduleResync(true);}
+    else{drop();qSave();toast('Nicht gespeichert: '+e.message,true);Q.ver++;if(Q.q.length)pump();else scheduleResync(true);}
   });
 }
 function updateSyncBadge(){
@@ -2795,7 +2813,10 @@ function scheduleResync(now){
 }
 function resync(manual){
   if(!LIVE)return Promise.resolve();
-  if(Q.q.length||Q.busy){if(manual)toast('Speichere noch '+Q.q.length+' Änderung'+(Q.q.length>1?'en':'')+' …');pump();return Promise.resolve();}
+  if(Q.q.length||Q.busy){const st=Q.q.find(o=>(o.pk||0)>=3);
+    if(manual&&st)toast('Eine Änderung ('+st.fn+') klemmt schon lange. Der Rest wird gespeichert.',true,{label:'Verwerfen',fn:()=>{const i=Q.q.indexOf(st);if(i>=0)Q.q.splice(i,1);qSave();Q.ver++;updateSyncBadge();pump();}});
+    else if(manual)toast('Speichere noch '+Q.q.length+' Änderung'+(Q.q.length>1?'en':'')+' …');
+    if(manual)Q.q.forEach(o=>{if(o.hold&&!(o.pk>=3))o.hold=0;});pump();return Promise.resolve();}
   const v=Q.ver;if(manual){$('#btnReload').classList.add('spin');clearTimeout(S.spinT);S.spinT=setTimeout(()=>$('#btnReload').classList.remove('spin'),25000);}
   return api(CONN.url,CONN.key,'getData',[]).then(d=>{
     $('#btnReload').classList.remove('spin');S.lastSync=Date.now();
@@ -5463,17 +5484,34 @@ function aiLimitAsk(req,err){
     <button class="linkbtn" data-act="aiLimNo" style="display:block;margin:10px auto 0">Abbrechen</button>`);
 }
 /* ---------- Eingang mit Gemini abarbeiten (bei Gemini als Haupt-KI oder als Ausweich für Claude) ---------- */
+/* 1.29.1: Ein Auftrag im Eingang hat direkt nach dem Anlegen nur eine vorläufige ID. Das Löschen scheiterte dann
+   („Konvertierung … in int nicht möglich“), der Auftrag blieb stehen und wurde bei jedem Öffnen neu eingetragen.
+   Jetzt: nur Aufträge mit echter Zeilennummer abarbeiten (kurz warten, bis sie gespeichert sind). */
+const aiRow=i=>{const r=LIVE?resolveId(i.row):i.row;return typeof r==='number'?r:LIVE?null:i.row;};
+async function aiInboxReady(){
+  const open=()=>(S.data.inbox||[]).some(i=>!/^Auftrag/.test(i.what)&&aiRow(i)===null);
+  const t0=Date.now();
+  while(LIVE&&open()&&(Q.q.length||Q.busy)&&Date.now()-t0<40000){pump();await new Promise(r=>setTimeout(r,400));}
+}
 async function aiInbox(quiet){
-  const items=(S.data.inbox||[]).filter(i=>!/^Auftrag/.test(i.what));
-  if(!items.length){if(!quiet)toast(S.data.inbox&&S.data.inbox.length?'Hier warten nur Aufträge für Claude (Bilder, Rezepte).':'Es wartet nichts.');return;}
-  if(S.aiBusy)return;S.aiBusy=true;
+  if(S.aiBusy)return;
+  if(!(S.data.inbox||[]).some(i=>!/^Auftrag/.test(i.what))){if(!quiet)toast(S.data.inbox&&S.data.inbox.length?'Hier warten nur Aufträge für Claude (Bilder, Rezepte).':'Es wartet nichts.');return;}
+  S.aiBusy=true;
+  await aiInboxReady();
+  const items=(S.data.inbox||[]).filter(i=>!/^Auftrag/.test(i.what)&&aiRow(i)!==null);
+  if(!items.length){S.aiBusy=false;if(!quiet)toast('Die Einträge werden noch gespeichert. Bitte gleich nochmal versuchen.',true);return;}
   await loadFoods().catch(()=>{});
   let done=0,kc=0;toast('✨ Die KI trägt '+items.length+(items.length===1?' Eintrag':' Einträge')+' ein …');
   for(const i of items){
     const text=(i.what+(i.amount?', '+i.amount:'')).trim();
-    try{const r=await callT(100000,'aiEntry',{text,meal:i.meal||mealByTime(i.time||nowHM()),date:i.date||today(),time:i.time||nowHM(),cands:aiCands(text)});
-      if(r.limit){if(gemToClaude()){S.aiBusy=false;if(done&&LIVE)await resync();gemBusySheet('',true,true);return;}toast((done?done+' erledigt. ':'')+'Die KI ist ausgelastet, wieder '+geminiReset()+'.',true);break;}
-      await call('deleteInbox',i.row);done++;kc+=r.kcal||0;}
+    /* schon eingetragen, aber der Auftrag ließ sich nicht löschen? Dann nur noch löschen. */
+    const dk=[aiRow(i),i.what,i.amount||'',i.date||'',i.time||''].join('|');S.aiWritten=S.aiWritten||{};
+    try{let r={};
+      if(!S.aiWritten[dk]){
+        r=await callT(100000,'aiEntry',{text,meal:i.meal||mealByTime(i.time||nowHM()),date:i.date||today(),time:i.time||nowHM(),cands:aiCands(text)});
+        if(r.limit){if(gemToClaude()){S.aiBusy=false;if(done&&LIVE)await resync();gemBusySheet('',true,true);return;}toast((done?done+' erledigt. ':'')+'Die KI ist ausgelastet, wieder '+geminiReset()+'.',true);break;}
+        S.aiWritten[dk]=1;}
+      await call('deleteInbox',aiRow(i));done++;kc+=r.kcal||0;}
     catch(e){if(!quiet)toast('„'+i.what+'“: '+(e.message||e),true);break;}
   }
   S.aiBusy=false;

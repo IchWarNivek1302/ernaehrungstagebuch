@@ -1,5 +1,13 @@
 [
  {
+  "v": "1.29.1",
+  "d": "07.12.2026",
+  "items": [
+   "Eine Änderung, die sich nicht speichern lässt, hält nicht mehr alles andere auf: Sie wird zurückgestellt, der Rest wird gespeichert",
+   "Einträge über „Wartet auf KI“ werden nicht mehr bei jedem Öffnen doppelt eingetragen"
+  ]
+ },
+ {
   "v": "1.29",
   "d": "04.12.2026",
   "items": [

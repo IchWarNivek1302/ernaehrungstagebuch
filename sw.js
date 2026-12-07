@@ -1,6 +1,6 @@
 // Hält die App-Oberfläche auf dem Handy bereit, damit sie sofort startet.
 // Bei jeder neuen Version ändert sich VERSION; die App zeigt dann "Neue Version da".
-const VERSION = 'tagebuch-1.29';
+const VERSION = 'tagebuch-1.29.1';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', e => {
   // ?v=… umgeht auch den Zwischenspeicher von GitHub, damit wirklich die neue index.html ankommt
