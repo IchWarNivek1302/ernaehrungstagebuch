@@ -1,5 +1,19 @@
 [
  {
+  "v": "1.30",
+  "d": "07.12.2026",
+  "items": [
+   "Woche: Auf den Ring („kcal übrig“) tippen zeigt die Summe der Woche – gegessen, Eiweiß, KH, Fett und dein geschätzter Verbrauch",
+   "Planen: Mehrere Wochentage antippen, das Gericht wird gleich für alle eingeplant",
+   "Rezept bearbeiten: Änderst du die Portionen, rechnet die App auf Wunsch alle Zutaten und Nährwerte mit hoch",
+   "✨ Makros genau prüfen: Unter jeder geänderten Zutat steht jetzt „vorher → jetzt“. Auf Wunsch auch in deinen Lebensmitteln korrigieren",
+   "Die KI schätzt jetzt immer auch Kohlenhydrate und Fett",
+   "Wartet auf KI: Ein Eintrag kommt nur noch einmal ins Tagebuch, auch wenn die App auf Handy und PC offen ist",
+   "Uhrzeit wählen: Beim Scrollen geht das Fenster nicht mehr aus Versehen zu",
+   "Schnelleres Laden: Die App lädt nur noch einmal gleichzeitig"
+  ]
+ },
+ {
   "v": "1.29.1",
   "d": "07.12.2026",
   "items": [
