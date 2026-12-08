@@ -1,5 +1,27 @@
 [
  {
+  "v": "2.2",
+  "d": "08.12.2026",
+  "items": [
+   "„vorläufig“ und „unvollständig“ antippen (am PC drüberfahren): Die App sagt, warum, und hilft gleich: KI nachpflegen, Nährwerttabelle fotografieren, selbst nachtragen oder ignorieren",
+   "Ignorieren nimmt die Plakette jetzt wirklich weg, auch bei „unvollständig“",
+   "Heute: Geplantes mit „→ Morgen“ auf den nächsten Tag schieben. Im geplanten Gericht gibt es dafür „→ Auf morgen“",
+   "Planer: „⇥ Plan verschieben“ schiebt einen Tag oder alles ab einem Tag um ein paar Tage vor oder zurück (Gegessenes bleibt)",
+   "Beschwerden: Die Vermutung schaut auf den zeitlichen Ablauf. Es zählt nur, was in den 8 Stunden davor gegessen oder getrunken wurde, und je näher davor, desto mehr. Was danach kam, zählt nicht"
+  ]
+ },
+ {
+  "v": "2.1",
+  "d": "08.12.2026",
+  "items": [
+   "Getränke: Jedes Mal eine eigene Zeile mit Uhrzeit (Espresso um 8 und um 11). Stapeln („2×“) geht wieder unter Einstellungen → Heute",
+   "Portionen ändern (Einkaufen, Planer): Das Fenster springt nicht mehr nach oben, schnelles Tippen geht",
+   "Einkaufsliste: weniger Text, „Portionen je Rezept ändern“ gut sichtbar oben, Knöpfe „Leeren“ und „↺ Liste zurückholen“",
+   "Einkaufsliste: Mit ⇄ eine Zutat in eine andere Kategorie verschieben, die App merkt es sich",
+   "Eigene Kategorien anlegen (z. B. Haushalt, Drogerie), auch unter Einstellungen → Einkaufs-Kategorien"
+  ]
+ },
+ {
   "v": "2.0",
   "d": "08.12.2026",
   "items": [
