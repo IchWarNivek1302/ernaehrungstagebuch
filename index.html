@@ -2246,6 +2246,54 @@ button.more{display:block;width:100%;text-align:center}
 #view .plrow .pitem.plmain,.plrow .pitem.plmain{flex-direction:row;align-items:center;gap:10px;padding:2px 0;margin:0;background:transparent;border:0;border-radius:0;box-shadow:none}
 .hz.fut .meal .items{opacity:1}.hz.fut .meal .items .item{opacity:.55}
 .items>.plrow:first-child{margin-top:8px}.items>.plrow:last-child{margin-bottom:8px}
+/* 2.6: inkl. Geplantem, Ziehen, Export, Scherz */
+.plrow[draggable]{cursor:grab}.plrow.dragging-src{opacity:.4}
+.plrow.wp .pln b{color:var(--ink);opacity:.62}
+.plval{flex:none;text-align:right;line-height:1.2;opacity:.62}
+.plval b{display:block;font-size:15px}.plval small{display:block;font-size:11.5px;color:var(--muted)}
+.plsum{font-size:11px;color:var(--faint)}
+.pchips [data-drop].pover{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.pexpre{margin:4px 0 8px;flex-wrap:wrap}
+@media print{
+  body.printing #print.pex{font:9.5pt/1.35 Arial,Helvetica,sans-serif}
+  #print .pexov{table-layout:fixed;border:1px solid #ccc;margin:6px 0 14px;page-break-inside:avoid}
+  #print .pexov th,#print .pexov td{border:1px solid #ddd;padding:4px 5px;vertical-align:top;text-align:left;font-size:8.5pt}
+  #print .pexov thead th{background:#EEF2EF}
+  #print .pexov tbody th{width:62px;background:#F7F8F7}
+  #print .pexov td div{margin:0 0 4px}#print .pexov td b{display:block;font-weight:700}#print .pexov td small{color:#666}
+  #print .pexov td .dn{color:#999}
+  #print .pexov tr.sum td,#print .pexov tr.sum th{background:#F7F8F7;font-weight:700}
+  #print .pexshop{columns:3;column-gap:16px}
+  #print .pexcat{break-inside:avoid;margin:0 0 8px}#print .pexcat h3{margin:4px 0 2px}
+  #print .pexi{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted #ddd;padding:1px 0}#print .pexi em{font-style:normal;color:#555}
+  #print .pexrec{break-inside:avoid;border-top:1px solid #ddd;padding-top:6px;margin-top:8px}
+  #print .pexw{color:#666;margin:0 0 4px;font-size:9pt}
+  #print .pexcols{display:flex;gap:18px}#print .pexcols ul{flex:0 0 38%;margin:0;padding-left:16px}#print .pexcols ol{flex:1;margin:0;padding-left:18px}
+}
+/* Scherz */
+.gag{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;pointer-events:none;transition:opacity .35s;overflow:auto}
+.gag.on{opacity:1;pointer-events:auto}
+.gag.g1{background:repeating-linear-gradient(135deg,#C62828 0 26px,#B71C1C 26px 52px)}
+.gag.g2{background:#FFF6D6}.gag.g3{background:#E8F5E9}
+.gag-box{position:relative;max-width:420px;width:100%;text-align:center;color:#fff}
+.gag.g2 .gag-box,.gag.g3 .gag-box{color:#1E2320}
+.gag-warn{font-size:58px;line-height:1;animation:gagPulse 1s infinite alternate}
+.gag h1{font-size:34px;line-height:1.05;margin:8px 0 10px;font-weight:900;letter-spacing:.5px;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.gag .gag-v{font-size:44px;color:#C62828;text-shadow:none;animation:gagPulse .6s infinite alternate}
+.gag .gag-paid{color:#2E7D32;text-shadow:none}
+.gag-l{font-size:15.5px;margin:0 0 14px;line-height:1.4}
+.gag-offer{background:rgba(255,255,255,.96);color:#1E2320;border-radius:16px;padding:14px;margin:0 0 14px;text-align:left}
+.gag-offer b{font-size:16px}.gag-price{font-size:28px;font-weight:900;color:#C62828;margin:4px 0 0}.gag-price s{font-size:16px;color:#999;font-weight:600}
+.gag-offer small{color:#777}.gag-offer ul{margin:8px 0 0;padding-left:0;list-style:none;font-size:13.5px;line-height:1.55}
+.gag-b{display:block;width:100%;margin:8px 0 0;padding:13px;border-radius:14px;font-weight:800;font-size:15.5px;background:#fff;color:#B71C1C;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.gag-pay{background:#FFD54F;color:#4E342E;font-size:17px}
+.gag.g2 .gag-b{background:#fff;color:#1E2320;border:1px solid #e5d9b0}.gag.g2 .gag-ok{background:#2E5D50;color:#fff;border:0}
+.gag-x{position:absolute;top:-6px;right:-4px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.25);color:#fff;font-size:18px}
+.gag-img{width:min(280px,80vw);border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.25);transform:rotate(-3deg)}
+.gag-cd{font-size:96px;font-weight:900;color:#2E7D32;line-height:1;margin-top:10px;animation:gagPulse .5s infinite alternate}
+.gagc.wait{background:color-mix(in srgb,var(--warn) 20%,var(--soft))}.gagc.seen{background:var(--brand-soft);color:var(--brand)}.gagc.off{opacity:.6}
+@keyframes gagPulse{from{transform:scale(1)}to{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.gag-warn,.gag .gag-v,.gag-cd{animation:none}}
 </style>
 </head>
 <body>
@@ -2273,7 +2321,7 @@ button.more{display:block;width:100%;text-align:center}
 <div class="toast" id="toast"></div>
 
 <script>
-const NEU_LOG=[{"v": "2.5", "d": "09.12.2026", "items": ["Planen beim Eintragen: Liegt die Uhrzeit in der Zukunft, ist der Haken „📅 Geplant“ gesetzt. Haken raus = gleich eintragen. Standard einstellbar unter Einstellungen → Heute (braucht Script 2.2)", "Geplantes steht auf Heute direkt in seiner Mahlzeit, an der geplanten Uhrzeit. „Eintragen“ antippen, fertig", "Was bis zum nächsten Tag weder eingetragen noch gelöscht ist, trägt die App beim Öffnen automatisch so ein wie geplant", "Gewicht: „Ziel“ unter der Grafik antippen, dann zoomt sie heraus, bis das Ziel zu sehen ist", "Personen verwalten (nur Besitzer): „Wer sieht wen beim Teilen“ einstellen (braucht Script 2.2)"]}, {"v": "2.4", "d": "09.12.2026", "items": ["Beschwerden ändern oder löschen: auf Heute die Beschwerde antippen, in der Auswertung „Ändern“ (braucht Script 2.1)", "Einkaufsliste nach Laufweg im Laden: Obst & Gemüse zuerst, Tiefkühl am Schluss. Reihenfolge selbst ändern unter Einstellungen → Einkaufs-Kategorien", "Design anpassen: Die Farbverläufe der Regler gehen jetzt mit, wenn du einen anderen Regler verschiebst"]}, {"v": "2.3", "d": "08.12.2026", "items": ["Verschieben ist jetzt dezenter: Geplantes Gericht auf Heute lange drücken (am PC Rechtsklick) → „→ Auf morgen“. Im Planer steht „Plan verschieben …“ klein unter den Knöpfen"]}, {"v": "2.2", "d": "08.12.2026", "items": ["„vorläufig“ und „unvollständig“ antippen (am PC drüberfahren): Die App sagt, warum, und hilft gleich: KI nachpflegen, Nährwerttabelle fotografieren, selbst nachtragen oder ignorieren", "Ignorieren nimmt die Plakette jetzt wirklich weg, auch bei „unvollständig“", "Heute: Geplantes mit „→ Morgen“ auf den nächsten Tag schieben. Im geplanten Gericht gibt es dafür „→ Auf morgen“", "Planer: „⇥ Plan verschieben“ schiebt einen Tag oder alles ab einem Tag um ein paar Tage vor oder zurück (Gegessenes bleibt)", "Beschwerden: Die Vermutung schaut auf den zeitlichen Ablauf. Es zählt nur, was in den 8 Stunden davor gegessen oder getrunken wurde, und je näher davor, desto mehr. Was danach kam, zählt nicht"]}, {"v": "2.1", "d": "08.12.2026", "items": ["Getränke: Jedes Mal eine eigene Zeile mit Uhrzeit (Espresso um 8 und um 11). Stapeln („2×“) geht wieder unter Einstellungen → Heute", "Portionen ändern (Einkaufen, Planer): Das Fenster springt nicht mehr nach oben, schnelles Tippen geht", "Einkaufsliste: weniger Text, „Portionen je Rezept ändern“ gut sichtbar oben, Knöpfe „Leeren“ und „↺ Liste zurückholen“", "Einkaufsliste: Mit ⇄ eine Zutat in eine andere Kategorie verschieben, die App merkt es sich", "Eigene Kategorien anlegen (z. B. Haushalt, Drogerie), auch unter Einstellungen → Einkaufs-Kategorien"]}, {"v": "2.0", "d": "08.12.2026", "items": ["Einkaufsliste direkt aus dem Planer öffnen. Eigene Sachen dazuschreiben (z. B. Tempos), sie bleiben stehen, bis du sie abhakst oder löschst", "Einkaufsliste: „Liste leeren“ und „Liste zurücksetzen“, Teilen wie bisher (eigene Sachen kommen mit)", "Einkaufsliste erkennt Gleiches: Ei und Eier, Tomate und Tomaten stehen nur noch einmal da", "Planen: neuer Reiter „Lebensmittel“, z. B. Schlemmerfilet + 100 g Pommes. Beim Essen wird es direkt eingetragen, auf Wunsch kommt es auf die Einkaufsliste", "Wochenplan: Was du schon vorab eingetragen hast, steht hell bei der Mahlzeit", "Woche planen: Das Raster startet leer, „Raster leeren“ macht alles mit einem Tipp weg. Punkte zeigen, wo schon etwas geplant oder eingetragen ist", "Heute: Auf den Ring tippen rechnet das Geplante mit ein (kcal, Eiweiß, KH, Fett). Nochmal tippen = nur Gegessenes", "Kochmodus: Zutaten werden in den Schritten besser gefunden (Knoblauch ↔ Knoblauchzehe, Ei ↔ Eier)"]}, {"v": "1.30", "d": "07.12.2026", "items": ["Woche: Auf den Ring („kcal übrig“) tippen zeigt die Summe der Woche – gegessen, Eiweiß, KH, Fett und dein geschätzter Verbrauch", "Planen: Mehrere Wochentage antippen, das Gericht wird gleich für alle eingeplant", "Rezept bearbeiten: Änderst du die Portionen, rechnet die App auf Wunsch alle Zutaten und Nährwerte mit hoch", "✨ Makros genau prüfen: Unter jeder geänderten Zutat steht jetzt „vorher → jetzt“. Auf Wunsch auch in deinen Lebensmitteln korrigieren", "Die KI schätzt jetzt immer auch Kohlenhydrate und Fett", "Wartet auf KI: Ein Eintrag kommt nur noch einmal ins Tagebuch, auch wenn die App auf Handy und PC offen ist", "Uhrzeit wählen: Beim Scrollen geht das Fenster nicht mehr aus Versehen zu", "Schnelleres Laden: Die App lädt nur noch einmal gleichzeitig"]}, {"v": "1.29.1", "d": "07.12.2026", "items": ["Eine Änderung, die sich nicht speichern lässt, hält nicht mehr alles andere auf: Sie wird zurückgestellt, der Rest wird gespeichert", "Einträge über „Wartet auf KI“ werden nicht mehr bei jedem Öffnen doppelt eingetragen"]}, {"v": "1.29", "d": "04.12.2026", "items": ["„Vorläufig“ geht jetzt wirklich weg: Selbst nachtragen oder „Ignorieren“ unter ✨ → Nicht gefunden nimmt es aus dem Eintrag. Findet die KI den Rest nicht, sagt sie das gleich und zeigt dir die Einträge", "Was die KI schon nachgepflegt hat und trotzdem vorläufig blieb, steht direkt unter „Nicht gefunden“ (geht nicht nochmal an die KI)"]}, {"v": "1.28", "d": "04.12.2026", "items": ["Final Release 🎉: beim ersten Öffnen eine Tour durch alles, was die App kann, auch durch das, was in den Einstellungen versteckt ist. Später wieder aufrufbar unter Einstellungen → „Was kann die App?“"]}, {"v": "1.27", "d": "04.12.2026", "items": ["Kochzeit in fünf Stufen (sehr kurz bis sehr lang). Unter Einstellungen → Kochzeit legst du selbst fest, bis wie viele Minuten was gilt", "Im Rezept: „Kochzeit“ und „Gegessen“ (warm/kalt) als Knopf zum Durchtippen. Ohne Angabe steht die Schätzung der App dabei", "Wochenplaner: Spalte „Kochen“ mit den fünf Stufen; einstellbar, ob „höchstens“ (Standard) oder „ungefähr“ so lange", "Rezepte filtern nach Kochzeit"]}, {"v": "1.26", "d": "04.12.2026", "items": ["Rezept: „Passt zu“ und warm/kalt zeigen beim erneuten Öffnen deine gespeicherte Auswahl (vorher wieder den Vorschlag der App)", "„egal“ bei warm/kalt bleibt jetzt auch „egal“"]}, {"v": "1.25", "d": "04.12.2026", "items": ["Findet die KI unsichere Werte nicht, fragt sie nicht jedes Mal neu: Die Einträge stehen im ✨ unter „Nicht gefunden“ – selbst nachtragen (jetzt mit Salz, Süßstoff, Laktose, Koffein) oder ignorieren", "Einstellungen → Heute: „Was muss eingetragen sein?“ – du legst fest, welche Zusatzwerte fehlen dürfen, ohne dass ein Eintrag „unvollständig“ ist", "Rezepte: „Passt zu“ Frühstück, Mittag, Abend, Snack und warm/kalt im Rezept einstellen; Filter dafür in Rezepte und beim Einplanen. Der Wochenplaner hält sich daran", "Eintrag antippen zeigt die Quelle (Gemini oder Claude)", "Wischen in „Passt noch“ und anderen Leisten wechselt nicht mehr den Reiter"]}, {"v": "1.24", "d": "03.12.2026", "items": ["„Makros genau prüfen“ und KI-Eintragen: Lebensmittel aus der eigenen Liste, bei denen KH oder Fett fehlen, nimmt die KI nicht mehr als Vorlage – sie schlägt die Werte selbst nach", "Passt eine Zutat nach dem Prüfen immer noch nicht, bleibt sie rot und die Meldung sagt es"]}, {"v": "1.23", "d": "03.12.2026", "items": ["Ist Gemini ausgelastet (503, „high demand“, Zeitlimit), kommt statt der roten Meldung ein Fenster: „Mit Claude machen“ oder später nochmal. Die Aufgabe (Eintrag, Rezept, Makros prüfen, Nachpflegen) wartet so lange unter „Wartet auf KI“", "Claude wird angeboten, sobald er eingerichtet ist – auch ohne „Claude als Ausweich“"]}, {"v": "1.22", "d": "03.12.2026", "items": ["Rezept bearbeiten: neuer Knopf „✨ Makros genau prüfen“ – die KI schlägt jede Zutat mit ihrer Menge neu nach, Korrekturen sind grün markiert", "Zutaten, bei denen kcal und Eiweiß/KH/Fett nicht zusammenpassen (z. B. Öl ohne Fett), sind rot markiert und werden beim Speichern von der KI mitgeprüft. Auf der Rezeptkarte steht dann „⚠ Makros prüfen“", "Neue Rezepte: nur Zutat und Menge eintragen, Werte leer lassen – die KI rechnet kcal, Eiweiß, KH und Fett aus", "Einträge aus eigenen Rezepten gelten nicht mehr als „unvollständig“ (Rezepte haben keinen Zucker usw.)", "„Mit KI eintragen“: hängt Gemini, steht nach 20 s „Gemini braucht gerade länger …“; klappt es nicht, kannst du es an Claude geben oder unter „Wartet auf KI“ ablegen – nichts geht verloren", "Script 1.13: Gemini-Versuche brechen rechtzeitig ab, statt die App warten zu lassen"]}, {"v": "1.21", "d": "03.12.2026", "items": ["KH- und Fett-Ringe verschwinden nicht mehr, wenn ein neues Ziel ohne KH/Fett gespeichert wurde – es gelten die letzten bekannten Werte weiter", "Ringfarben: kcal grüner und heller, Fett etwas dunkler – gleiche Farben in den Balken darunter"]}, {"v": "1.20", "d": "03.12.2026", "items": ["Gesamtdurchsicht auf Handy, iPhone, Tablet und PC – kleine Fehler und Unschönheiten behoben", "„Wartet auf KI“: Aufträge (Rezept anlegen, Bild suchen …) öffnen ein eigenes kleines Fenster – nur Text ändern oder löschen, ohne Menge, Mahlzeit und Uhrzeit", "Wochenrückblick: Gewicht nur noch als Veränderung (wie im Monatsrückblick und beim Teilen), nie das Körpergewicht", "Verlauf: erst die letzten 60 Tage, darunter „Weitere Tage zeigen“ – lädt mit vielen Daten schneller", "Tagebuch: „Weitere … laden“ steht wieder sauber in einer Zeile. Einstellungen → Vorlieben: normales Eingabefeld", "iPhone: kein Hineinzoomen mehr beim Antippen von Feldern, Datumsfelder wie die anderen Felder, Hinweise für Safari statt Chrome (Kamera, Person verbinden)", "Tablet: Reiterleiste nutzt die ganze Breite, keine Tastatur-Hinweise ohne Tastatur", "PC: Pfeiltasten blättern auch in die nächsten Tage, die Einführung erklärt Maus und Tasten", "Kleine Textknöpfe wie „Zurück“ lassen sich leichter treffen. Favoriten schließen auch mit der Zurück-Taste", "Schnellerer Start bei schlechtem Netz (Schriften laden nebenher)"]}, {"v": "1.19", "d": "03.12.2026", "items": ["Heute: nach vorne blättern (bis 7 Tage) und schon eintragen, was du morgen isst. Das steht blass da und zählt erst ab dem Tag – nicht in Serien und Rückblicken", "Im kcal-Ring stecken jetzt drei dünne Ringe für Eiweiß, Kohlenhydrate und Fett. Über dem Ziel läuft ein Ring weiter: Makros etwas dunkler, kcal erst leicht rot, je weiter drüber, desto kräftiger", "Die Kästchen unter dem Ring sind flacher und zeigen alle einen Balken mit Spur bis zum Ziel. Antippen (auch Zucker, Koffein & Co. unter „Mehr Werte“) zeigt, welche Lebensmittel wie viel davon hatten", "Unter jeder Mahlzeit stehen die 2 Sachen, die du um diese Uhrzeit sonst einträgst (Wochentag und Wochenende getrennt). Ein Tipp trägt ein. Abschaltbar unter Einstellungen → Heute, dort auch Getränke-Karte und Wasser-Zeile", "Versteckt: im Plus-Fenster die Symbolreihe (Mikro, ✨, Kamera, Barcode) nach links wischen → Schnell hinzufügen, nur kcal und auf Wunsch Eiweiß, KH, Fett. Die zwei kleinen Punkte darunter zeigen, dass es da weitergeht", "Lange auf das große Plus drücken: deine Favoriten um diese Uhrzeit (Top 10, auch ganze Mahlzeiten). Antippen trägt ein, › passt die Menge an", "Lebensmittel eintragen (auch nach dem Scannen): alles auf einen Blick – Menge mit − und +, Mahlzeiten in einer Zeile, „Eintragen“ bleibt unten stehen, der Stift zum Ändern der Werte ist größer und weiter weg vom ✕", "Training: lange auf eine Übung drücken → in einen anderen Plan verschieben oder kopieren", "Ist Gemini ausgelastet und Claude als Ausweich eingerichtet, sagt die App das jetzt und gibt es mit einem Tipp an Claude weiter", "„Das ist neu“ zeigt unten auch die früheren Änderungen"]}, {"v": "1.18", "d": "02.12.2026", "items": ["Rezept aus einem Link: bei „Neues Rezept → ✨ Rezept einfach hinschreiben“ einfach den Link einfügen (Chefkoch, Blogs, YouTube, TikTok). Zutaten, Schritte und Zeit kommen von der Seite, die Nährwerte rechnet die KI", "Android: im Browser, in TikTok oder YouTube auf „Teilen“ → Tagebuch – das Rezept wird direkt geholt (eventuell App einmal neu installieren, damit sie im Teilen-Menü erscheint)", "Instagram gibt den Text ohne Anmeldung leider nicht heraus: dann Screenshots von den Zutaten machen und als Foto geben", "Reste vom Vorkochen: im Kochplan „Ganzes Rezept kochen“ oder „+1 Portion für später“, die App zeigt, was übrig ist, und plant es mit einem Tipp auf eine freie Mahlzeit ein (kauft nichts doppelt)", "Heute zeigt „Im Kühlschrank“, der Wochenplan die Reste oben", "Vorwoche übernehmen: „Kochen am“ wandert jetzt mit in die neue Woche", "Braucht das neue Script 1.12"]}, {"v": "1.17", "d": "02.12.2026", "items": ["Tagebuch: sortiert nach Datum und Uhrzeit. Nachträge landen beim richtigen Tag, kein Tag steht mehr doppelt", "Mehrere Geräte: Der Wochenplan speichert nur noch die geänderten Tage. Ein Handy mit altem Stand überschreibt nicht mehr, was am PC an anderen Tagen geplant wurde", "Ist das Sheet kurz belegt, wird der Eintrag gleich nochmal geschickt statt verworfen", "Selbst eintragen: auf Wunsch gleich in deine Lebensmittel übernehmen („1 Riegel (45 g)“ wird zur Portion)", "Nährwerte ändern speichert nur, wenn du wirklich etwas geändert hast", "Kleine Knöpfe (Kochen, Einplanen, „!“, Serien) lassen sich leichter treffen; unten verdeckt der Plus-Knopf nichts mehr", "PC: Wochenplan-Kopf kompakter, Tooltips für die Knöpfe oben; Rezept-Editor mit breiterer Mengen-Spalte", "Braucht das neue Script 1.11"]}, {"v": "1.16", "d": "02.12.2026", "items": ["Falsche Werte aus dem Netz? Beim Lebensmittel auf ✏️ tippen und die Werte pro 100 g von der Packung eintragen. Wird fürs nächste Mal gespeichert", "Schon eingetragen? Eintrag antippen → Ändern → „✏️ Nährwerte ändern“; auf Wunsch wird das Lebensmittel gleich mit korrigiert", "Braucht das neue Script 1.10"]}, {"v": "1.15", "d": "02.12.2026", "items": ["Wochen- und Monatsrückblick: wie viel du seit deinem Höchststand runter hast (und seit Beginn), im Rückblick und beim Teilen – ohne dein Gewicht selbst"]}, {"v": "1.14", "d": "02.12.2026", "items": ["Einkaufsliste: Basics, die du immer daheim hast (Salz, Pfeffer, Öl …), stehen nicht mehr drauf. Mit 🏠 bei einer Zutat dazunehmen oder unten selbst eintragen", "Einkaufsliste: zeigt, welche geplanten Rezepte nicht drauf sind und warum; „Ganze Woche“ nimmt auch schon vergangene Tage mit", "Rezept bearbeiten: Menge ändern rechnet die Nährwerte automatisch mit (20 g → 30 g)", "Rezept bearbeiten: Zutat umbenannt → Werte aus der Datenbank (Reis, Nudeln & Co. roh gewogen), sonst rechnet die KI", "Rezept bearbeiten: Zutaten am Griff ⠿ verschieben", "Woche planen: Kochzeit pro Tag egal (Standard), kurz, mittel oder lang", "Woche planen: nur Rezepte ab z. B. 4 Sternen (Mehr Optionen)", "Woche planen: neue Rezepte sucht die KI jetzt auch im Web", "Woche planen: kompaktere Auswahl, Knöpfe unter „Mehr Optionen“ funktionieren wieder", "Rezeptfilter gelten überall gleich und bleiben gespeichert, bis du sie zurücksetzt", "„Öffentl. Kochbuch“ mit kleineren Knöpfen in einer Zeile"]}, {"v": "1.13", "d": "02.12.2026", "items": ["Woche planen: Kästchen antippen = planen → warm → kalt → leer, lange drücken = selbst etwas fest einplanen (📌), z. B. einen bestimmten Snack oder „Essen gehen“", "Woche planen: pro Tag „Kochen“ kurz (bis 20 min), mittel (bis 35 min) oder lang", "Woche planen: nur an bestimmten Tagen kochen, dazwischen gibt es Vorgekochtes", "Woche planen: „Rest ergänzen“ füllt nur die Lücken, wenn du schon etwas von Hand geplant hast", "Woche planen: in der Vorschau „Selbst auswählen …“ (Rezept, Vorlage oder Lebensmittel) und „Nichts (leer)“", "Woche planen: Frühstücke und Snacks ohne Rezept (z. B. Skyr mit Früchten, Shake, Proteinriegel), die du schon öfter gegessen hast, und deine Vorlagen", "Woche planen: Wünsche frei eintippen („nur 1x Hähnchen, kein Fisch“)", "Woche planen: neue Rezepte aus dem Öffentlichen Kochbuch und „✨ Neue Rezepte vorschlagen“ (Gemini, sonst Auftrag an Claude); nach dem Ausprobieren: behalten oder löschen", "Vorlieben in den Einstellungen: ♥ esse ich gern, ✕ esse ich nicht (steht auch für Claude und Gemini in der Tabelle)", "Barcode geht jetzt auch am iPhone und am PC, dazu „Strichcode fotografieren“ ohne KI", "„Das ist neu“ bei neuen Versionen"]}, {"v": "1.12", "d": "02.12.2026", "items": ["✨ Woche planen aus deinen Rezepten, mit Wischen für andere Rezepte", "🍳 Kochplan: was an welchem Tag gekocht wird, Vorkochen für spätere Tage", "Kochmodus: Rezept im Vollbild Schritt für Schritt", "Rezepte nach Portionen filtern", "Rückmeldungen sind beim „!“ zu sehen, Bilder im Öffentlichen Kochbuch"]}, {"v": "1.11", "d": "01.12.2026", "items": ["Einstellungen gelten auf allen Geräten, mit Sicherung zum Zurückholen", "Verlauf: Ø für 7, 30 oder 90 Tage", "Gewicht: erwartete Linie aus deinem Essen"]}];
+const NEU_LOG=[{"v": "2.6", "d": "09.12.2026", "items": ["Geplantes auf Heute am PC mit der Maus in eine andere Mahlzeit ziehen (Handy: lange drücken → Verschieben)", "Ring antippen („inkl. Geplantem“): Geplantes zeigt alle Werte wie ein Eintrag, grau, und die Mahlzeit rechnet es mit („davon … geplant“)", "Aus Versehen eingetragen? Eintrag antippen → Ändern → „Wieder als geplant“", "Planer am PC: Gerichte auch auf „+ Mittag“ & Co. ziehen", "Planer → „📄 Exportieren“: Zeitraum frei wählen, Übersicht, Einkaufsliste und Rezepte mit Anleitung als PDF, Übersicht auch als Bild"]}, {"v": "2.5", "d": "09.12.2026", "items": ["Planen beim Eintragen: Liegt die Uhrzeit in der Zukunft, ist der Haken „📅 Geplant“ gesetzt. Haken raus = gleich eintragen. Standard einstellbar unter Einstellungen → Heute (braucht Script 2.2)", "Geplantes steht auf Heute direkt in seiner Mahlzeit, an der geplanten Uhrzeit. „Eintragen“ antippen, fertig", "Was bis zum nächsten Tag weder eingetragen noch gelöscht ist, trägt die App beim Öffnen automatisch so ein wie geplant", "Gewicht: „Ziel“ unter der Grafik antippen, dann zoomt sie heraus, bis das Ziel zu sehen ist", "Personen verwalten (nur Besitzer): „Wer sieht wen beim Teilen“ einstellen (braucht Script 2.2)"]}, {"v": "2.4", "d": "09.12.2026", "items": ["Beschwerden ändern oder löschen: auf Heute die Beschwerde antippen, in der Auswertung „Ändern“ (braucht Script 2.1)", "Einkaufsliste nach Laufweg im Laden: Obst & Gemüse zuerst, Tiefkühl am Schluss. Reihenfolge selbst ändern unter Einstellungen → Einkaufs-Kategorien", "Design anpassen: Die Farbverläufe der Regler gehen jetzt mit, wenn du einen anderen Regler verschiebst"]}, {"v": "2.3", "d": "08.12.2026", "items": ["Verschieben ist jetzt dezenter: Geplantes Gericht auf Heute lange drücken (am PC Rechtsklick) → „→ Auf morgen“. Im Planer steht „Plan verschieben …“ klein unter den Knöpfen"]}, {"v": "2.2", "d": "08.12.2026", "items": ["„vorläufig“ und „unvollständig“ antippen (am PC drüberfahren): Die App sagt, warum, und hilft gleich: KI nachpflegen, Nährwerttabelle fotografieren, selbst nachtragen oder ignorieren", "Ignorieren nimmt die Plakette jetzt wirklich weg, auch bei „unvollständig“", "Heute: Geplantes mit „→ Morgen“ auf den nächsten Tag schieben. Im geplanten Gericht gibt es dafür „→ Auf morgen“", "Planer: „⇥ Plan verschieben“ schiebt einen Tag oder alles ab einem Tag um ein paar Tage vor oder zurück (Gegessenes bleibt)", "Beschwerden: Die Vermutung schaut auf den zeitlichen Ablauf. Es zählt nur, was in den 8 Stunden davor gegessen oder getrunken wurde, und je näher davor, desto mehr. Was danach kam, zählt nicht"]}, {"v": "2.1", "d": "08.12.2026", "items": ["Getränke: Jedes Mal eine eigene Zeile mit Uhrzeit (Espresso um 8 und um 11). Stapeln („2×“) geht wieder unter Einstellungen → Heute", "Portionen ändern (Einkaufen, Planer): Das Fenster springt nicht mehr nach oben, schnelles Tippen geht", "Einkaufsliste: weniger Text, „Portionen je Rezept ändern“ gut sichtbar oben, Knöpfe „Leeren“ und „↺ Liste zurückholen“", "Einkaufsliste: Mit ⇄ eine Zutat in eine andere Kategorie verschieben, die App merkt es sich", "Eigene Kategorien anlegen (z. B. Haushalt, Drogerie), auch unter Einstellungen → Einkaufs-Kategorien"]}, {"v": "2.0", "d": "08.12.2026", "items": ["Einkaufsliste direkt aus dem Planer öffnen. Eigene Sachen dazuschreiben (z. B. Tempos), sie bleiben stehen, bis du sie abhakst oder löschst", "Einkaufsliste: „Liste leeren“ und „Liste zurücksetzen“, Teilen wie bisher (eigene Sachen kommen mit)", "Einkaufsliste erkennt Gleiches: Ei und Eier, Tomate und Tomaten stehen nur noch einmal da", "Planen: neuer Reiter „Lebensmittel“, z. B. Schlemmerfilet + 100 g Pommes. Beim Essen wird es direkt eingetragen, auf Wunsch kommt es auf die Einkaufsliste", "Wochenplan: Was du schon vorab eingetragen hast, steht hell bei der Mahlzeit", "Woche planen: Das Raster startet leer, „Raster leeren“ macht alles mit einem Tipp weg. Punkte zeigen, wo schon etwas geplant oder eingetragen ist", "Heute: Auf den Ring tippen rechnet das Geplante mit ein (kcal, Eiweiß, KH, Fett). Nochmal tippen = nur Gegessenes", "Kochmodus: Zutaten werden in den Schritten besser gefunden (Knoblauch ↔ Knoblauchzehe, Ei ↔ Eier)"]}, {"v": "1.30", "d": "07.12.2026", "items": ["Woche: Auf den Ring („kcal übrig“) tippen zeigt die Summe der Woche – gegessen, Eiweiß, KH, Fett und dein geschätzter Verbrauch", "Planen: Mehrere Wochentage antippen, das Gericht wird gleich für alle eingeplant", "Rezept bearbeiten: Änderst du die Portionen, rechnet die App auf Wunsch alle Zutaten und Nährwerte mit hoch", "✨ Makros genau prüfen: Unter jeder geänderten Zutat steht jetzt „vorher → jetzt“. Auf Wunsch auch in deinen Lebensmitteln korrigieren", "Die KI schätzt jetzt immer auch Kohlenhydrate und Fett", "Wartet auf KI: Ein Eintrag kommt nur noch einmal ins Tagebuch, auch wenn die App auf Handy und PC offen ist", "Uhrzeit wählen: Beim Scrollen geht das Fenster nicht mehr aus Versehen zu", "Schnelleres Laden: Die App lädt nur noch einmal gleichzeitig"]}, {"v": "1.29.1", "d": "07.12.2026", "items": ["Eine Änderung, die sich nicht speichern lässt, hält nicht mehr alles andere auf: Sie wird zurückgestellt, der Rest wird gespeichert", "Einträge über „Wartet auf KI“ werden nicht mehr bei jedem Öffnen doppelt eingetragen"]}, {"v": "1.29", "d": "04.12.2026", "items": ["„Vorläufig“ geht jetzt wirklich weg: Selbst nachtragen oder „Ignorieren“ unter ✨ → Nicht gefunden nimmt es aus dem Eintrag. Findet die KI den Rest nicht, sagt sie das gleich und zeigt dir die Einträge", "Was die KI schon nachgepflegt hat und trotzdem vorläufig blieb, steht direkt unter „Nicht gefunden“ (geht nicht nochmal an die KI)"]}, {"v": "1.28", "d": "04.12.2026", "items": ["Final Release 🎉: beim ersten Öffnen eine Tour durch alles, was die App kann, auch durch das, was in den Einstellungen versteckt ist. Später wieder aufrufbar unter Einstellungen → „Was kann die App?“"]}, {"v": "1.27", "d": "04.12.2026", "items": ["Kochzeit in fünf Stufen (sehr kurz bis sehr lang). Unter Einstellungen → Kochzeit legst du selbst fest, bis wie viele Minuten was gilt", "Im Rezept: „Kochzeit“ und „Gegessen“ (warm/kalt) als Knopf zum Durchtippen. Ohne Angabe steht die Schätzung der App dabei", "Wochenplaner: Spalte „Kochen“ mit den fünf Stufen; einstellbar, ob „höchstens“ (Standard) oder „ungefähr“ so lange", "Rezepte filtern nach Kochzeit"]}, {"v": "1.26", "d": "04.12.2026", "items": ["Rezept: „Passt zu“ und warm/kalt zeigen beim erneuten Öffnen deine gespeicherte Auswahl (vorher wieder den Vorschlag der App)", "„egal“ bei warm/kalt bleibt jetzt auch „egal“"]}, {"v": "1.25", "d": "04.12.2026", "items": ["Findet die KI unsichere Werte nicht, fragt sie nicht jedes Mal neu: Die Einträge stehen im ✨ unter „Nicht gefunden“ – selbst nachtragen (jetzt mit Salz, Süßstoff, Laktose, Koffein) oder ignorieren", "Einstellungen → Heute: „Was muss eingetragen sein?“ – du legst fest, welche Zusatzwerte fehlen dürfen, ohne dass ein Eintrag „unvollständig“ ist", "Rezepte: „Passt zu“ Frühstück, Mittag, Abend, Snack und warm/kalt im Rezept einstellen; Filter dafür in Rezepte und beim Einplanen. Der Wochenplaner hält sich daran", "Eintrag antippen zeigt die Quelle (Gemini oder Claude)", "Wischen in „Passt noch“ und anderen Leisten wechselt nicht mehr den Reiter"]}, {"v": "1.24", "d": "03.12.2026", "items": ["„Makros genau prüfen“ und KI-Eintragen: Lebensmittel aus der eigenen Liste, bei denen KH oder Fett fehlen, nimmt die KI nicht mehr als Vorlage – sie schlägt die Werte selbst nach", "Passt eine Zutat nach dem Prüfen immer noch nicht, bleibt sie rot und die Meldung sagt es"]}, {"v": "1.23", "d": "03.12.2026", "items": ["Ist Gemini ausgelastet (503, „high demand“, Zeitlimit), kommt statt der roten Meldung ein Fenster: „Mit Claude machen“ oder später nochmal. Die Aufgabe (Eintrag, Rezept, Makros prüfen, Nachpflegen) wartet so lange unter „Wartet auf KI“", "Claude wird angeboten, sobald er eingerichtet ist – auch ohne „Claude als Ausweich“"]}, {"v": "1.22", "d": "03.12.2026", "items": ["Rezept bearbeiten: neuer Knopf „✨ Makros genau prüfen“ – die KI schlägt jede Zutat mit ihrer Menge neu nach, Korrekturen sind grün markiert", "Zutaten, bei denen kcal und Eiweiß/KH/Fett nicht zusammenpassen (z. B. Öl ohne Fett), sind rot markiert und werden beim Speichern von der KI mitgeprüft. Auf der Rezeptkarte steht dann „⚠ Makros prüfen“", "Neue Rezepte: nur Zutat und Menge eintragen, Werte leer lassen – die KI rechnet kcal, Eiweiß, KH und Fett aus", "Einträge aus eigenen Rezepten gelten nicht mehr als „unvollständig“ (Rezepte haben keinen Zucker usw.)", "„Mit KI eintragen“: hängt Gemini, steht nach 20 s „Gemini braucht gerade länger …“; klappt es nicht, kannst du es an Claude geben oder unter „Wartet auf KI“ ablegen – nichts geht verloren", "Script 1.13: Gemini-Versuche brechen rechtzeitig ab, statt die App warten zu lassen"]}, {"v": "1.21", "d": "03.12.2026", "items": ["KH- und Fett-Ringe verschwinden nicht mehr, wenn ein neues Ziel ohne KH/Fett gespeichert wurde – es gelten die letzten bekannten Werte weiter", "Ringfarben: kcal grüner und heller, Fett etwas dunkler – gleiche Farben in den Balken darunter"]}, {"v": "1.20", "d": "03.12.2026", "items": ["Gesamtdurchsicht auf Handy, iPhone, Tablet und PC – kleine Fehler und Unschönheiten behoben", "„Wartet auf KI“: Aufträge (Rezept anlegen, Bild suchen …) öffnen ein eigenes kleines Fenster – nur Text ändern oder löschen, ohne Menge, Mahlzeit und Uhrzeit", "Wochenrückblick: Gewicht nur noch als Veränderung (wie im Monatsrückblick und beim Teilen), nie das Körpergewicht", "Verlauf: erst die letzten 60 Tage, darunter „Weitere Tage zeigen“ – lädt mit vielen Daten schneller", "Tagebuch: „Weitere … laden“ steht wieder sauber in einer Zeile. Einstellungen → Vorlieben: normales Eingabefeld", "iPhone: kein Hineinzoomen mehr beim Antippen von Feldern, Datumsfelder wie die anderen Felder, Hinweise für Safari statt Chrome (Kamera, Person verbinden)", "Tablet: Reiterleiste nutzt die ganze Breite, keine Tastatur-Hinweise ohne Tastatur", "PC: Pfeiltasten blättern auch in die nächsten Tage, die Einführung erklärt Maus und Tasten", "Kleine Textknöpfe wie „Zurück“ lassen sich leichter treffen. Favoriten schließen auch mit der Zurück-Taste", "Schnellerer Start bei schlechtem Netz (Schriften laden nebenher)"]}, {"v": "1.19", "d": "03.12.2026", "items": ["Heute: nach vorne blättern (bis 7 Tage) und schon eintragen, was du morgen isst. Das steht blass da und zählt erst ab dem Tag – nicht in Serien und Rückblicken", "Im kcal-Ring stecken jetzt drei dünne Ringe für Eiweiß, Kohlenhydrate und Fett. Über dem Ziel läuft ein Ring weiter: Makros etwas dunkler, kcal erst leicht rot, je weiter drüber, desto kräftiger", "Die Kästchen unter dem Ring sind flacher und zeigen alle einen Balken mit Spur bis zum Ziel. Antippen (auch Zucker, Koffein & Co. unter „Mehr Werte“) zeigt, welche Lebensmittel wie viel davon hatten", "Unter jeder Mahlzeit stehen die 2 Sachen, die du um diese Uhrzeit sonst einträgst (Wochentag und Wochenende getrennt). Ein Tipp trägt ein. Abschaltbar unter Einstellungen → Heute, dort auch Getränke-Karte und Wasser-Zeile", "Versteckt: im Plus-Fenster die Symbolreihe (Mikro, ✨, Kamera, Barcode) nach links wischen → Schnell hinzufügen, nur kcal und auf Wunsch Eiweiß, KH, Fett. Die zwei kleinen Punkte darunter zeigen, dass es da weitergeht", "Lange auf das große Plus drücken: deine Favoriten um diese Uhrzeit (Top 10, auch ganze Mahlzeiten). Antippen trägt ein, › passt die Menge an", "Lebensmittel eintragen (auch nach dem Scannen): alles auf einen Blick – Menge mit − und +, Mahlzeiten in einer Zeile, „Eintragen“ bleibt unten stehen, der Stift zum Ändern der Werte ist größer und weiter weg vom ✕", "Training: lange auf eine Übung drücken → in einen anderen Plan verschieben oder kopieren", "Ist Gemini ausgelastet und Claude als Ausweich eingerichtet, sagt die App das jetzt und gibt es mit einem Tipp an Claude weiter", "„Das ist neu“ zeigt unten auch die früheren Änderungen"]}, {"v": "1.18", "d": "02.12.2026", "items": ["Rezept aus einem Link: bei „Neues Rezept → ✨ Rezept einfach hinschreiben“ einfach den Link einfügen (Chefkoch, Blogs, YouTube, TikTok). Zutaten, Schritte und Zeit kommen von der Seite, die Nährwerte rechnet die KI", "Android: im Browser, in TikTok oder YouTube auf „Teilen“ → Tagebuch – das Rezept wird direkt geholt (eventuell App einmal neu installieren, damit sie im Teilen-Menü erscheint)", "Instagram gibt den Text ohne Anmeldung leider nicht heraus: dann Screenshots von den Zutaten machen und als Foto geben", "Reste vom Vorkochen: im Kochplan „Ganzes Rezept kochen“ oder „+1 Portion für später“, die App zeigt, was übrig ist, und plant es mit einem Tipp auf eine freie Mahlzeit ein (kauft nichts doppelt)", "Heute zeigt „Im Kühlschrank“, der Wochenplan die Reste oben", "Vorwoche übernehmen: „Kochen am“ wandert jetzt mit in die neue Woche", "Braucht das neue Script 1.12"]}, {"v": "1.17", "d": "02.12.2026", "items": ["Tagebuch: sortiert nach Datum und Uhrzeit. Nachträge landen beim richtigen Tag, kein Tag steht mehr doppelt", "Mehrere Geräte: Der Wochenplan speichert nur noch die geänderten Tage. Ein Handy mit altem Stand überschreibt nicht mehr, was am PC an anderen Tagen geplant wurde", "Ist das Sheet kurz belegt, wird der Eintrag gleich nochmal geschickt statt verworfen", "Selbst eintragen: auf Wunsch gleich in deine Lebensmittel übernehmen („1 Riegel (45 g)“ wird zur Portion)", "Nährwerte ändern speichert nur, wenn du wirklich etwas geändert hast", "Kleine Knöpfe (Kochen, Einplanen, „!“, Serien) lassen sich leichter treffen; unten verdeckt der Plus-Knopf nichts mehr", "PC: Wochenplan-Kopf kompakter, Tooltips für die Knöpfe oben; Rezept-Editor mit breiterer Mengen-Spalte", "Braucht das neue Script 1.11"]}, {"v": "1.16", "d": "02.12.2026", "items": ["Falsche Werte aus dem Netz? Beim Lebensmittel auf ✏️ tippen und die Werte pro 100 g von der Packung eintragen. Wird fürs nächste Mal gespeichert", "Schon eingetragen? Eintrag antippen → Ändern → „✏️ Nährwerte ändern“; auf Wunsch wird das Lebensmittel gleich mit korrigiert", "Braucht das neue Script 1.10"]}, {"v": "1.15", "d": "02.12.2026", "items": ["Wochen- und Monatsrückblick: wie viel du seit deinem Höchststand runter hast (und seit Beginn), im Rückblick und beim Teilen – ohne dein Gewicht selbst"]}, {"v": "1.14", "d": "02.12.2026", "items": ["Einkaufsliste: Basics, die du immer daheim hast (Salz, Pfeffer, Öl …), stehen nicht mehr drauf. Mit 🏠 bei einer Zutat dazunehmen oder unten selbst eintragen", "Einkaufsliste: zeigt, welche geplanten Rezepte nicht drauf sind und warum; „Ganze Woche“ nimmt auch schon vergangene Tage mit", "Rezept bearbeiten: Menge ändern rechnet die Nährwerte automatisch mit (20 g → 30 g)", "Rezept bearbeiten: Zutat umbenannt → Werte aus der Datenbank (Reis, Nudeln & Co. roh gewogen), sonst rechnet die KI", "Rezept bearbeiten: Zutaten am Griff ⠿ verschieben", "Woche planen: Kochzeit pro Tag egal (Standard), kurz, mittel oder lang", "Woche planen: nur Rezepte ab z. B. 4 Sternen (Mehr Optionen)", "Woche planen: neue Rezepte sucht die KI jetzt auch im Web", "Woche planen: kompaktere Auswahl, Knöpfe unter „Mehr Optionen“ funktionieren wieder", "Rezeptfilter gelten überall gleich und bleiben gespeichert, bis du sie zurücksetzt", "„Öffentl. Kochbuch“ mit kleineren Knöpfen in einer Zeile"]}, {"v": "1.13", "d": "02.12.2026", "items": ["Woche planen: Kästchen antippen = planen → warm → kalt → leer, lange drücken = selbst etwas fest einplanen (📌), z. B. einen bestimmten Snack oder „Essen gehen“", "Woche planen: pro Tag „Kochen“ kurz (bis 20 min), mittel (bis 35 min) oder lang", "Woche planen: nur an bestimmten Tagen kochen, dazwischen gibt es Vorgekochtes", "Woche planen: „Rest ergänzen“ füllt nur die Lücken, wenn du schon etwas von Hand geplant hast", "Woche planen: in der Vorschau „Selbst auswählen …“ (Rezept, Vorlage oder Lebensmittel) und „Nichts (leer)“", "Woche planen: Frühstücke und Snacks ohne Rezept (z. B. Skyr mit Früchten, Shake, Proteinriegel), die du schon öfter gegessen hast, und deine Vorlagen", "Woche planen: Wünsche frei eintippen („nur 1x Hähnchen, kein Fisch“)", "Woche planen: neue Rezepte aus dem Öffentlichen Kochbuch und „✨ Neue Rezepte vorschlagen“ (Gemini, sonst Auftrag an Claude); nach dem Ausprobieren: behalten oder löschen", "Vorlieben in den Einstellungen: ♥ esse ich gern, ✕ esse ich nicht (steht auch für Claude und Gemini in der Tabelle)", "Barcode geht jetzt auch am iPhone und am PC, dazu „Strichcode fotografieren“ ohne KI", "„Das ist neu“ bei neuen Versionen"]}, {"v": "1.12", "d": "02.12.2026", "items": ["✨ Woche planen aus deinen Rezepten, mit Wischen für andere Rezepte", "🍳 Kochplan: was an welchem Tag gekocht wird, Vorkochen für spätere Tage", "Kochmodus: Rezept im Vollbild Schritt für Schritt", "Rezepte nach Portionen filtern", "Rückmeldungen sind beim „!“ zu sehen, Bilder im Öffentlichen Kochbuch"]}, {"v": "1.11", "d": "01.12.2026", "items": ["Einstellungen gelten auf allen Geräten, mit Sicherung zum Zurückholen", "Verlauf: Ø für 7, 30 oder 90 Tage", "Gewicht: erwartete Linie aus deinem Essen"]}];
 /* ================= Grundlagen ================= */
 const MEALS=['Frühstück','Mittagessen','Abendessen','Snacks / Sonstiges','Getränke'];
 const DRINK_MEAL='Getränke',PLAN_MEALS=MEALS.slice(0,4);   /* 1.4: Getränke = über den Tag getrunken; Wochenplan bleibt bei 4 Mahlzeiten */
@@ -2339,7 +2387,7 @@ function navTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{}
 function topTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{},top=navTopOf(s);return tabOrder(s).filter(key=>tabOn(key,s)&&top.includes(key)).map(key=>ALL_TABS.find(t=>t[0]===key));}
 
 var DEMO_IMG={};
-const APP_VERSION='2.5';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
+const APP_VERSION='2.6';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
 const MIN_SCRIPT=54;   /* so neu muss Code.gs mindestens sein */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2671,7 +2719,7 @@ function vHeute(){
     if(m===DRINK_MEAL&&drinkCardOn()){mh+=drinksCard(d);return;}
     const md=d.meals[m];if(m===DRINK_MEAL&&!md&&!(typeof plHas==='function'&&plHas(m)))return;   /* 1.19: Getränke-Karte aus → ganz weg (außer es steht schon etwas drin) */
     mh+=`<div class="card meal" data-meal="${m}" style="--mc:${MEAL_COLOR[m]}"><div class="meal-h"><span class="dot"></span><b>${m}</b>
-      <span class="sum">${md?`<strong class="num">${k(md.kcal)}</strong> kcal<br><span class="num">${g1(md.p)} g Eiweiß</span>`:''}</span>
+      <span class="sum">${typeof plSumHtml==='function'&&plSumHtml(m,md)||(md?`<strong class="num">${k(md.kcal)}</strong> kcal<br><span class="num">${g1(md.p)} g Eiweiß</span>`:'')}</span>
       <button class="addmini" data-act="add" data-meal="${m}" aria-label="${m} eintragen">+</button></div>`;
     const plH=typeof plHas==='function'&&plHas(m);   /* 2.5: Geplantes nach Uhrzeit zwischen den Einträgen */
     mh+=md||plH?'<div class="items">'+(typeof plMerge==='function'?plMerge(m,md?groupItems(md.items):[]):groupItems(md.items).map(itemRow).join(''))+'</div>':`<div class="empty">Noch nichts eingetragen</div>`;
@@ -3979,7 +4027,7 @@ function vWochenplan(){
       <div><small>Geplant</small><b class="num">${pl.length}<span> von 7 Tagen</span></b></div>
       <div><small>Ø kcal/Tag</small><b class="num ${avgK>g.kcalDay?'over':''}">${pl.length?k(avgK):'–'}<span> / ${k(g.kcalDay)}</span></b></div>
       <div><small>Ø Eiweiß/Tag</small><b class="num">${pl.length?g1(avgP)+' g':'–'}<span> / ${k(g.proteinDay)} g</span></b></div></div>
-    <div class="psum-a"><button class="pbtn pri" data-act="wpOpen">✨ Woche planen</button>${pl.length&&pl.length<7||pl.some(x=>x.its.length<3)?'<button class="pbtn" data-act="wpRest">✨ Rest ergänzen</button>':''}<button class="pbtn" data-act="kpOpen0">🍳 Kochplan</button><button class="pbtn" data-act="planShop">${ICON.cart}Einkaufsliste${nShop?` <small>${nShop}</small>`:''}</button>
+    <div class="psum-a"><button class="pbtn pri" data-act="wpOpen">✨ Woche planen</button>${pl.length&&pl.length<7||pl.some(x=>x.its.length<3)?'<button class="pbtn" data-act="wpRest">✨ Rest ergänzen</button>':''}<button class="pbtn" data-act="kpOpen0">🍳 Kochplan</button><button class="pbtn" data-act="planShop">${ICON.cart}Einkaufsliste${nShop?` <small>${nShop}</small>`:''}</button><button class="pbtn" data-act="pexOpen">📄 Exportieren</button>
       ${prevN?`<button class="pbtn" data-act="planCopyPrev">${ICON.copy}Vorwoche übernehmen</button>`:''}
       ${pl.length?'<button class="plink" data-act="planShift">Plan verschieben …</button>':''}${fineMouse()?'<span class="phint">Tipp: Gerichte mit der Maus auf andere Tage ziehen</span>':''}</div></div>
   <div class="pboard">${PLAN_MEALS.map((m,j)=>`<div class="pslot" style="--r:${j+2};--mc:${MEAL_COLOR[m]}"><i></i>${MEAL_SHORT[m]}</div>`).join('')}`;
@@ -4006,7 +4054,7 @@ function vWochenplan(){
           <span class="pn"><b>${esc(it.name)}</b><small class="num">${it.type==='text'?(planFoods(it)?'Lebensmittel':'eigener Eintrag'):fmtN(it.portions||1)+' Port.'}${vv.kcal?' · '+k(vv.kcal)+' kcal':''}${miss?' · Rezept fehlt':''}${isRest(it)?' · 🥡 Rest vom '+DS[wd(it.prep||d)]:it.prep&&it.prep!==d?' · 🍱 '+(it.prep<d?'vom '+DS[wd(it.prep)]:'am '+DS[wd(it.prep)]+' gekocht'):''}</small></span>${it.done&&!tgt?`<span class="pok" title="eingetragen">${ICON.check}</span>`:''}</button>${tgt?`<button class="pcopy" data-act="planCopyOne" data-d="${d}" data-id="${it.id}" data-to="${tgt}" title="In KW ${isoWeek(tgt)} übernehmen" aria-label="${esc(it.name)} in KW ${isoWeek(tgt)} übernehmen">${ICON.plus}</button>`:''}</div>`;}).join('')}
         ${planDiaryHint(d,m,list)}<button class="padd" data-act="planAdd" data-d="${d}" data-m="${m}" aria-label="${MEAL_SHORT[m]} am ${DS[i]} planen">${ICON.plus}</button></div>`;
     });
-    h+=`<div class="pchips">${emptyM.map(m=>`<button data-act="planAdd" data-d="${d}" data-m="${m}" style="--mc:${MEAL_COLOR[m]}"><i></i>${MEAL_SHORT[m]}</button>`).join('')}</div></div>`;
+    h+=`<div class="pchips">${emptyM.map(m=>`<button data-act="planAdd" data-d="${d}" data-m="${m}" data-drop="${d}|${m}" style="--mc:${MEAL_COLOR[m]}"><i></i>${MEAL_SHORT[m]}</button>`).join('')}</div></div>`;
   });
   return h+'</div>';
 }
@@ -4132,7 +4180,7 @@ function shopOverHtml(){
 function shopSkipped(mon){const out=[];for(let i=0;i<7;i++){const d=addDays(mon,i);planOf(d).forEach(it=>{if(it.type!=='recipe')return;
   const why=it.done?'schon gegessen':isRest(it)?'Rest vom '+DS[wd(it.prep||d)]+', schon gekocht':!shopDayOk(mon,d)?'Tag ist vorbei („Ganze Woche“ nimmt ihn mit)':!recipeBy(it.name)?'Rezept nicht gefunden (umbenannt oder gelöscht?)':'';if(why)out.push({d,it,why});});}return out;
 }
-function shopItems(mon){
+function shopItems(mon,dayList){   /* 2.6: dayList = feste Tage (Export), sonst Woche ab mon */
   const agg=new Map();
   /* 2.0: gleiche Zutat = ein Eintrag (Ei/Eier, Tomate/Tomaten …), Schlüssel über ingKey */
   const put=(name,amount,f,from)=>{
@@ -4142,12 +4190,12 @@ function shopItems(mon){
     if(m){let n=parseFloat(m[1].replace(',','.'))*f,u=(m[2]||'Stück').replace(/^Stk\.?$/i,'Stück');if(/^kg$/i.test(u)){n*=1000;u='g';}if(/^l$/i.test(u)){n*=1000;u='ml';}if(/^Dosen$/i.test(u))u='Dose';e.units[u]=(e.units[u]||0)+n;}
     else if(a)e.raw.push(a);
   };
-  for(let i=0;i<7;i++){if(!shopDayOk(mon,addDays(mon,i)))continue;planOf(addDays(mon,i)).forEach(it=>{
+  (dayList||[0,1,2,3,4,5,6].map(i=>addDays(mon,i)).filter(d=>shopDayOk(mon,d))).forEach(d=>{planOf(d).forEach(it=>{
     if(it.done||isRest(it))return;
     if(it.type==='text'){const fl=planFoodsShop(it);if(fl)fl.forEach(x=>put(x.name,x.amt,+it.portions||1,'Planer'));return;}
     if(it.type!=='recipe')return;const r=recipeBy(it.name);if(!r)return;const f=cookOf(it)/(r.portions||1);
     r.items.forEach(x=>put(x.name,x.amount,f,r.name));
-  });}
+  });});
   const fmt=(n,u)=>u==='g'&&n>=1000?fmtN(Math.round(n/100)/10)+' kg':u==='ml'&&n>=1000?fmtN(Math.round(n/100)/10)+' l':(u==='g'||u==='ml'?Math.round(n/5)*5||Math.round(n):/^(Stück|Dose|Dosen|Bund)$/i.test(u)?Math.ceil(n-0.05):Math.round(n*10)/10).toString().replace('.',',')+' '+u;
   return [...agg.entries()].map(([key,e])=>({key,name:e.name,amount:Object.entries(e.units).map(([u,n])=>fmt(n,u)).concat(e.raw).join(' + '),from:[...e.from]})).sort((a,b)=>a.name.localeCompare(b.name,'de'));
 }
@@ -4505,7 +4553,7 @@ document.addEventListener('toggle',ev=>{const d=ev.target;if(!d.dataset)return;i
 function movePlan(d,id,to,meal){
   if(d===to&&findPlan(d,id)&&findPlan(d,id).meal===meal)return;
   const before=clonePlan(),p=clonePlan(),list=p[d]||[],i=list.findIndex(x=>x.id===id);if(i<0)return;
-  const it=list.splice(i,1)[0];it.meal=meal;(p[to]=p[to]||[]).push(it);savePlan(p);
+  const it=list.splice(i,1)[0];if(it.time&&it.meal!==meal&&typeof mealUsualTime==='function')it.time=mealUsualTime(meal);it.meal=meal;(p[to]=p[to]||[]).push(it);savePlan(p);   /* 2.6: geplanter Eintrag bekommt die Uhrzeit der neuen Mahlzeit */
   toast(it.name+' → '+DS[wd(to)]+(monday(to)!==monday(d)?' (KW '+isoWeek(to)+')':'')+' '+MEAL_SHORT[meal],false,{label:'Rückgängig',fn:()=>savePlan(before)});
 }
 (function(){
@@ -4513,9 +4561,9 @@ function movePlan(d,id,to,meal){
   document.addEventListener('dragstart',e=>{const b=e.target.closest&&e.target.closest('.pitem[draggable]');if(!b)return;src={d:b.dataset.d,id:b.dataset.id};
     e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',b.dataset.id);}catch(x){}setTimeout(()=>{b.classList.add('dragging');document.body.classList.add('pdrag');},0);});
   document.addEventListener('dragend',e=>{src=null;document.body.classList.remove('pdrag');document.querySelectorAll('.dragging,.pover').forEach(x=>x.classList.remove('dragging','pover'));});
-  document.addEventListener('dragover',e=>{if(!src)return;const c=e.target.closest&&e.target.closest('.pcell[data-drop]');if(!c)return;e.preventDefault();e.dataTransfer.dropEffect='move';
+  document.addEventListener('dragover',e=>{if(!src)return;const c=e.target.closest&&e.target.closest('.pcell[data-drop],.pchips [data-drop]');if(!c)return;e.preventDefault();e.dataTransfer.dropEffect='move';
     document.querySelectorAll('.pover').forEach(x=>{if(x!==c)x.classList.remove('pover');});c.classList.add('pover');});
-  document.addEventListener('drop',e=>{if(!src)return;const c=e.target.closest&&e.target.closest('.pcell[data-drop]');if(!c)return;e.preventDefault();
+  document.addEventListener('drop',e=>{if(!src)return;const c=e.target.closest&&e.target.closest('.pcell[data-drop],.pchips [data-drop]');   /* 2.6: auch auf „+ Mittag“ */if(!c)return;e.preventDefault();
     const [to,meal]=c.dataset.drop.split('|');const s=src;src=null;S.pdragged=false;movePlan(s.d,s.id,to,meal);});
 })();
 
@@ -4817,7 +4865,7 @@ function personsHtml(){
       <a class="linkbtn" href="${esc(p.sheetUrl)}" target="_blank" rel="noopener">Tabelle</a>
       <button class="linkbtn" data-act="persRenew" data-id="${p.id}">${arm['r'+p.id]?'Wirklich? Altes Handy wird getrennt':'Neuer Schlüssel'}</button>
       <button class="linkbtn" style="color:var(--bad)" data-act="persDel" data-id="${p.id}">${arm['d'+p.id]?'Wirklich entfernen?':'Entfernen'}</button></div></div>`).join('')}</div>`:''}
-  ${typeof shareVisHtml==='function'?shareVisHtml():''}
+  ${typeof shareVisHtml==='function'?shareVisHtml():''}${typeof gagAdminHtml==='function'?gagAdminHtml():''}
   <label class="f"><span>Dein Name (so steht es bei den anderen, z. B. „Neu von …“)</span><div class="pname"><input class="in-t" id="ownName" value="${esc(S.data.myName||'')}" autocomplete="off"><button class="pbtn" data-act="persName">Speichern</button></div></label>
   <div class="pnew"><div class="row2"><label class="f"><span>Name</span><input class="in-t" id="pnName" placeholder="z. B. Mama" autocomplete="off"></label>
     <label class="f"><span>Gmail-Adresse</span><input class="in-t" id="pnMail" type="email" placeholder="name@gmail.com" autocomplete="off"></label></div>
@@ -10034,7 +10082,7 @@ function wpSlotHas(d,m){
 
 /* --- Heute: Geplantes mitrechnen --- */
 function planDayAdd(d){
-  if(!mods().wochenplan)return null;const its=planOf(d).filter(x=>!x.done);if(!its.length)return null;
+  const its=typeof plFor==='function'?plFor(d):(mods().wochenplan?planOf(d).filter(x=>!x.done):[]);if(!its.length)return null;   /* 2.6: wie auf Heute angezeigt */
   const o={kcal:0,p:0,c:0,f:0,n:its.length};its.forEach(it=>{const v=planVals(it);o.kcal+=v.kcal||0;o.p+=v.p||0;o.c+=v.c||0;o.f+=v.f||0;});
   return o.kcal>0?o:null;
 }
@@ -10337,6 +10385,10 @@ function plIntercept(fn,args){
   rows=rows.filter(r=>plFuture(String(r[0]),String(r[1])));
   if(!rows.length)return null;
   if(typeof tMemRows==='function')tMemRows(rows);
+  return {temp:[],planned:plAddRows(rows)};
+}
+/* Tagebuchzeilen (A–P) als geplante Einträge in den Plan legen; je Tag+Uhrzeit+Mahlzeit ein Eintrag */
+function plAddRows(rows){
   const groups={};rows.forEach(r=>{const key=r[0]+'|'+r[1]+'|'+r[2];(groups[key]=groups[key]||[]).push(r);});
   const p=clonePlan(),planned=[];
   Object.keys(groups).forEach(key=>{const g=groups[key],[d,t,m]=key.split('|'),rec=g[0][9]&&g.every(r=>r[9]===g[0][9])?String(g[0][9]):'';
@@ -10344,7 +10396,7 @@ function plIntercept(fn,args){
       kcal:Math.round(g.reduce((a,r)=>a+(+r[5]||0),0)),p:r1(g.reduce((a,r)=>a+(+r[6]||0),0)),done:false,time:t,rows:g};
     (p[d]=p[d]||[]).push(it);planned.push({d,id:it.id,name,t});});
   savePlan(p);
-  return {temp:[],planned};
+  return planned;
 }
 /* doneAdd nach dem Planen: andere Meldung, Rückgängig nimmt es aus dem Plan */
 function plDoneAdd(o,date){
@@ -10403,9 +10455,11 @@ function plAuto(){
 
 /* --- Heute: Geplantes direkt in seiner Mahlzeit (nach Uhrzeit einsortiert) --- */
 const plFor=d=>planOf(d).filter(x=>!x.done&&(plIsEntry(x)||mods().wochenplan));
-function plRowHtml(it,d){const v=planVals(it);
-  return `<div class="plrow" style="--mc:${MEAL_COLOR[it.meal]||'var(--brand)'}"><button class="pitem plmain" data-act="planItem" data-d="${d}" data-id="${esc(it.id)}">
-    <span class="pltime num">${plIsEntry(it)&&it.time?esc(it.time):'📅'}</span><span class="pln"><b>${esc(it.name)}</b><small class="num">Geplant${v.kcal?' · '+k(v.kcal)+' kcal':''}${v.p?' · '+g1(v.p)+' g E':''}</small></span></button>
+function plRowHtml(it,d){const v=planVals(it),wp=!!S.wplan,drag=fineMouse()?` draggable="true" data-drag-plan="${d}|${esc(it.id)}"`:'';
+  /* 2.6: „inkl. Geplantem“ → Werte wie bei einem Eintrag (kcal groß, E/KH/F), aber grau und gestrichelt */
+  const sub=wp?`Geplant${plIsEntry(it)&&it.rows.length===1&&it.rows[0][4]?' · '+esc(it.rows[0][4]):''} · ${g1(v.c)} KH · ${g1(v.f)} F`:`Geplant${v.kcal?' · '+k(v.kcal)+' kcal':''}${v.p?' · '+g1(v.p)+' g E':''}`;
+  return `<div class="plrow${wp?' wp':''}" style="--mc:${MEAL_COLOR[it.meal]||'var(--brand)'}"${drag}><button class="pitem plmain" data-act="planItem" data-d="${d}" data-id="${esc(it.id)}">
+    <span class="pltime num">${plIsEntry(it)&&it.time?esc(it.time):'📅'}</span><span class="pln"><b>${esc(it.name)}</b><small class="num">${sub}</small></span>${wp?`<span class="plval"><b class="num">${k(v.kcal)}</b><small class="num">${g1(v.p)} g E</small></span>`:''}</button>
     <button class="plgo" data-act="plEat" data-d="${d}" data-id="${esc(it.id)}">Eintragen</button></div>`;}
 function plMerge(m,groups){
   const d=S.day,pl=plFor(d).filter(x=>x.meal===m);
@@ -10447,6 +10501,217 @@ document.addEventListener('click',ev=>{const el=ev.target.closest('[data-act="sv
   if(ids===null)delete vis[w];else vis[w]=ids;
   S.data.shareVis=vis;S.svisOpen=true;if(typeof refreshPersonsBox==='function')refreshPersonsBox();vibe(5);
   call('setShareVis',w,ids).then(r=>{if(r&&r.shareVis)S.data.shareVis=r.shareVis;}).catch(e=>{S.data.shareVis=old;if(typeof refreshPersonsBox==='function')refreshPersonsBox();toast(e.message||String(e),true);});
+});
+/* ================= 2.6: Geplantes ziehen, wieder als geplant, Plan-Export, Scherz =================
+   - Heute (PC): geplante Zeile mit der Maus auf eine andere Mahlzeit ziehen (Handy: Lange drücken → Verschieben).
+   - Ändern-Fenster: Haken „Wieder als geplant“ (heute/später) → Zeilen aus dem Tagebuch, als geplanter Eintrag zurück.
+   - Planer → „📄 Exportieren“: Zeitraum frei, Übersicht (Raster) / Einkaufsliste / Rezepte mit Anleitung; PDF über Drucken,
+     Übersicht auch als Bild (Canvas, ohne Bibliothek).
+   - Scherz „Testversion abgelaufen“ (Script ab 57): S.data.gag > settings.gagSeen → einmal zeigen. Besitzer stellt unter
+     Personen verwalten ein, wer ihn (wieder) bekommt (setGag). */
+
+/* --- Heute: geplante Zeile ziehen (nur Maus) --- */
+(function(){
+  let src=null;
+  document.addEventListener('dragstart',e=>{const r=e.target.closest&&e.target.closest('[data-drag-plan]');if(!r||!fineMouse())return;
+    const [d,id]=r.dataset.dragPlan.split('|');src={d,id};r.classList.add('dragging-src');document.body.classList.add('dnd-on');
+    const from=r.closest('.card.meal');if(from)from.classList.add('dz-src');
+    try{e.dataTransfer.setData('text/plain',id);e.dataTransfer.effectAllowed='move';}catch(x){}});
+  const end=()=>{src=null;document.body.classList.remove('dnd-on');document.querySelectorAll('.dragging-src,.dz,.dz-src').forEach(x=>x.classList.remove('dragging-src','dz','dz-src'));};
+  document.addEventListener('dragend',()=>{if(src)end();});
+  document.addEventListener('dragover',e=>{if(!src)return;const t=e.target.closest?e.target:e.target.parentElement,meal=t&&t.closest('.vw-heute .card.meal');
+    document.querySelectorAll('.card.meal.dz').forEach(x=>{if(x!==meal)x.classList.remove('dz');});
+    if(meal&&!meal.classList.contains('dz-src')){e.preventDefault();e.dataTransfer.dropEffect='move';meal.classList.add('dz');}});
+  document.addEventListener('drop',e=>{if(!src)return;const t=e.target.closest?e.target:e.target.parentElement,meal=t&&t.closest('.vw-heute .card.meal'),s=src;end();
+    if(meal&&meal.dataset.meal){e.preventDefault();movePlan(s.d,s.id,S.day,meal.dataset.meal);vibe(8);}});
+})();
+
+/* --- Mahlzeit-Summe bei „inkl. Geplantem“: mit Geplantem, dazu klein „davon … geplant“ --- */
+function plSumHtml(m,md){
+  if(!S.wplan||typeof plFor!=='function')return '';
+  const pl=plFor(S.day).filter(x=>x.meal===m);if(!pl.length)return '';
+  const pv=pl.reduce((a,it)=>{const v=planVals(it);a.kcal+=v.kcal||0;a.p+=v.p||0;return a;},{kcal:0,p:0});
+  return `<strong class="num">${k((md?md.kcal:0)+pv.kcal)}</strong> kcal<br><span class="num">${g1((md?md.p:0)+pv.p)} g Eiweiß</span><br><span class="plsum num">davon ${k(pv.kcal)} geplant</span>`;
+}
+
+/* --- Ändern: „Wieder als geplant“ --- */
+function plBackHtml(e0){
+  if(typeof canPlanTake!=='function'||!canPlanTake()||!e0||e0.date<today())return '';
+  return `<label class="plchk"><input type="checkbox" id="eToPlan"><span><b>📅 Wieder als geplant</b><small>Aus dem Tagebuch nehmen und als geplant an diese Stelle legen (z. B. aus Versehen schon eingetragen).</small></span></label>`;
+}
+function plBackSave(f){
+  const c=$('#eToPlan');if(!c||!c.checked)return false;
+  const es=itemsOf(S.sel),d0=val('eDate'),t0=val('eTime'),m=pickedMeal();
+  if(d0<today()){toast('Wieder als geplant geht nur für heute und spätere Tage.',true);return true;}
+  const rows=es.map(e=>{const src=findRow(e.row);if(!src)return null;const n=src.slice();if(d0)n[1]=d0;if(t0)n[2]=t0;if(m)n[3]=m;
+    if(f&&f!==1){NUMI.forEach(i=>n[i]=scl(n[i],i,f));n[5]=scaleAmount(n[5],f);}return n.slice(1,17);}).filter(Boolean);
+  if(!rows.length){toast('Eintrag nicht gefunden. Bitte aktualisieren.',true);return true;}
+  const raw=es.map(e=>findRow(e.row)).filter(Boolean).map(r=>r.slice(1,17));
+  commit('deleteRows',[refs(S.sel)],true);const planned=plAddRows(rows);
+  closeSheet();vibe();
+  toast('📅 Wieder geplant: '+planned[0].name,false,{label:'Rückgängig',fn:()=>{const q=clonePlan();planned.forEach(y=>{q[y.d]=(q[y.d]||[]).filter(z=>z.id!==y.id);});savePlan(q);commit('addEntries',[raw]);}});
+  return true;
+}
+
+/* ================= Plan-Export ================= */
+const PEX_MAX=31;
+function pexDays(){const P=S.pex,out=[];let d=P.from;while(d<=P.to&&out.length<PEX_MAX){out.push(d);d=addDays(d,1);}return out;}
+function pexOpen(){
+  const t=today(),mon=S.pweek||monday(t);
+  if(!S.pex)S.pex={from:mon<t&&addDays(mon,6)>=t?t:mon,to:addDays(mon,6),parts:{ov:true,shop:true,rec:true}};
+  pexDraw();
+}
+function pexDraw(){
+  const P=S.pex,t=today(),mon=S.pweek||monday(t),n=pexDays().length;
+  const pre=[['Heute',t,t],['3 Tage',t,addDays(t,2)],['Diese Woche',mon,addDays(mon,6)],['2 Wochen',mon,addDays(mon,13)]];
+  const its=pexDays().reduce((a,d)=>a+planOf(d).length,0);
+  const ck=(k2,l,s)=>`<label class="tpall"><input type="checkbox" data-pexp="${k2}" ${P.parts[k2]?'checked':''}><span><b>${l}</b><br><small class="muted">${s}</small></span></label>`;
+  sheetKeep(`<h2>Plan exportieren</h2><p class="sub">${shortDate(P.from)} bis ${shortDate(P.to)} · ${n} ${n===1?'Tag':'Tage'} · ${its} ${its===1?'Gericht':'Gerichte'}</p>
+    <div class="pchips pexpre">${pre.map(([l,a,b])=>`<button class="fchip ${P.from===a&&P.to===b?'on':''}" data-act="pexPre" data-a="${a}" data-b="${b}">${l}</button>`).join('')}</div>
+    <div class="row2"><label class="f"><span>Von</span><input class="in-t" type="date" id="pexFrom" value="${P.from}"></label><label class="f"><span>Bis</span><input class="in-t" type="date" id="pexTo" value="${P.to}"></label></div>
+    <h3 class="ph3">Was soll rein?</h3>
+    ${ck('ov','Übersicht','Tage × Mahlzeiten wie im Planer, mit kcal')}${ck('shop','Einkaufsliste','Alle Zutaten zusammengerechnet, nach Kategorien')}${ck('rec','Rezepte mit Anleitung','Zutaten für die geplanten Portionen und die Schritte')}
+    <div class="pacts"><button class="btn" data-act="pexPrint">📄 PDF / Drucken</button><button class="btn ghost" data-act="pexImg" ${P.parts.ov?'':'disabled'}>🖼 Übersicht als Bild</button></div>
+    <p class="hint">PDF: im Drucken-Fenster „Als PDF speichern“ wählen. Höchstens ${PEX_MAX} Tage.</p>`);
+}
+const pexMeals=days=>MEALS.filter(m=>PLAN_MEALS.includes(m)||days.some(d=>planOf(d).some(x=>x.meal===m)));
+function pexCell(it){const v=planVals(it);return {name:it.name,sub:(it.type==='recipe'?fmtN(it.portions||1)+' Port.':it.time?it.time+' Uhr':'')+(v.kcal?(it.type==='recipe'||it.time?' · ':'')+k(v.kcal)+' kcal':''),done:!!it.done};}
+function pexRecipes(days){
+  const by=new Map();
+  days.forEach(d=>planOf(d).forEach(it=>{if(it.type!=='recipe'||isRest(it))return;const r=recipeBy(it.name);if(!r)return;
+    const e=by.get(r.name)||{r,port:0,when:[]};e.port+=cookOf(it);e.when.push(DS[wd(d)]+' '+MEAL_SHORT[it.meal]);by.set(r.name,e);}));
+  return [...by.values()];
+}
+function pexHtml(){
+  const P=S.pex,days=pexDays(),ms=pexMeals(days),nm=S.data.myName||'';
+  let h=`<header><h1>Wochenplan${nm?' · '+esc(nm):''}</h1><p>${longDate(P.from)} bis ${longDate(P.to)}</p><span>Ernährungstagebuch · erstellt ${shortDate(today())}${today().slice(0,4)}</span></header>`;
+  if(P.parts.ov){
+    for(let i=0;i<days.length;i+=7){const ch=days.slice(i,i+7);
+      h+=`<table class="pexov"><thead><tr><th></th>${ch.map(d=>`<th>${DS[wd(d)]} ${shortDate(d)}</th>`).join('')}</tr></thead><tbody>`
+        +ms.map(m=>`<tr><th>${esc(MEAL_SHORT[m]||m)}</th>${ch.map(d=>`<td>${planOf(d).filter(x=>x.meal===m).map(pexCell).map(c=>`<div class="${c.done?'dn':''}"><b>${esc(c.name)}</b>${c.sub?`<small>${esc(c.sub)}</small>`:''}</div>`).join('')}</td>`).join('')}</tr>`).join('')
+        +`<tr class="sum"><th>Summe</th>${ch.map(d=>{const v=daySum(planOf(d));return `<td>${v.kcal?k(v.kcal)+' kcal · '+g1(v.p)+' g E':''}</td>`;}).join('')}</tr></tbody></table>`;}
+  }
+  if(P.parts.shop){
+    const list=shopSplit(shopItems(days[0],days)).buy,own=shopOwn();
+    h+=`<h2>Einkaufsliste</h2>`+(list.length||own.length?`<div class="pexshop">${shopGroups(list.concat(own.map(o=>({key:'o:'+o.n,name:o.n,amount:o.a||'',from:['eigene Sache']})))).map(([c,xs])=>`<div class="pexcat"><h3>${esc(c)}</h3>${xs.map(x=>`<div class="pexi"><span>☐ ${esc(x.name)}</span><em>${esc(x.amount)}</em></div>`).join('')}</div>`).join('')}</div>`:'<p>Keine Rezepte mit Zutaten in diesem Zeitraum.</p>');
+  }
+  if(P.parts.rec){
+    const rs=pexRecipes(days);
+    h+=`<h2>Rezepte</h2>`+(rs.length?rs.map(({r,port,when})=>{const f=port/(r.portions||1),ins=instrFor(r.name);
+      return `<section class="pexrec"><h3>${esc(r.name)}</h3><p class="pexw">${fmtN(port)} ${port===1?'Portion':'Portionen'} · ${esc(when.join(', '))} · ${k(r.per.kcal)} kcal / Portion</p>
+        <div class="pexcols"><ul>${r.items.map(x=>`<li>${esc(scaleAmount(x.amount,f))} ${esc(x.name)}</li>`).join('')}</ul>
+        ${ins&&ins.steps.length?`<ol>${ins.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:'<p class="pexw">Keine Anleitung hinterlegt.</p>'}</div>${ins&&ins.notes.length?`<p class="pexw">${ins.notes.map(esc).join('<br>')}</p>`:''}</section>`;}).join(''):'<p>Keine Rezepte in diesem Zeitraum.</p>');
+  }
+  return h;
+}
+function pexPrint(){
+  const P=S.pex;if(!P.parts.ov&&!P.parts.shop&&!P.parts.rec){toast('Bitte mindestens einen Inhalt auswählen.',true);return;}
+  let pr=$('#print');if(!pr){pr=document.createElement('div');pr.id='print';document.body.appendChild(pr);}
+  pr.innerHTML=pexHtml();pr.classList.add('pex');
+  let st=$('#pexPage');if(!st){st=document.createElement('style');st.id='pexPage';document.head.appendChild(st);}
+  st.textContent=P.parts.ov&&pexDays().length>3?'@page{size:A4 landscape;margin:12mm}':'@page{size:A4;margin:14mm}';
+  document.body.classList.add('printing');closeSheet();
+  const done=()=>{document.body.classList.remove('printing');pr.classList.remove('pex');st.textContent='';window.removeEventListener('afterprint',done);};
+  window.addEventListener('afterprint',done);
+  setTimeout(()=>{try{window.print();}catch(e){toast('Drucken ist hier nicht möglich.',true);done();}},300);
+}
+/* Übersicht als Bild: selbst auf ein Canvas zeichnen (keine Bibliothek, kein Netz) */
+function pexCanvas(){
+  const days=pexDays().slice(0,14),ms=pexMeals(days),sc=2,LW=96,CW=days.length>7?150:178,PAD=8,FS=13,LH=17;
+  const cv=document.createElement('canvas'),c=cv.getContext('2d'),font=(w,s)=>w+' '+s+'px Arial,Helvetica,sans-serif';
+  const wrap=(txt,w,f)=>{c.font=f;const out=[];let line='';String(txt).split(/\s+/).forEach(word=>{const t2=line?line+' '+word:word;if(c.measureText(t2).width>w&&line){out.push(line);line=word;}else line=t2;});if(line)out.push(line);return out.slice(0,4);};
+  const cells=ms.map(m=>days.map(d=>planOf(d).filter(x=>x.meal===m).map(pexCell).map(x=>({l:wrap(x.name,CW-2*PAD,font('bold',FS)),s:x.sub,done:x.done}))));
+  const rowH=cells.map(r=>Math.max(44,...r.map(cs=>cs.reduce((a,x)=>a+x.l.length*LH+(x.s?LH-2:0)+6,PAD*2))));
+  const W=LW+CW*days.length,HEAD=70,DH=34,SUM=30,H=HEAD+DH+rowH.reduce((a,b)=>a+b,0)+SUM+16;
+  cv.width=W*sc;cv.height=H*sc;c.scale(sc,sc);
+  const css=getComputedStyle(document.documentElement),col=(v,d)=>(css.getPropertyValue(v)||'').trim()||d;
+  c.fillStyle='#ffffff';c.fillRect(0,0,W,H);
+  c.fillStyle=col('--brand','#2E5D50');c.font=font('bold',22);c.fillText('Wochenplan'+(S.data.myName?' · '+S.data.myName:''),14,32);
+  c.fillStyle='#666';c.font=font('normal',13);c.fillText(longDate(days[0])+' bis '+longDate(days[days.length-1]),14,54);
+  let y=HEAD;c.fillStyle='#EEF2EF';c.fillRect(0,y,W,DH);c.fillStyle='#222';c.font=font('bold',13);
+  days.forEach((d,i)=>c.fillText(DS[wd(d)]+' '+shortDate(d),LW+i*CW+PAD,y+22));y+=DH;
+  ms.forEach((m,r)=>{const h=rowH[r];c.fillStyle=MEAL_COLOR[m]&&MEAL_COLOR[m][0]==='#'?MEAL_COLOR[m]:'#9bb';c.fillRect(0,y,4,h);
+    c.fillStyle='#333';c.font=font('bold',13);c.fillText(MEAL_SHORT[m]||m,12,y+22);
+    days.forEach((d,i)=>{let yy=y+PAD+FS;cells[r][i].forEach(x=>{c.fillStyle=x.done?'#999':'#1E2320';c.font=font('bold',FS);x.l.forEach(l=>{c.fillText(l,LW+i*CW+PAD,yy);yy+=LH;});
+      if(x.s){c.fillStyle='#777';c.font=font('normal',11.5);c.fillText(x.s,LW+i*CW+PAD,yy-2);yy+=LH-2;}yy+=6;});});
+    c.strokeStyle='#e3e3e3';c.beginPath();c.moveTo(0,y+h);c.lineTo(W,y+h);c.stroke();y+=h;});
+  c.fillStyle='#555';c.font=font('bold',12);c.fillText('Summe',12,y+20);
+  days.forEach((d,i)=>{const v=daySum(planOf(d));if(v.kcal)c.fillText(k(v.kcal)+' kcal · '+g1(v.p)+' g E',LW+i*CW+PAD,y+20);});
+  c.strokeStyle='#e3e3e3';for(let i=0;i<=days.length;i++){c.beginPath();c.moveTo(LW+i*CW,HEAD);c.lineTo(LW+i*CW,y);c.stroke();}
+  return cv;
+}
+function pexImg(){
+  let cv;try{cv=pexCanvas();}catch(e){toast('Bild ging nicht: '+(e.message||e),true);return;}
+  cv.toBlob(b=>{if(!b){toast('Bild ging nicht.',true);return;}
+    const name='Wochenplan_'+S.pex.from+'.png',file=new File([b],name,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file],title:name}).catch(()=>{});
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);}
+    toast('Übersicht als Bild gespeichert.');},'image/png');
+}
+document.addEventListener('click',ev=>{const el=ev.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
+  if(a==='pexOpen'){pexOpen();return;}
+  if(a==='pexPre'){S.pex.from=el.dataset.a;S.pex.to=el.dataset.b;pexDraw();return;}
+  if(a==='pexPrint'){pexPrint();return;}
+  if(a==='pexImg'){pexImg();return;}
+});
+document.addEventListener('change',ev=>{const t=ev.target;if(!S.pex||!t)return;
+  if(t.dataset&&t.dataset.pexp){S.pex.parts[t.dataset.pexp]=t.checked;pexDraw();return;}
+  if(t.id==='pexFrom'||t.id==='pexTo'){const f=val('pexFrom'),to=val('pexTo');if(!f||!to)return;S.pex.from=f<=to?f:to;S.pex.to=f<=to?to:f;
+    if(dayIdx(S.pex.to,S.pex.from)>=PEX_MAX){S.pex.to=addDays(S.pex.from,PEX_MAX-1);toast('Höchstens '+PEX_MAX+' Tage.');}pexDraw();}
+});
+
+/* ================= Scherz „Testversion abgelaufen“ ================= */
+const canGag=()=>S.data&&(!LIVE||(+S.data.scriptVersion||0)>=57);
+const gagSeen=()=>+((S.data&&S.data.settings||{}).gagSeen)||0;
+function gagCheck(){
+  if(!canGag()||S.gagOn||S.gagDone)return;
+  const n=+S.data.gag||0;if(!(n>gagSeen()))return;
+  S.gagDone=true;try{const i=new Image();i.src='gag.jpg';}catch(e){}
+  setTimeout(()=>gagShow(n),1600);
+}
+function gagEl(){let o=$('#gag');if(!o){o=document.createElement('div');o.id='gag';document.body.appendChild(o);}return o;}
+function gagShow(n,preview){
+  S.gagOn={n,preview:!!preview};const o=gagEl();o.className='gag on g1';
+  o.innerHTML=`<div class="gag-box"><div class="gag-warn">⚠️</div><h1>TESTVERSION<br>ABGELAUFEN</h1>
+    <p class="gag-l">Deine 30 Tage gratis Kalorienzählen sind vorbei. Ab sofort zählt sich nichts mehr von selbst weg.</p>
+    <div class="gag-offer"><b>Ernährungstagebuch Pro Max Ultra</b><div class="gag-price"><s>999,99 €</s> <span>499,99 €</span></div><small>einmalig · zzgl. 19 % Kaloriensteuer</small>
+      <ul><li>✓ Schokolade wird als Gemüse gezählt</li><li>✓ Kalorien am Wochenende zählen nur zur Hälfte</li><li>✓ Die Waage zeigt immer 2 kg weniger</li><li>✓ Pizza gilt als Salat, wenn Rucola drauf ist</li></ul></div>
+    <button class="gag-b gag-pay" data-gag="2">💳 Jetzt einmalig bezahlen</button>
+    <button class="gag-b" data-gag="2">🫘 Mit einer Niere bezahlen</button>
+    <button class="gag-b" data-gag="2">📆 Ratenzahlung: 1 Cent pro Kalorie</button>
+    <button class="gag-x" data-gag="2" aria-label="Schließen">✕</button></div>`;
+}
+function gagStep2(){const o=gagEl();o.className='gag on g2';
+  o.innerHTML=`<div class="gag-box"><img class="gag-img" src="gag.jpg" alt="Lachendes Pferd"><h1 class="gag-v">VERARSCHT 😃</h1>
+    <p class="gag-l">Alles bleibt gratis. Das Pferd hat sich schlappgelacht.</p>
+    <button class="gag-b" data-gag="1">🔁 Nochmal!</button><button class="gag-b gag-ok" data-gag="3">Ok, nicht mehr anzeigen</button></div>`;}
+function gagStep3(){const o=gagEl();o.className='gag on g3';
+  o.innerHTML=`<div class="gag-box"><div class="gag-warn">✅</div><h1 class="gag-paid">Zahlung erfolgreich</h1>
+    <p class="gag-l"><b>Wir haben dir 200 € abgebucht.</b><br>Vielen Dank für deinen Einkauf!</p><div class="gag-cd" id="gagCd">3</div></div>`;
+  const G=S.gagOn;if(G&&!G.preview){const s=JSON.parse(JSON.stringify(S.data.settings||{}));s.gagSeen=G.n;commit('saveSettings',[s],true);}
+  let i=3;const tick=()=>{i--;const c=$('#gagCd');if(i>0){if(c)c.textContent=i;setTimeout(tick,1000);}else{if(c)c.textContent='💨';setTimeout(gagClose,450);}};setTimeout(tick,1000);
+}
+function gagClose(){const o=$('#gag');if(o){o.classList.remove('on');setTimeout(()=>o.remove(),400);}S.gagOn=null;}
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('#gag [data-gag]');if(!b)return;ev.preventDefault();ev.stopPropagation();
+  const s=b.dataset.gag;if(s==='1')gagShow(S.gagOn?S.gagOn.n:0,S.gagOn&&S.gagOn.preview);else if(s==='2')gagStep2();else if(s==='3')gagStep3();},true);
+
+/* Besitzer: wer bekommt den Scherz (wieder) */
+function gagAdminHtml(){
+  if(!S.data||!S.data.isOwner||!canGag())return '';
+  const all=[{id:'owner',name:'Du',seen:gagSeen()}].concat((S.data.persons||[]).map(p=>({id:p.id,name:p.name,seen:+((p.ai||{}).gagSeen)||0}))),G=S.data.gagAll||{};
+  const st=x=>{const n=+G[x.id]||0;return !n?'off':n>x.seen?'wait':'seen';};
+  return `<details class="clb svis" ${S.gagOpen?'open':''} data-gagd="1"><summary>😈 Scherz „Testversion abgelaufen“</summary>
+    <p class="hint" style="margin-top:4px">Kommt einmal beim nächsten Öffnen. Antippen: an / aus, bei „gesehen“ kommt er nochmal.</p>
+    <div class="svc">${all.map(x=>{const s=st(x);return `<button type="button" class="fchip gagc ${s}" data-act="gagTog" data-w="${esc(x.id)}" data-s="${s}">${esc(x.name)} · ${s==='wait'?'wartet ⏳':s==='seen'?'gesehen ✓ → nochmal':'aus'}</button>`;}).join('')}</div>
+    <button class="linkbtn" data-act="gagPreview">Selbst ansehen (Vorschau, zählt nicht)</button></details>`;
+}
+document.addEventListener('toggle',ev=>{const d=ev.target;if(d&&d.dataset&&d.dataset.gagd)S.gagOpen=d.open;},true);
+document.addEventListener('click',ev=>{const el=ev.target.closest('[data-act]');if(!el)return;
+  if(el.dataset.act==='gagPreview'){closeSheet();setTimeout(()=>gagShow(0,true),250);return;}
+  if(el.dataset.act!=='gagTog')return;
+  const w=el.dataset.w,on=el.dataset.s!=='wait';S.gagOpen=true;el.disabled=true;
+  call('setGag',w,on).then(r=>{S.data.gagAll=r.gagAll||{};if(w==='owner')S.data.gag=+S.data.gagAll.owner||0;if(typeof refreshPersonsBox==='function')refreshPersonsBox();toast(on?'😈 Kommt beim nächsten Öffnen.':'Scherz aus.');})
+    .catch(e=>{el.disabled=false;toast(e.message||String(e),true);});
 });
 /* ================= Sheets (Overlays) ================= */
 function openSheet(html,o){
@@ -10636,7 +10901,7 @@ function openEdit(){
   openSheet(`<button class="back" data-act="itemback">${ICON.back}Zurück</button><h2>Ändern</h2><p class="sub">${esc(x.single?e0.name:x.recipe)} · ${esc(x.single?e0.amount:x.amount)}</p>
     ${amount}<div id="enutEdit">${editNutHtml()}</div><div class="nut" id="enut">${miniNut(rows.reduce((a,e)=>a+e.kcal,0),rows.reduce((a,e)=>a+e.p,0),1)}</div>
     ${mealPick(e0.meal)}${whenFields(e0.date,e0.time,'e')}${(()=>{const o=sameMealOthers(rows);return o.length?`<label class="tpall"><input type="checkbox" id="eAllT"><span>Uhrzeit auch für ${o.length===1?'den anderen Eintrag':'die anderen '+o.length+' Einträge'} vom ${esc(MEAL_SHORT[e0.meal]||e0.meal)} übernehmen</span></label>`:'';})()}
-    <button class="btn" data-act="saveEdit">Speichern</button><p class="hint">Bei geänderter Menge werden alle Werte anteilig umgerechnet.</p>`);
+    ${typeof plBackHtml==='function'?plBackHtml(e0):''}<button class="btn" data-act="saveEdit">Speichern</button><p class="hint">Bei geänderter Menge werden alle Werte anteilig umgerechnet.</p>`);
 }
 function editFactor(){
   if(S.edit.base===null)return S.edit.factor;
@@ -10788,7 +11053,7 @@ function toast(msg,err,action){
 }
 function busy(on){$('#btnReload').classList.toggle('spin',on);}
 function apply(data,fromCache){if(!data||!Array.isArray(data.diary))return;   /* 1.7: kaputte Antwort beim Nachladen nie übernehmen */
-  if(isTyping()){S.pendingData=[data,fromCache];return;}fixRecipePer(data);S.data=data;useDefaultDesign(data);S.setBase=JSON.parse(JSON.stringify(data.settings||{}));migrateLook(data.settings);applyTheme(data.settings.theme,data.settings.looks);applyZoom(+data.settings.zoom||1);uiApply(fromCache);if(!fromCache&&LIVE)store.set(CACHE,{t:Date.now(),d:data});index();render();if(!fromCache&&typeof plAuto==='function')setTimeout(plAuto,400);}
+  if(isTyping()){S.pendingData=[data,fromCache];return;}fixRecipePer(data);S.data=data;useDefaultDesign(data);S.setBase=JSON.parse(JSON.stringify(data.settings||{}));migrateLook(data.settings);applyTheme(data.settings.theme,data.settings.looks);applyZoom(+data.settings.zoom||1);uiApply(fromCache);if(!fromCache&&LIVE)store.set(CACHE,{t:Date.now(),d:data});index();render();if(!fromCache&&typeof plAuto==='function')setTimeout(plAuto,400);if(!fromCache&&typeof gagCheck==='function')gagCheck();}
 function run(fn,args,ok,keepOpen){
   busy(true);
   const btn=document.activeElement&&document.activeElement.classList.contains('btn')?document.activeElement:null;if(btn)btn.disabled=true;
@@ -10902,6 +11167,7 @@ document.addEventListener('click',ev=>{
   case 'del':delWithUndo([S.sel]);break;
   case 'saveEdit':{
     const f=editFactor();if(!editNutSave(f))return;
+    if(typeof plBackSave==='function'&&plBackSave(f))break;   /* 2.6: „Wieder als geplant“ */
     const oth=$('#eAllT')&&$('#eAllT').checked?sameMealOthers(itemsOf(S.sel)):[];
     commit('updateRows',[refs(S.sel),Math.round(f*10000)/10000,pickedMeal(),val('eDate'),val('eTime')]);
     if(oth.length&&val('eTime'))commit('updateRows',[oth.map(e=>({row:e.row,date:e.date,name:e.name})),1,'','',val('eTime')]);
@@ -11291,6 +11557,7 @@ const Demo=(()=>{
     setDefaultDesign:x=>{data.defaultDesign=x;return {defaultDesign:x};},
     setShareVis:(w,ids)=>{const v=data.shareVis=Object.assign({},data.shareVis||{});if(ids===null||ids===undefined)delete v[w];else v[w]=ids.slice();return {shareVis:v};},
     planTake:(d,id,rows)=>({added:[]}),
+    setGag:(w,on)=>{const v=data.gagAll=Object.assign({},data.gagAll||{});if(on)v[w]=Math.max(+v[w]||0,w==='owner'?Math.max(+data.settings.gagSeen||0,+((S.data||{}).settings||{}).gagSeen||0):0)+1;else delete v[w];if(w==='owner')data.gag=+v[w]||0;return {gagAll:v};},
     saveSettingsPatch:p=>{const s=data.settings;Object.keys(p).forEach(k=>{const v=p[k];if(v===null)delete s[k];else if(v&&typeof v==='object'&&!Array.isArray(v)){s[k]=Object.assign({},s[k]||{});Object.keys(v).forEach(sk=>{if(v[sk]===null)delete s[k][sk];else s[k][sk]=v[sk];});}else s[k]=v;});return s;},
     deleteDevice:id=>{data.training.devices=data.training.devices.filter(x=>x.id!==id);return {devices:data.training.devices};},
     savePlans:pl=>({ok:true}),logTraining:e=>({ok:true}),deleteTraining:q=>({ok:true,n:0}),

@@ -1,5 +1,16 @@
 [
  {
+  "v": "2.6",
+  "d": "09.12.2026",
+  "items": [
+   "Geplantes auf Heute am PC mit der Maus in eine andere Mahlzeit ziehen (Handy: lange drücken → Verschieben)",
+   "Ring antippen („inkl. Geplantem“): Geplantes zeigt alle Werte wie ein Eintrag, grau, und die Mahlzeit rechnet es mit („davon … geplant“)",
+   "Aus Versehen eingetragen? Eintrag antippen → Ändern → „Wieder als geplant“",
+   "Planer am PC: Gerichte auch auf „+ Mittag“ & Co. ziehen",
+   "Planer → „📄 Exportieren“: Zeitraum frei wählen, Übersicht, Einkaufsliste und Rezepte mit Anleitung als PDF, Übersicht auch als Bild"
+  ]
+ },
+ {
   "v": "2.5",
   "d": "09.12.2026",
   "items": [
