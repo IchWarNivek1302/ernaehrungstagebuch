@@ -1,5 +1,15 @@
 [
  {
+  "v": "2.7",
+  "d": "09.12.2026",
+  "items": [
+   "Vorlagen mit mehreren Teilen: Haken „Als ein Eintrag“ → im Tagebuch steht z. B. nur „Kaffee mit Milch“ mit allen Werten zusammen (wird je Vorlage gemerkt)",
+   "Einstellungen → 🥫 Lebensmittel: „Meine“ und „Alle“ durchsuchen und Werte ändern. Was du änderst, landet bei „Meine“. Filter „⚠ Verdächtig“ zeigt Werte, die nicht zusammenpassen",
+   "Beim Ändern eines Lebensmittels: „✨ KI prüfen“ zeigt jetzt → KI und übernimmt auf Wunsch",
+   "Plus: Die Suche rutscht beim Tippen nicht mehr halb unter den oberen Rand"
+  ]
+ },
+ {
   "v": "2.6",
   "d": "09.12.2026",
   "items": [
