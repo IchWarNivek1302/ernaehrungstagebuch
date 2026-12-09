@@ -1,5 +1,16 @@
 [
  {
+  "v": "2.5",
+  "d": "09.12.2026",
+  "items": [
+   "Planen beim Eintragen: Liegt die Uhrzeit in der Zukunft, ist der Haken „📅 Geplant“ gesetzt. Haken raus = gleich eintragen. Standard einstellbar unter Einstellungen → Heute (braucht Script 2.2)",
+   "Geplantes steht auf Heute direkt in seiner Mahlzeit, an der geplanten Uhrzeit. „Eintragen“ antippen, fertig",
+   "Was bis zum nächsten Tag weder eingetragen noch gelöscht ist, trägt die App beim Öffnen automatisch so ein wie geplant",
+   "Gewicht: „Ziel“ unter der Grafik antippen, dann zoomt sie heraus, bis das Ziel zu sehen ist",
+   "Personen verwalten (nur Besitzer): „Wer sieht wen beim Teilen“ einstellen (braucht Script 2.2)"
+  ]
+ },
+ {
   "v": "2.4",
   "d": "09.12.2026",
   "items": [
