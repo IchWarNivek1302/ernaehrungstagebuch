@@ -1,5 +1,14 @@
 [
  {
+  "v": "2.4",
+  "d": "09.12.2026",
+  "items": [
+   "Beschwerden ändern oder löschen: auf Heute die Beschwerde antippen, in der Auswertung „Ändern“ (braucht Script 2.1)",
+   "Einkaufsliste nach Laufweg im Laden: Obst & Gemüse zuerst, Tiefkühl am Schluss. Reihenfolge selbst ändern unter Einstellungen → Einkaufs-Kategorien",
+   "Design anpassen: Die Farbverläufe der Regler gehen jetzt mit, wenn du einen anderen Regler verschiebst"
+  ]
+ },
+ {
   "v": "2.3",
   "d": "08.12.2026",
   "items": [
