@@ -1,5 +1,12 @@
 [
  {
+  "v": "3.1",
+  "d": "11.12.2026",
+  "items": [
+   "Behoben: Die App startete leer und musste erst aktualisiert werden. Der Speicher auf dem Gerät war mit Rezept-Bildern voll, dadurch konnte der letzte Stand nicht mehr gespeichert werden. Bilder belegen jetzt höchstens einen Teil des Speichers, und bei Platzmangel räumt die App sie selbst weg"
+  ]
+ },
+ {
   "v": "3.0",
   "d": "11.12.2026",
   "items": [
