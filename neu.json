@@ -1,5 +1,18 @@
 [
  {
+  "v": "3.0",
+  "d": "11.12.2026",
+  "items": [
+   "Woche und Monat: neue Karte „Gespart“ – wie viel du gegenüber deinem Verbrauch tatsächlich eingespart hast, und die Prognose bis Wochen- bzw. Monatsende (Rest mit Tagesziel, mit „inkl. Geplantem“ mit dem Geplanten)",
+   "Gewicht: „Tief und Hoch“ mit eigenem Zeitraum – 7, 14, 30, 90 Tage, 1 Jahr oder eigene Anzahl Tage (Trends → Anpassen)",
+   "Plan verschieben: jetzt ab Tag und Mahlzeit, um Mahlzeiten (Fr Abend → Sa Mittag, Frühstück und Snacks bleiben) oder um ganze Tage (Fr Abend → Sa Abend)",
+   "Zuletzt gegessen: Der Stift steht immer neben dem Namen. Fehlt das Lebensmittel in der Datenbank (z. B. von der KI geschätzt), legt der Stift es aus dem Eintrag neu an",
+   "Rückmeldungen: 📋 an jeder Meldung und „Alle offenen kopieren“ (nur für dich)",
+   "Im (!)-Fenster: „Letzte Meldungen“ – die Hinweise, die unten kurz aufploppen, zum Nachlesen",
+   "Script 2.4: repariert verrutschte Formeln in den Tabellen selbst (Tagesansicht zeigte sonst „keine Einträge“)"
+  ]
+ },
+ {
   "v": "2.9",
   "d": "10.12.2026",
   "items": [
