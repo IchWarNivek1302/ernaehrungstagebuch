@@ -1,5 +1,21 @@
 [
  {
+  "v": "3.2",
+  "d": "12.12.2026",
+  "t": "Performance Update – App schneller machen",
+  "items": [
+   "Die App lädt deutlich schneller. Das Script öffnet nicht mehr bei jedem Laden alle Tabellen, liest Rezept-Bilder nur noch einmal und hält Kochbuch, Rückmeldungen und geteilte Rezepte bis zu 6 Stunden bereit (dafür das neue Script 2.5 einspielen)",
+   "Schnell-Check: Kommst du in die App zurück, fragt sie erst, ob sich seit dem letzten Laden überhaupt etwas geändert hat. Wenn nicht, ist sie in etwa einer Sekunde fertig. Der Aktualisieren-Knopf lädt weiter immer alles frisch",
+   "Nach dem Eintragen lädt die App erst neu, wenn ein paar Sekunden Ruhe ist, statt nach jeder einzelnen Änderung. Das spart Akku und Wartezeit",
+   "Wer die App länger nicht geöffnet hat, sieht sofort den letzten Stand mit dem Hinweis „Stand vom …“ statt einer leeren Seite",
+   "Training wird erst geladen, wenn du es öffnest (oder den Monat ansiehst), und dann 2 Stunden gemerkt",
+   "Lebensmittel-Liste und Rezept-Bilder liegen jetzt im großen Speicher des Geräts. Der Fehler „startet leer“ kann so nicht wiederkommen",
+   "Formel-Reparatur in den Ansichten und „Claude verbunden?“ laufen jetzt jede Nacht um 2 Uhr statt beim Laden",
+   "Behoben: Einkaufsliste, Rezept-Text und Verbindungslink ließen sich seit 3.0 nicht mehr kopieren",
+   "Aufgeräumt: Scherz-Funktion und alter, ungenutzter Code entfernt, App-Symbole kleiner (Updates laden schneller)"
+  ]
+ },
+ {
   "v": "3.1",
   "d": "11.12.2026",
   "items": [

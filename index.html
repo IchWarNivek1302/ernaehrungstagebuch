@@ -2246,7 +2246,7 @@ button.more{display:block;width:100%;text-align:center}
 #view .plrow .pitem.plmain,.plrow .pitem.plmain{flex-direction:row;align-items:center;gap:10px;padding:2px 0;margin:0;background:transparent;border:0;border-radius:0;box-shadow:none}
 .hz.fut .meal .items{opacity:1}.hz.fut .meal .items .item{opacity:.55}
 .items>.plrow:first-child{margin-top:8px}.items>.plrow:last-child{margin-bottom:8px}
-/* 2.6: inkl. Geplantem, Ziehen, Export, Scherz */
+/* 2.6: inkl. Geplantem, Ziehen, Export */
 .plrow[draggable]{cursor:grab}.plrow.dragging-src{opacity:.4}
 .plrow.wp .pln b{color:var(--ink);opacity:.62}
 .plval{flex:none;text-align:right;line-height:1.2;opacity:.62}
@@ -2270,30 +2270,6 @@ button.more{display:block;width:100%;text-align:center}
   #print .pexw{color:#666;margin:0 0 4px;font-size:9pt}
   #print .pexcols{display:flex;gap:18px}#print .pexcols ul{flex:0 0 38%;margin:0;padding-left:16px}#print .pexcols ol{flex:1;margin:0;padding-left:18px}
 }
-/* Scherz */
-.gag{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;pointer-events:none;transition:opacity .35s;overflow:auto}
-.gag.on{opacity:1;pointer-events:auto}
-.gag.g1{background:repeating-linear-gradient(135deg,#C62828 0 26px,#B71C1C 26px 52px)}
-.gag.g2{background:#FFF6D6}.gag.g3{background:#E8F5E9}
-.gag-box{position:relative;max-width:420px;width:100%;text-align:center;color:#fff}
-.gag.g2 .gag-box,.gag.g3 .gag-box{color:#1E2320}
-.gag-warn{font-size:58px;line-height:1;animation:gagPulse 1s infinite alternate}
-.gag h1{font-size:34px;line-height:1.05;margin:8px 0 10px;font-weight:900;letter-spacing:.5px;text-shadow:0 2px 0 rgba(0,0,0,.25)}
-.gag .gag-v{font-size:44px;color:#C62828;text-shadow:none;animation:gagPulse .6s infinite alternate}
-.gag .gag-paid{color:#2E7D32;text-shadow:none}
-.gag-l{font-size:15.5px;margin:0 0 14px;line-height:1.4}
-.gag-offer{background:rgba(255,255,255,.96);color:#1E2320;border-radius:16px;padding:14px;margin:0 0 14px;text-align:left}
-.gag-offer b{font-size:16px}.gag-price{font-size:28px;font-weight:900;color:#C62828;margin:4px 0 0}.gag-price s{font-size:16px;color:#999;font-weight:600}
-.gag-offer small{color:#777}.gag-offer ul{margin:8px 0 0;padding-left:0;list-style:none;font-size:13.5px;line-height:1.55}
-.gag-b{display:block;width:100%;margin:8px 0 0;padding:13px;border-radius:14px;font-weight:800;font-size:15.5px;background:#fff;color:#B71C1C;box-shadow:0 2px 0 rgba(0,0,0,.2)}
-.gag-pay{background:#FFD54F;color:#4E342E;font-size:17px}
-.gag.g2 .gag-b{background:#fff;color:#1E2320;border:1px solid #e5d9b0}.gag.g2 .gag-ok{background:#2E5D50;color:#fff;border:0}
-.gag-x{position:absolute;top:-6px;right:-4px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.25);color:#fff;font-size:18px}
-.gag-img{width:min(280px,80vw);border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.25);transform:rotate(-3deg)}
-.gag-cd{font-size:96px;font-weight:900;color:#2E7D32;line-height:1;margin-top:10px;animation:gagPulse .5s infinite alternate}
-.gagc.wait{background:color-mix(in srgb,var(--warn) 20%,var(--soft))}.gagc.seen{background:var(--brand-soft);color:var(--brand)}.gagc.off{opacity:.6}
-@keyframes gagPulse{from{transform:scale(1)}to{transform:scale(1.08)}}
-@media (prefers-reduced-motion:reduce){.gag-warn,.gag .gag-v,.gag-cd{animation:none}}
 /* 2.7: Lebensmittel-Liste, KI prüfen, Vorlage als ein Eintrag */
 .fmsec{display:flex;align-items:center;gap:10px;width:100%;padding:14px 2px;border:0;border-top:1px solid var(--line);background:none;text-align:left;color:inherit;font:inherit;cursor:pointer}
 .fmsec>span:nth-child(2){flex:1;min-width:0}
@@ -2370,6 +2346,12 @@ button.more{display:block;width:100%;text-align:center}
 .tlr small{display:block;color:var(--muted);font-size:11px}
 .tlr.err{background:var(--bad-soft)}
 .tlr.err small{color:var(--bad)}
+/* 3.2: Performance Update */
+.neut{font-weight:700;color:var(--brand);margin:2px 0 2px}
+.stale{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto 0;padding:5px 12px;width:max-content;max-width:calc(100% - 24px);
+  border-radius:999px;background:var(--soft);color:var(--muted);font-size:12.5px}
+.stale .sp{width:12px;height:12px;border-width:2px}
+.trload{display:flex;align-items:center;gap:8px}
 </style>
 </head>
 <body>
@@ -2397,7 +2379,7 @@ button.more{display:block;width:100%;text-align:center}
 <div class="toast" id="toast"></div>
 
 <script>
-const NEU_LOG=[{"v": "3.1", "d": "11.12.2026", "items": ["Behoben: Die App startete leer und musste erst aktualisiert werden. Der Speicher auf dem Gerät war mit Rezept-Bildern voll, dadurch konnte der letzte Stand nicht mehr gespeichert werden. Bilder belegen jetzt höchstens einen Teil des Speichers, und bei Platzmangel räumt die App sie selbst weg"]}, {"v": "3.0", "d": "11.12.2026", "items": ["Woche und Monat: neue Karte „Gespart“ – wie viel du gegenüber deinem Verbrauch tatsächlich eingespart hast, und die Prognose bis Wochen- bzw. Monatsende (Rest mit Tagesziel, mit „inkl. Geplantem“ mit dem Geplanten)", "Gewicht: „Tief und Hoch“ mit eigenem Zeitraum – 7, 14, 30, 90 Tage, 1 Jahr oder eigene Anzahl Tage (Trends → Anpassen)", "Plan verschieben: jetzt ab Tag und Mahlzeit, um Mahlzeiten (Fr Abend → Sa Mittag, Frühstück und Snacks bleiben) oder um ganze Tage (Fr Abend → Sa Abend)", "Zuletzt gegessen: Der Stift steht immer neben dem Namen. Fehlt das Lebensmittel in der Datenbank (z. B. von der KI geschätzt), legt der Stift es aus dem Eintrag neu an", "Rückmeldungen: 📋 an jeder Meldung und „Alle offenen kopieren“ (nur für dich)", "Im (!)-Fenster: „Letzte Meldungen“ – die Hinweise, die unten kurz aufploppen, zum Nachlesen", "Script 2.4: repariert verrutschte Formeln in den Tabellen selbst (Tagesansicht zeigte sonst „keine Einträge“)"]}, {"v": "2.9", "d": "10.12.2026", "items": ["Einstellungen → Lebensmittel: Unter „Meine“ ein Lebensmittel nach rechts wischen (PC: mit der Maus ziehen) nimmt es aus „Meine“. Es bleibt mit seinen Werten unter „Alle“, „Rückgängig“ holt es zurück"]}, {"v": "2.8", "d": "10.12.2026", "items": ["Einkaufsliste: Gleiches Rezept kurz hintereinander (z. B. abends und am nächsten Mittag) steht nur einmal drauf – einmal kochen, Rest 🥡. Wie viele Tage, stellst du unter „Portionen“ oder Einstellungen → Einkaufsliste ein (für Mealprep länger)", "Schon gekocht (z. B. gestern) kommt nicht mehr auf die Liste. Jedes Rezept lässt sich unter „Portionen“ abhaken, jeder Termin auf „neu kochen“ oder „ist Rest“ stellen", "Export: Rezept-Bilder in Übersicht und Rezepten, jedes Rezept nur einmal, Einkaufsliste wahlweise nur für Gerichte ab heute", "„inkl. Geplantem“: Eiweiß, KH, Fett und „Mehr Werte“ zeigen beim Antippen auch das Geplante", "Bug/Wunsch: Der Text bleibt drin, wenn du das Fenster schließt. ✕ löscht ihn", "PC: Leisten (Foto/KI/Mikro, Häufig …) mit dem Mausrad, durch Ziehen oder mit ‹ › seitlich scrollen"]}, {"v": "2.7", "d": "09.12.2026", "items": ["Vorlagen mit mehreren Teilen: Haken „Als ein Eintrag“ → im Tagebuch steht z. B. nur „Kaffee mit Milch“ mit allen Werten zusammen (wird je Vorlage gemerkt)", "Einstellungen → 🥫 Lebensmittel: „Meine“ und „Alle“ durchsuchen und Werte ändern. Was du änderst, landet bei „Meine“. Filter „⚠ Verdächtig“ zeigt Werte, die nicht zusammenpassen", "Beim Ändern eines Lebensmittels: „✨ KI prüfen“ zeigt jetzt → KI und übernimmt auf Wunsch", "Plus: Die Suche rutscht beim Tippen nicht mehr halb unter den oberen Rand"]}, {"v": "2.6", "d": "09.12.2026", "items": ["Geplantes auf Heute am PC mit der Maus in eine andere Mahlzeit ziehen (Handy: lange drücken → Verschieben)", "Ring antippen („inkl. Geplantem“): Geplantes zeigt alle Werte wie ein Eintrag, grau, und die Mahlzeit rechnet es mit („davon … geplant“)", "Aus Versehen eingetragen? Eintrag antippen → Ändern → „Wieder als geplant“", "Planer am PC: Gerichte auch auf „+ Mittag“ & Co. ziehen", "Planer → „📄 Exportieren“: Zeitraum frei wählen, Übersicht, Einkaufsliste und Rezepte mit Anleitung als PDF, Übersicht auch als Bild"]}, {"v": "2.5", "d": "09.12.2026", "items": ["Planen beim Eintragen: Liegt die Uhrzeit in der Zukunft, ist der Haken „📅 Geplant“ gesetzt. Haken raus = gleich eintragen. Standard einstellbar unter Einstellungen → Heute (braucht Script 2.2)", "Geplantes steht auf Heute direkt in seiner Mahlzeit, an der geplanten Uhrzeit. „Eintragen“ antippen, fertig", "Was bis zum nächsten Tag weder eingetragen noch gelöscht ist, trägt die App beim Öffnen automatisch so ein wie geplant", "Gewicht: „Ziel“ unter der Grafik antippen, dann zoomt sie heraus, bis das Ziel zu sehen ist", "Personen verwalten (nur Besitzer): „Wer sieht wen beim Teilen“ einstellen (braucht Script 2.2)"]}, {"v": "2.4", "d": "09.12.2026", "items": ["Beschwerden ändern oder löschen: auf Heute die Beschwerde antippen, in der Auswertung „Ändern“ (braucht Script 2.1)", "Einkaufsliste nach Laufweg im Laden: Obst & Gemüse zuerst, Tiefkühl am Schluss. Reihenfolge selbst ändern unter Einstellungen → Einkaufs-Kategorien", "Design anpassen: Die Farbverläufe der Regler gehen jetzt mit, wenn du einen anderen Regler verschiebst"]}, {"v": "2.3", "d": "08.12.2026", "items": ["Verschieben ist jetzt dezenter: Geplantes Gericht auf Heute lange drücken (am PC Rechtsklick) → „→ Auf morgen“. Im Planer steht „Plan verschieben …“ klein unter den Knöpfen"]}, {"v": "2.2", "d": "08.12.2026", "items": ["„vorläufig“ und „unvollständig“ antippen (am PC drüberfahren): Die App sagt, warum, und hilft gleich: KI nachpflegen, Nährwerttabelle fotografieren, selbst nachtragen oder ignorieren", "Ignorieren nimmt die Plakette jetzt wirklich weg, auch bei „unvollständig“", "Heute: Geplantes mit „→ Morgen“ auf den nächsten Tag schieben. Im geplanten Gericht gibt es dafür „→ Auf morgen“", "Planer: „⇥ Plan verschieben“ schiebt einen Tag oder alles ab einem Tag um ein paar Tage vor oder zurück (Gegessenes bleibt)", "Beschwerden: Die Vermutung schaut auf den zeitlichen Ablauf. Es zählt nur, was in den 8 Stunden davor gegessen oder getrunken wurde, und je näher davor, desto mehr. Was danach kam, zählt nicht"]}, {"v": "2.1", "d": "08.12.2026", "items": ["Getränke: Jedes Mal eine eigene Zeile mit Uhrzeit (Espresso um 8 und um 11). Stapeln („2×“) geht wieder unter Einstellungen → Heute", "Portionen ändern (Einkaufen, Planer): Das Fenster springt nicht mehr nach oben, schnelles Tippen geht", "Einkaufsliste: weniger Text, „Portionen je Rezept ändern“ gut sichtbar oben, Knöpfe „Leeren“ und „↺ Liste zurückholen“", "Einkaufsliste: Mit ⇄ eine Zutat in eine andere Kategorie verschieben, die App merkt es sich", "Eigene Kategorien anlegen (z. B. Haushalt, Drogerie), auch unter Einstellungen → Einkaufs-Kategorien"]}, {"v": "2.0", "d": "08.12.2026", "items": ["Einkaufsliste direkt aus dem Planer öffnen. Eigene Sachen dazuschreiben (z. B. Tempos), sie bleiben stehen, bis du sie abhakst oder löschst", "Einkaufsliste: „Liste leeren“ und „Liste zurücksetzen“, Teilen wie bisher (eigene Sachen kommen mit)", "Einkaufsliste erkennt Gleiches: Ei und Eier, Tomate und Tomaten stehen nur noch einmal da", "Planen: neuer Reiter „Lebensmittel“, z. B. Schlemmerfilet + 100 g Pommes. Beim Essen wird es direkt eingetragen, auf Wunsch kommt es auf die Einkaufsliste", "Wochenplan: Was du schon vorab eingetragen hast, steht hell bei der Mahlzeit", "Woche planen: Das Raster startet leer, „Raster leeren“ macht alles mit einem Tipp weg. Punkte zeigen, wo schon etwas geplant oder eingetragen ist", "Heute: Auf den Ring tippen rechnet das Geplante mit ein (kcal, Eiweiß, KH, Fett). Nochmal tippen = nur Gegessenes", "Kochmodus: Zutaten werden in den Schritten besser gefunden (Knoblauch ↔ Knoblauchzehe, Ei ↔ Eier)"]}, {"v": "1.30", "d": "07.12.2026", "items": ["Woche: Auf den Ring („kcal übrig“) tippen zeigt die Summe der Woche – gegessen, Eiweiß, KH, Fett und dein geschätzter Verbrauch", "Planen: Mehrere Wochentage antippen, das Gericht wird gleich für alle eingeplant", "Rezept bearbeiten: Änderst du die Portionen, rechnet die App auf Wunsch alle Zutaten und Nährwerte mit hoch", "✨ Makros genau prüfen: Unter jeder geänderten Zutat steht jetzt „vorher → jetzt“. Auf Wunsch auch in deinen Lebensmitteln korrigieren", "Die KI schätzt jetzt immer auch Kohlenhydrate und Fett", "Wartet auf KI: Ein Eintrag kommt nur noch einmal ins Tagebuch, auch wenn die App auf Handy und PC offen ist", "Uhrzeit wählen: Beim Scrollen geht das Fenster nicht mehr aus Versehen zu", "Schnelleres Laden: Die App lädt nur noch einmal gleichzeitig"]}, {"v": "1.29.1", "d": "07.12.2026", "items": ["Eine Änderung, die sich nicht speichern lässt, hält nicht mehr alles andere auf: Sie wird zurückgestellt, der Rest wird gespeichert", "Einträge über „Wartet auf KI“ werden nicht mehr bei jedem Öffnen doppelt eingetragen"]}, {"v": "1.29", "d": "04.12.2026", "items": ["„Vorläufig“ geht jetzt wirklich weg: Selbst nachtragen oder „Ignorieren“ unter ✨ → Nicht gefunden nimmt es aus dem Eintrag. Findet die KI den Rest nicht, sagt sie das gleich und zeigt dir die Einträge", "Was die KI schon nachgepflegt hat und trotzdem vorläufig blieb, steht direkt unter „Nicht gefunden“ (geht nicht nochmal an die KI)"]}, {"v": "1.28", "d": "04.12.2026", "items": ["Final Release 🎉: beim ersten Öffnen eine Tour durch alles, was die App kann, auch durch das, was in den Einstellungen versteckt ist. Später wieder aufrufbar unter Einstellungen → „Was kann die App?“"]}, {"v": "1.27", "d": "04.12.2026", "items": ["Kochzeit in fünf Stufen (sehr kurz bis sehr lang). Unter Einstellungen → Kochzeit legst du selbst fest, bis wie viele Minuten was gilt", "Im Rezept: „Kochzeit“ und „Gegessen“ (warm/kalt) als Knopf zum Durchtippen. Ohne Angabe steht die Schätzung der App dabei", "Wochenplaner: Spalte „Kochen“ mit den fünf Stufen; einstellbar, ob „höchstens“ (Standard) oder „ungefähr“ so lange", "Rezepte filtern nach Kochzeit"]}, {"v": "1.26", "d": "04.12.2026", "items": ["Rezept: „Passt zu“ und warm/kalt zeigen beim erneuten Öffnen deine gespeicherte Auswahl (vorher wieder den Vorschlag der App)", "„egal“ bei warm/kalt bleibt jetzt auch „egal“"]}, {"v": "1.25", "d": "04.12.2026", "items": ["Findet die KI unsichere Werte nicht, fragt sie nicht jedes Mal neu: Die Einträge stehen im ✨ unter „Nicht gefunden“ – selbst nachtragen (jetzt mit Salz, Süßstoff, Laktose, Koffein) oder ignorieren", "Einstellungen → Heute: „Was muss eingetragen sein?“ – du legst fest, welche Zusatzwerte fehlen dürfen, ohne dass ein Eintrag „unvollständig“ ist", "Rezepte: „Passt zu“ Frühstück, Mittag, Abend, Snack und warm/kalt im Rezept einstellen; Filter dafür in Rezepte und beim Einplanen. Der Wochenplaner hält sich daran", "Eintrag antippen zeigt die Quelle (Gemini oder Claude)", "Wischen in „Passt noch“ und anderen Leisten wechselt nicht mehr den Reiter"]}, {"v": "1.24", "d": "03.12.2026", "items": ["„Makros genau prüfen“ und KI-Eintragen: Lebensmittel aus der eigenen Liste, bei denen KH oder Fett fehlen, nimmt die KI nicht mehr als Vorlage – sie schlägt die Werte selbst nach", "Passt eine Zutat nach dem Prüfen immer noch nicht, bleibt sie rot und die Meldung sagt es"]}, {"v": "1.23", "d": "03.12.2026", "items": ["Ist Gemini ausgelastet (503, „high demand“, Zeitlimit), kommt statt der roten Meldung ein Fenster: „Mit Claude machen“ oder später nochmal. Die Aufgabe (Eintrag, Rezept, Makros prüfen, Nachpflegen) wartet so lange unter „Wartet auf KI“", "Claude wird angeboten, sobald er eingerichtet ist – auch ohne „Claude als Ausweich“"]}, {"v": "1.22", "d": "03.12.2026", "items": ["Rezept bearbeiten: neuer Knopf „✨ Makros genau prüfen“ – die KI schlägt jede Zutat mit ihrer Menge neu nach, Korrekturen sind grün markiert", "Zutaten, bei denen kcal und Eiweiß/KH/Fett nicht zusammenpassen (z. B. Öl ohne Fett), sind rot markiert und werden beim Speichern von der KI mitgeprüft. Auf der Rezeptkarte steht dann „⚠ Makros prüfen“", "Neue Rezepte: nur Zutat und Menge eintragen, Werte leer lassen – die KI rechnet kcal, Eiweiß, KH und Fett aus", "Einträge aus eigenen Rezepten gelten nicht mehr als „unvollständig“ (Rezepte haben keinen Zucker usw.)", "„Mit KI eintragen“: hängt Gemini, steht nach 20 s „Gemini braucht gerade länger …“; klappt es nicht, kannst du es an Claude geben oder unter „Wartet auf KI“ ablegen – nichts geht verloren", "Script 1.13: Gemini-Versuche brechen rechtzeitig ab, statt die App warten zu lassen"]}, {"v": "1.21", "d": "03.12.2026", "items": ["KH- und Fett-Ringe verschwinden nicht mehr, wenn ein neues Ziel ohne KH/Fett gespeichert wurde – es gelten die letzten bekannten Werte weiter", "Ringfarben: kcal grüner und heller, Fett etwas dunkler – gleiche Farben in den Balken darunter"]}, {"v": "1.20", "d": "03.12.2026", "items": ["Gesamtdurchsicht auf Handy, iPhone, Tablet und PC – kleine Fehler und Unschönheiten behoben", "„Wartet auf KI“: Aufträge (Rezept anlegen, Bild suchen …) öffnen ein eigenes kleines Fenster – nur Text ändern oder löschen, ohne Menge, Mahlzeit und Uhrzeit", "Wochenrückblick: Gewicht nur noch als Veränderung (wie im Monatsrückblick und beim Teilen), nie das Körpergewicht", "Verlauf: erst die letzten 60 Tage, darunter „Weitere Tage zeigen“ – lädt mit vielen Daten schneller", "Tagebuch: „Weitere … laden“ steht wieder sauber in einer Zeile. Einstellungen → Vorlieben: normales Eingabefeld", "iPhone: kein Hineinzoomen mehr beim Antippen von Feldern, Datumsfelder wie die anderen Felder, Hinweise für Safari statt Chrome (Kamera, Person verbinden)", "Tablet: Reiterleiste nutzt die ganze Breite, keine Tastatur-Hinweise ohne Tastatur", "PC: Pfeiltasten blättern auch in die nächsten Tage, die Einführung erklärt Maus und Tasten", "Kleine Textknöpfe wie „Zurück“ lassen sich leichter treffen. Favoriten schließen auch mit der Zurück-Taste", "Schnellerer Start bei schlechtem Netz (Schriften laden nebenher)"]}, {"v": "1.19", "d": "03.12.2026", "items": ["Heute: nach vorne blättern (bis 7 Tage) und schon eintragen, was du morgen isst. Das steht blass da und zählt erst ab dem Tag – nicht in Serien und Rückblicken", "Im kcal-Ring stecken jetzt drei dünne Ringe für Eiweiß, Kohlenhydrate und Fett. Über dem Ziel läuft ein Ring weiter: Makros etwas dunkler, kcal erst leicht rot, je weiter drüber, desto kräftiger", "Die Kästchen unter dem Ring sind flacher und zeigen alle einen Balken mit Spur bis zum Ziel. Antippen (auch Zucker, Koffein & Co. unter „Mehr Werte“) zeigt, welche Lebensmittel wie viel davon hatten", "Unter jeder Mahlzeit stehen die 2 Sachen, die du um diese Uhrzeit sonst einträgst (Wochentag und Wochenende getrennt). Ein Tipp trägt ein. Abschaltbar unter Einstellungen → Heute, dort auch Getränke-Karte und Wasser-Zeile", "Versteckt: im Plus-Fenster die Symbolreihe (Mikro, ✨, Kamera, Barcode) nach links wischen → Schnell hinzufügen, nur kcal und auf Wunsch Eiweiß, KH, Fett. Die zwei kleinen Punkte darunter zeigen, dass es da weitergeht", "Lange auf das große Plus drücken: deine Favoriten um diese Uhrzeit (Top 10, auch ganze Mahlzeiten). Antippen trägt ein, › passt die Menge an", "Lebensmittel eintragen (auch nach dem Scannen): alles auf einen Blick – Menge mit − und +, Mahlzeiten in einer Zeile, „Eintragen“ bleibt unten stehen, der Stift zum Ändern der Werte ist größer und weiter weg vom ✕", "Training: lange auf eine Übung drücken → in einen anderen Plan verschieben oder kopieren", "Ist Gemini ausgelastet und Claude als Ausweich eingerichtet, sagt die App das jetzt und gibt es mit einem Tipp an Claude weiter", "„Das ist neu“ zeigt unten auch die früheren Änderungen"]}, {"v": "1.18", "d": "02.12.2026", "items": ["Rezept aus einem Link: bei „Neues Rezept → ✨ Rezept einfach hinschreiben“ einfach den Link einfügen (Chefkoch, Blogs, YouTube, TikTok). Zutaten, Schritte und Zeit kommen von der Seite, die Nährwerte rechnet die KI", "Android: im Browser, in TikTok oder YouTube auf „Teilen“ → Tagebuch – das Rezept wird direkt geholt (eventuell App einmal neu installieren, damit sie im Teilen-Menü erscheint)", "Instagram gibt den Text ohne Anmeldung leider nicht heraus: dann Screenshots von den Zutaten machen und als Foto geben", "Reste vom Vorkochen: im Kochplan „Ganzes Rezept kochen“ oder „+1 Portion für später“, die App zeigt, was übrig ist, und plant es mit einem Tipp auf eine freie Mahlzeit ein (kauft nichts doppelt)", "Heute zeigt „Im Kühlschrank“, der Wochenplan die Reste oben", "Vorwoche übernehmen: „Kochen am“ wandert jetzt mit in die neue Woche", "Braucht das neue Script 1.12"]}, {"v": "1.17", "d": "02.12.2026", "items": ["Tagebuch: sortiert nach Datum und Uhrzeit. Nachträge landen beim richtigen Tag, kein Tag steht mehr doppelt", "Mehrere Geräte: Der Wochenplan speichert nur noch die geänderten Tage. Ein Handy mit altem Stand überschreibt nicht mehr, was am PC an anderen Tagen geplant wurde", "Ist das Sheet kurz belegt, wird der Eintrag gleich nochmal geschickt statt verworfen", "Selbst eintragen: auf Wunsch gleich in deine Lebensmittel übernehmen („1 Riegel (45 g)“ wird zur Portion)", "Nährwerte ändern speichert nur, wenn du wirklich etwas geändert hast", "Kleine Knöpfe (Kochen, Einplanen, „!“, Serien) lassen sich leichter treffen; unten verdeckt der Plus-Knopf nichts mehr", "PC: Wochenplan-Kopf kompakter, Tooltips für die Knöpfe oben; Rezept-Editor mit breiterer Mengen-Spalte", "Braucht das neue Script 1.11"]}, {"v": "1.16", "d": "02.12.2026", "items": ["Falsche Werte aus dem Netz? Beim Lebensmittel auf ✏️ tippen und die Werte pro 100 g von der Packung eintragen. Wird fürs nächste Mal gespeichert", "Schon eingetragen? Eintrag antippen → Ändern → „✏️ Nährwerte ändern“; auf Wunsch wird das Lebensmittel gleich mit korrigiert", "Braucht das neue Script 1.10"]}, {"v": "1.15", "d": "02.12.2026", "items": ["Wochen- und Monatsrückblick: wie viel du seit deinem Höchststand runter hast (und seit Beginn), im Rückblick und beim Teilen – ohne dein Gewicht selbst"]}, {"v": "1.14", "d": "02.12.2026", "items": ["Einkaufsliste: Basics, die du immer daheim hast (Salz, Pfeffer, Öl …), stehen nicht mehr drauf. Mit 🏠 bei einer Zutat dazunehmen oder unten selbst eintragen", "Einkaufsliste: zeigt, welche geplanten Rezepte nicht drauf sind und warum; „Ganze Woche“ nimmt auch schon vergangene Tage mit", "Rezept bearbeiten: Menge ändern rechnet die Nährwerte automatisch mit (20 g → 30 g)", "Rezept bearbeiten: Zutat umbenannt → Werte aus der Datenbank (Reis, Nudeln & Co. roh gewogen), sonst rechnet die KI", "Rezept bearbeiten: Zutaten am Griff ⠿ verschieben", "Woche planen: Kochzeit pro Tag egal (Standard), kurz, mittel oder lang", "Woche planen: nur Rezepte ab z. B. 4 Sternen (Mehr Optionen)", "Woche planen: neue Rezepte sucht die KI jetzt auch im Web", "Woche planen: kompaktere Auswahl, Knöpfe unter „Mehr Optionen“ funktionieren wieder", "Rezeptfilter gelten überall gleich und bleiben gespeichert, bis du sie zurücksetzt", "„Öffentl. Kochbuch“ mit kleineren Knöpfen in einer Zeile"]}, {"v": "1.13", "d": "02.12.2026", "items": ["Woche planen: Kästchen antippen = planen → warm → kalt → leer, lange drücken = selbst etwas fest einplanen (📌), z. B. einen bestimmten Snack oder „Essen gehen“", "Woche planen: pro Tag „Kochen“ kurz (bis 20 min), mittel (bis 35 min) oder lang", "Woche planen: nur an bestimmten Tagen kochen, dazwischen gibt es Vorgekochtes", "Woche planen: „Rest ergänzen“ füllt nur die Lücken, wenn du schon etwas von Hand geplant hast", "Woche planen: in der Vorschau „Selbst auswählen …“ (Rezept, Vorlage oder Lebensmittel) und „Nichts (leer)“", "Woche planen: Frühstücke und Snacks ohne Rezept (z. B. Skyr mit Früchten, Shake, Proteinriegel), die du schon öfter gegessen hast, und deine Vorlagen", "Woche planen: Wünsche frei eintippen („nur 1x Hähnchen, kein Fisch“)", "Woche planen: neue Rezepte aus dem Öffentlichen Kochbuch und „✨ Neue Rezepte vorschlagen“ (Gemini, sonst Auftrag an Claude); nach dem Ausprobieren: behalten oder löschen", "Vorlieben in den Einstellungen: ♥ esse ich gern, ✕ esse ich nicht (steht auch für Claude und Gemini in der Tabelle)", "Barcode geht jetzt auch am iPhone und am PC, dazu „Strichcode fotografieren“ ohne KI", "„Das ist neu“ bei neuen Versionen"]}, {"v": "1.12", "d": "02.12.2026", "items": ["✨ Woche planen aus deinen Rezepten, mit Wischen für andere Rezepte", "🍳 Kochplan: was an welchem Tag gekocht wird, Vorkochen für spätere Tage", "Kochmodus: Rezept im Vollbild Schritt für Schritt", "Rezepte nach Portionen filtern", "Rückmeldungen sind beim „!“ zu sehen, Bilder im Öffentlichen Kochbuch"]}, {"v": "1.11", "d": "01.12.2026", "items": ["Einstellungen gelten auf allen Geräten, mit Sicherung zum Zurückholen", "Verlauf: Ø für 7, 30 oder 90 Tage", "Gewicht: erwartete Linie aus deinem Essen"]}];
+const NEU_LOG=[{"v": "3.2", "d": "12.12.2026", "t": "Performance Update – App schneller machen", "items": ["Die App lädt deutlich schneller. Das Script öffnet nicht mehr bei jedem Laden alle Tabellen, liest Rezept-Bilder nur noch einmal und hält Kochbuch, Rückmeldungen und geteilte Rezepte bis zu 6 Stunden bereit (dafür das neue Script 2.5 einspielen)", "Schnell-Check: Kommst du in die App zurück, fragt sie erst, ob sich seit dem letzten Laden überhaupt etwas geändert hat. Wenn nicht, ist sie in etwa einer Sekunde fertig. Der Aktualisieren-Knopf lädt weiter immer alles frisch", "Nach dem Eintragen lädt die App erst neu, wenn ein paar Sekunden Ruhe ist, statt nach jeder einzelnen Änderung. Das spart Akku und Wartezeit", "Wer die App länger nicht geöffnet hat, sieht sofort den letzten Stand mit dem Hinweis „Stand vom …“ statt einer leeren Seite", "Training wird erst geladen, wenn du es öffnest (oder den Monat ansiehst), und dann 2 Stunden gemerkt", "Lebensmittel-Liste und Rezept-Bilder liegen jetzt im großen Speicher des Geräts. Der Fehler „startet leer“ kann so nicht wiederkommen", "Formel-Reparatur in den Ansichten und „Claude verbunden?“ laufen jetzt jede Nacht um 2 Uhr statt beim Laden", "Behoben: Einkaufsliste, Rezept-Text und Verbindungslink ließen sich seit 3.0 nicht mehr kopieren", "Aufgeräumt: Scherz-Funktion und alter, ungenutzter Code entfernt, App-Symbole kleiner (Updates laden schneller)"]}, {"v": "3.1", "d": "11.12.2026", "items": ["Behoben: Die App startete leer und musste erst aktualisiert werden. Der Speicher auf dem Gerät war mit Rezept-Bildern voll, dadurch konnte der letzte Stand nicht mehr gespeichert werden. Bilder belegen jetzt höchstens einen Teil des Speichers, und bei Platzmangel räumt die App sie selbst weg"]}, {"v": "3.0", "d": "11.12.2026", "items": ["Woche und Monat: neue Karte „Gespart“ – wie viel du gegenüber deinem Verbrauch tatsächlich eingespart hast, und die Prognose bis Wochen- bzw. Monatsende (Rest mit Tagesziel, mit „inkl. Geplantem“ mit dem Geplanten)", "Gewicht: „Tief und Hoch“ mit eigenem Zeitraum – 7, 14, 30, 90 Tage, 1 Jahr oder eigene Anzahl Tage (Trends → Anpassen)", "Plan verschieben: jetzt ab Tag und Mahlzeit, um Mahlzeiten (Fr Abend → Sa Mittag, Frühstück und Snacks bleiben) oder um ganze Tage (Fr Abend → Sa Abend)", "Zuletzt gegessen: Der Stift steht immer neben dem Namen. Fehlt das Lebensmittel in der Datenbank (z. B. von der KI geschätzt), legt der Stift es aus dem Eintrag neu an", "Rückmeldungen: 📋 an jeder Meldung und „Alle offenen kopieren“ (nur für dich)", "Im (!)-Fenster: „Letzte Meldungen“ – die Hinweise, die unten kurz aufploppen, zum Nachlesen", "Script 2.4: repariert verrutschte Formeln in den Tabellen selbst (Tagesansicht zeigte sonst „keine Einträge“)"]}, {"v": "2.9", "d": "10.12.2026", "items": ["Einstellungen → Lebensmittel: Unter „Meine“ ein Lebensmittel nach rechts wischen (PC: mit der Maus ziehen) nimmt es aus „Meine“. Es bleibt mit seinen Werten unter „Alle“, „Rückgängig“ holt es zurück"]}, {"v": "2.8", "d": "10.12.2026", "items": ["Einkaufsliste: Gleiches Rezept kurz hintereinander (z. B. abends und am nächsten Mittag) steht nur einmal drauf – einmal kochen, Rest 🥡. Wie viele Tage, stellst du unter „Portionen“ oder Einstellungen → Einkaufsliste ein (für Mealprep länger)", "Schon gekocht (z. B. gestern) kommt nicht mehr auf die Liste. Jedes Rezept lässt sich unter „Portionen“ abhaken, jeder Termin auf „neu kochen“ oder „ist Rest“ stellen", "Export: Rezept-Bilder in Übersicht und Rezepten, jedes Rezept nur einmal, Einkaufsliste wahlweise nur für Gerichte ab heute", "„inkl. Geplantem“: Eiweiß, KH, Fett und „Mehr Werte“ zeigen beim Antippen auch das Geplante", "Bug/Wunsch: Der Text bleibt drin, wenn du das Fenster schließt. ✕ löscht ihn", "PC: Leisten (Foto/KI/Mikro, Häufig …) mit dem Mausrad, durch Ziehen oder mit ‹ › seitlich scrollen"]}, {"v": "2.7", "d": "09.12.2026", "items": ["Vorlagen mit mehreren Teilen: Haken „Als ein Eintrag“ → im Tagebuch steht z. B. nur „Kaffee mit Milch“ mit allen Werten zusammen (wird je Vorlage gemerkt)", "Einstellungen → 🥫 Lebensmittel: „Meine“ und „Alle“ durchsuchen und Werte ändern. Was du änderst, landet bei „Meine“. Filter „⚠ Verdächtig“ zeigt Werte, die nicht zusammenpassen", "Beim Ändern eines Lebensmittels: „✨ KI prüfen“ zeigt jetzt → KI und übernimmt auf Wunsch", "Plus: Die Suche rutscht beim Tippen nicht mehr halb unter den oberen Rand"]}, {"v": "2.6", "d": "09.12.2026", "items": ["Geplantes auf Heute am PC mit der Maus in eine andere Mahlzeit ziehen (Handy: lange drücken → Verschieben)", "Ring antippen („inkl. Geplantem“): Geplantes zeigt alle Werte wie ein Eintrag, grau, und die Mahlzeit rechnet es mit („davon … geplant“)", "Aus Versehen eingetragen? Eintrag antippen → Ändern → „Wieder als geplant“", "Planer am PC: Gerichte auch auf „+ Mittag“ & Co. ziehen", "Planer → „📄 Exportieren“: Zeitraum frei wählen, Übersicht, Einkaufsliste und Rezepte mit Anleitung als PDF, Übersicht auch als Bild"]}, {"v": "2.5", "d": "09.12.2026", "items": ["Planen beim Eintragen: Liegt die Uhrzeit in der Zukunft, ist der Haken „📅 Geplant“ gesetzt. Haken raus = gleich eintragen. Standard einstellbar unter Einstellungen → Heute (braucht Script 2.2)", "Geplantes steht auf Heute direkt in seiner Mahlzeit, an der geplanten Uhrzeit. „Eintragen“ antippen, fertig", "Was bis zum nächsten Tag weder eingetragen noch gelöscht ist, trägt die App beim Öffnen automatisch so ein wie geplant", "Gewicht: „Ziel“ unter der Grafik antippen, dann zoomt sie heraus, bis das Ziel zu sehen ist", "Personen verwalten (nur Besitzer): „Wer sieht wen beim Teilen“ einstellen (braucht Script 2.2)"]}, {"v": "2.4", "d": "09.12.2026", "items": ["Beschwerden ändern oder löschen: auf Heute die Beschwerde antippen, in der Auswertung „Ändern“ (braucht Script 2.1)", "Einkaufsliste nach Laufweg im Laden: Obst & Gemüse zuerst, Tiefkühl am Schluss. Reihenfolge selbst ändern unter Einstellungen → Einkaufs-Kategorien", "Design anpassen: Die Farbverläufe der Regler gehen jetzt mit, wenn du einen anderen Regler verschiebst"]}, {"v": "2.3", "d": "08.12.2026", "items": ["Verschieben ist jetzt dezenter: Geplantes Gericht auf Heute lange drücken (am PC Rechtsklick) → „→ Auf morgen“. Im Planer steht „Plan verschieben …“ klein unter den Knöpfen"]}, {"v": "2.2", "d": "08.12.2026", "items": ["„vorläufig“ und „unvollständig“ antippen (am PC drüberfahren): Die App sagt, warum, und hilft gleich: KI nachpflegen, Nährwerttabelle fotografieren, selbst nachtragen oder ignorieren", "Ignorieren nimmt die Plakette jetzt wirklich weg, auch bei „unvollständig“", "Heute: Geplantes mit „→ Morgen“ auf den nächsten Tag schieben. Im geplanten Gericht gibt es dafür „→ Auf morgen“", "Planer: „⇥ Plan verschieben“ schiebt einen Tag oder alles ab einem Tag um ein paar Tage vor oder zurück (Gegessenes bleibt)", "Beschwerden: Die Vermutung schaut auf den zeitlichen Ablauf. Es zählt nur, was in den 8 Stunden davor gegessen oder getrunken wurde, und je näher davor, desto mehr. Was danach kam, zählt nicht"]}, {"v": "2.1", "d": "08.12.2026", "items": ["Getränke: Jedes Mal eine eigene Zeile mit Uhrzeit (Espresso um 8 und um 11). Stapeln („2×“) geht wieder unter Einstellungen → Heute", "Portionen ändern (Einkaufen, Planer): Das Fenster springt nicht mehr nach oben, schnelles Tippen geht", "Einkaufsliste: weniger Text, „Portionen je Rezept ändern“ gut sichtbar oben, Knöpfe „Leeren“ und „↺ Liste zurückholen“", "Einkaufsliste: Mit ⇄ eine Zutat in eine andere Kategorie verschieben, die App merkt es sich", "Eigene Kategorien anlegen (z. B. Haushalt, Drogerie), auch unter Einstellungen → Einkaufs-Kategorien"]}];
 /* ================= Grundlagen ================= */
 const MEALS=['Frühstück','Mittagessen','Abendessen','Snacks / Sonstiges','Getränke'];
 const DRINK_MEAL='Getränke',PLAN_MEALS=MEALS.slice(0,4);   /* 1.4: Getränke = über den Tag getrunken; Wochenplan bleibt bei 4 Mahlzeiten */
@@ -2463,7 +2445,7 @@ function navTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{}
 function topTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{},top=navTopOf(s);return tabOrder(s).filter(key=>tabOn(key,s)&&top.includes(key)).map(key=>ALL_TABS.find(t=>t[0]===key));}
 
 var DEMO_IMG={};
-const APP_VERSION='3.1';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
+const APP_VERSION='3.2';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
 const MIN_SCRIPT=54;   /* so neu muss Code.gs mindestens sein */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2637,9 +2619,12 @@ function frequent(){
 function loadFoods(){
   if(S.foods)return Promise.resolve(S.foods);
   if(S.foodsP)return S.foodsP;
-  const c=store.get(FOODS);
-  if(c&&c.count===S.data.foodsCount&&(c.rev||0)===(S.data.foodsRev||0)){S.foods=prepFoods(c.foods);return Promise.resolve(S.foods);}
-  S.foodsP=call('getFoods').then(r=>{store.set(FOODS,r);S.foods=prepFoods(r.foods);S.foodsP=null;return S.foods;}).catch(e=>{S.foodsP=null;throw e;});
+  /* 3.2: Kopie im großen Speicher (bigGet/bigSet, p_320) statt localStorage */
+  const ok=c=>c&&Array.isArray(c.foods)&&c.count===S.data.foodsCount&&(c.rev||0)===(S.data.foodsRev||0);
+  S.foodsP=bigGet(FOODS).then(c=>{
+    if(ok(c)){S.foods=prepFoods(c.foods);S.foodsP=null;return S.foods;}
+    return call('getFoods').then(r=>{bigSet(FOODS,r);S.foods=prepFoods(r.foods);S.foodsP=null;return S.foods;});
+  }).catch(e=>{S.foodsP=null;throw e;});
   return S.foodsP;
 }
 const norm=s=>String(s||'').toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[̀-ͯ]/g,'');
@@ -2947,7 +2932,7 @@ const L={
   deleteWeight(it){const real=resolveId(it.row);const hit=S.data.weights.find(x=>x.row===it.row||(real!==null&&x.row===real));if(!hit)return {};
     S.data.weights=S.data.weights.filter(x=>x!==hit);if(typeof hit.row==='number')S.data.weights.forEach(x=>{if(typeof x.row==='number'&&x.row>hit.row)x.row--;});return {};},
   addFood(rec){if(S.foods){S.foods.push({f:foodFromRow(rec),k:norm(rec[0]+' '+rec[1])});}S.data.foodsCount=(S.data.foodsCount||0)+1;
-    const c=store.get(FOODS);if(c){c.foods.push(foodFromRow(rec));c.count=S.data.foodsCount;store.set(FOODS,c);}return {};},
+    foodsCacheUpd(rows=>rows.push(foodFromRow(rec)),{count:S.data.foodsCount});return {};},
   setFoodUnit(q){uApplyLocal(q.name,q.brand||'',q.unit,q.g,q.label);return {};},
   updateFood(q){foodApplyLocal(q.name,q.brand||'',q.v);return {};},
   settleRows(items,how){(items||[]).forEach(it=>{const r=findRow(it.row);if(r)r[5]=unPrelim(r[5],how==='hand'?'selbst nachgetragen':'Rest unbekannt');});return {};},
@@ -3066,30 +3051,51 @@ function updateSyncBadge(){
   const n=Q.q.length;b.dataset.n=n?String(n):'';b.classList.toggle('pending',!!n);b.classList.toggle('offline',!!n&&Q.fails>0);
   b.classList.toggle('spin',Q.busy&&!Q.fails);
 }
-/* Stiller Abgleich mit dem Sheet, wenn nichts mehr wartet */
+/* Stiller Abgleich mit dem Sheet, wenn nichts mehr wartet.
+   3.2: erst nach etwas Ruhe – 4 s nach der letzten Änderung, 3 s nach dem letzten Tippen und kein Fenster offen (höchstens 45 s
+   warten). Vorher lud die App nach JEDER Änderung alles neu (6–16 s) und warf das Ergebnis weg, wenn inzwischen die nächste kam.
+   now = nach einem Fehler: gleich laden, damit nichts Falsches stehen bleibt. */
+let RS_FIRST=0;
 function scheduleResync(now){
   clearTimeout(Q.rt);
-  Q.rt=setTimeout(()=>resync(),now?200:1500);
+  if(now){RS_FIRST=0;Q.rt=setTimeout(()=>resync(false,{full:true}),200);return;}
+  if(!RS_FIRST)RS_FIRST=Date.now();
+  Q.rt=setTimeout(rsQuiet,4000);
 }
-function resync(manual){
+function rsQuiet(){
+  const ui=Date.now()-(S.lastAct||0)<3000||!!S.sheetOpen;
+  if(ui&&Date.now()-RS_FIRST<45000){Q.rt=setTimeout(rsQuiet,2000);return;}
+  RS_FIRST=0;resync(false,{full:true});
+}
+['pointerdown','keydown'].forEach(t=>document.addEventListener(t,()=>{S.lastAct=Date.now();},{capture:true,passive:true}));
+/* manual = Aktualisieren-Knopf (alles frisch, auch der Zwischenspeicher im Script). o.spin = Knopf drehen lassen.
+   3.2: o.check = erst der Schnell-Check (nur beim Start und beim Zurückkehren in die App): Script ab 58 sagt in ~1 s „unverändert“,
+   wenn sich seit dem letzten vollen Laden (höchstens 30 min her) nichts geändert hat. Nach eigenen Änderungen immer voll laden. */
+const RS_CHECK_MS=30*60000;
+function resync(manual,o){
+  o=o||{};
   if(!LIVE)return Promise.resolve();
   if(Q.q.length||Q.busy){const st=Q.q.find(o=>(o.pk||0)>=3);
     if(manual&&st)toast('Eine Änderung ('+st.fn+') klemmt schon lange. Der Rest wird gespeichert.',true,{label:'Verwerfen',fn:()=>{const i=Q.q.indexOf(st);if(i>=0)Q.q.splice(i,1);qSave();Q.ver++;updateSyncBadge();pump();}});
     else if(manual)toast('Speichere noch '+Q.q.length+' Änderung'+(Q.q.length>1?'en':'')+' …');
     if(manual)Q.q.forEach(o=>{if(o.hold&&!(o.pk>=3))o.hold=0;});pump();return Promise.resolve();}
-  const v=Q.ver;if(manual){$('#btnReload').classList.add('spin');clearTimeout(S.spinT);S.spinT=setTimeout(()=>$('#btnReload').classList.remove('spin'),25000);}
-  if(S.gdP){S.gdAgain=true;const off=()=>{if(manual)$('#btnReload').classList.remove('spin');};return S.gdP.then(off,off);}   /* 1.30: läuft schon ein Laden, nicht ein zweites starten */
-  return getDataOnce().then(d=>{
+  const v=Q.ver,spin=manual||o.spin;if(spin){$('#btnReload').classList.add('spin');clearTimeout(S.spinT);S.spinT=setTimeout(()=>$('#btnReload').classList.remove('spin'),25000);}
+  if(S.gdP){S.gdAgain=true;const off=()=>{if(spin)$('#btnReload').classList.remove('spin');};return S.gdP.then(off,off);}   /* 1.30: läuft schon ein Laden, nicht ein zweites starten */
+  const chk=!manual&&o.check&&S.data&&S.data.stamp&&Date.now()-(+S.data.fullAt||0)<RS_CHECK_MS;
+  return getDataOnce({fresh:!!manual,stamp:chk?S.data.stamp:''}).then(d=>{
     $('#btnReload').classList.remove('spin');S.lastSync=Date.now();
+    if(d&&d.same){if(S.gdAgain){S.gdAgain=false;scheduleResync();}return;}   /* 3.2: nichts geändert */
     const ok=Q.ver===v&&!Q.q.length&&!S.setPend;
     if(ok){if(S.older){S.data=d;mergeOlder();d=S.data;}apply(d);if(manual)toast('Aktualisiert');}
-    if(S.gdAgain){S.gdAgain=false;if(!ok)setTimeout(()=>resync(),300);}
-  }).catch(e=>{S.gdAgain=false;$('#btnReload').classList.remove('spin');if(manual)toast(e.message,true);});
+    if(S.gdAgain){S.gdAgain=false;if(!ok)scheduleResync();}
+  }).catch(e=>{S.gdAgain=false;$('#btnReload').classList.remove('spin');if(manual)toast(e.message,true);else if(S.staleOn)toast('Keine Verbindung, zeige gespeicherten Stand.',true);});
 }
-/* 1.30: höchstens ein getData gleichzeitig (es dauert lange; parallele Läufe bremsen sich gegenseitig) */
-function getDataOnce(){
+/* 1.30: höchstens ein getData gleichzeitig (es dauert lange; parallele Läufe bremsen sich gegenseitig)
+   3.2: lazyTr = Training erst beim Öffnen (getTraining), wantStamp = Stempel für den Schnell-Check mitschicken */
+function getDataOnce(o){
   if(S.gdP)return S.gdP;
-  const p=(LIVE?api(CONN.url,CONN.key,'getData',[]):call('getData'));
+  o=o||{};const opts={lazyTr:1,wantStamp:1};if(o.stamp)opts.stamp=o.stamp;if(o.fresh)opts.fresh=1;
+  const p=(LIVE?api(CONN.url,CONN.key,'getData',[opts]):call('getData',opts));
   S.gdP=p;const clr=()=>{if(S.gdP===p)S.gdP=null;};p.then(d=>{clr();if(d&&d.timing)S.gdTiming=d.timing;},clr);
   return p;
 }
@@ -3792,9 +3798,10 @@ function shrinkImage(file,max,q){
         c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q));};im.src=fr.result;};fr.readAsDataURL(file);});
 }
 function shrinkDataUrl(url,max,q){return new Promise(res=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q));};im.onerror=()=>res(null);im.src=url;});}
-const imgCache=id=>{if(DEMO_IMG[id])return DEMO_IMG[id];try{return localStorage.getItem(IMG_PREFIX+id);}catch(e){return null;}};
+/* 3.2: Bilder liegen im großen Speicher (IndexedDB, p_320) und beim Arbeiten im Speicher der App */
+const imgCache=id=>imgMem(id);
 /* 3.1: Bilder nur bis ca. 2 Mio. Zeichen Gesamtbelegung zwischenspeichern, damit der gespeicherte Stand (et-cache) immer Platz hat */
-function imgStore(id,url){try{if(lsUsage()+String(url).length>2e6)return;localStorage.setItem(IMG_PREFIX+id,url);}catch(e){/* Speicher voll: Bild wird beim nächsten Mal neu geladen */}}
+function imgStore(id,url){imgPut(id,url);}
 function recipeImgHtml(name,cls){
   const id=(S.data.images||{})[name];if(!id)return '';
   const c=imgCache(id);
@@ -3803,8 +3810,11 @@ function recipeImgHtml(name,cls){
 }
 /* fehlende Bilder nach dem Zeichnen nachladen */
 function loadImages(){
+  if(!IMG_READY){IMG_P.then(()=>loadImages());return;}   /* 3.2: erst die gemerkten Bilder aus dem Speicher, nicht doppelt aus dem Netz */
   document.querySelectorAll('.rimg[data-img]').forEach(el=>{
-    const id=el.dataset.img;if(imgCache(id)||el.dataset.loading||!LIVE||String(id).startsWith('local'))return;el.dataset.loading='1';
+    const id=el.dataset.img,c=imgCache(id);
+    if(c){if(!el.style.backgroundImage){el.style.backgroundImage="url('"+c+"')";const sp=el.querySelector('.sp');if(sp)sp.remove();}return;}
+    if(el.dataset.loading||!LIVE||String(id).startsWith('local'))return;el.dataset.loading='1';
     api(CONN.url,CONN.key,'getRecipeImage',[id]).then(r=>shrinkDataUrl('data:'+r.mime+';base64,'+r.b64,720,0.8)).then(u=>{if(!u)return;imgStore(id,u);
       document.querySelectorAll('.rimg[data-img="'+id+'"]').forEach(x=>{x.style.backgroundImage="url('"+u+"')";x.innerHTML='';});}).catch(()=>{el.innerHTML='';});
   });
@@ -3892,11 +3902,6 @@ function copyDefault(toDate){
   return {d,m:m||want||MEALS[0]};
 }
 const dayLabel=d=>relDay(d)||(DS[wd(d)]+', '+shortDate(d));
-function copyRowHtml(){ /* nicht mehr im Plus-Menü, bleibt für alte Aufrufe */
-  const A=S.add;if(!A.copy)A.copy=copyDefault(A.date);
-  const src=day(A.copy.d).meals[A.copy.m];
-  return `<button class="copyrow" data-act="addstep" data-step="copy">${ICON.copy}<span><b>Kopieren von</b><small>${dayLabel(A.copy.d)} · ${MEAL_SHORT[A.copy.m]}${src?' · '+src.items.length+' '+(src.items.length===1?'Eintrag':'Einträge')+', '+k(src.kcal)+' kcal':' · leer'}</small></span>${ICON.right}</button>`;
-}
 function copyStep(){
   const A=S.add,c=A.copy||(A.copy=copyDefault(A.date)),t=today();
   const days=[...Array(8)].map((_,i)=>addDays(t,-i)).reverse();
@@ -3946,7 +3951,6 @@ document.addEventListener('change',ev=>{
    Handy/Windows: Teilen-Menü des Systems. Sonst: Text kopieren bzw. Bild speichern. */
 function dataUrlToFile(url,name){const i=url.indexOf(','),h=url.slice(0,i),b=url.slice(i+1);const mime=(h.match(/:([^;,]*)/)||[])[1]||'image/jpeg';const bin=/;base64/.test(h)?atob(b):unescape(encodeURIComponent(decodeURIComponent(b)));const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new File([a],name,{type:mime});}
 function saveFile(file){try{const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return true;}catch(e){return false;}}
-function copyText(t){return navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject();}
 async function shareOut(o){
   const files=(o.files||[]).filter(Boolean);
   if(navigator.share){
@@ -4773,13 +4777,6 @@ function claudeGo(withFix){
   kiSilence();kiWatchStart();
   toast('Claude ist geöffnet. Fehlt der Text dort: einfügen, er ist kopiert. Die App aktualisiert sich von selbst, wenn du zurück bist.');
 }
-function openClaudeQueue(){
-  const q=claudeQueue();
-  openSheet(`<h2>Wartet auf KI</h2><p class="sub">Das erledigt die KI beim nächsten Gespräch sowieso. Wenn du es gleich willst: jetzt öffnen.</p>
-    <div class="ing">${q.map(i=>`<div><span>${esc(cqText(i))}${i.amount&&!/^Auftrag/.test(i.what)?' · '+esc(i.amount):''}</span></div>`).join('')}</div>
-    <button class="btn" data-act="claudeGo">✨ KI jetzt öffnen</button>
-    <p class="hint">Öffnet Claude (deine KI) mit genau dieser Liste (steht sie nicht im Eingabefeld: einfügen, sie ist kopiert). Rezepte nachrechnen und Bilder suchen dauert ein paar Minuten. Danach hier oben auf Aktualisieren tippen.</p>`);
-}
 /* v44: Sammelfenster „Für die KI“ (1.10: Neues oben, Abgegebenes unten eingeklappt) */
 function kiHubHtml(){
   const o=kiOpen(),Qm=kiQuiet(),gp=typeof geminiPrimary==='function'&&geminiPrimary(),W=kiWatching();
@@ -4950,7 +4947,7 @@ function personsHtml(){
       <a class="linkbtn" href="${esc(p.sheetUrl)}" target="_blank" rel="noopener">Tabelle</a>
       <button class="linkbtn" data-act="persRenew" data-id="${p.id}">${arm['r'+p.id]?'Wirklich? Altes Handy wird getrennt':'Neuer Schlüssel'}</button>
       <button class="linkbtn" style="color:var(--bad)" data-act="persDel" data-id="${p.id}">${arm['d'+p.id]?'Wirklich entfernen?':'Entfernen'}</button></div></div>`).join('')}</div>`:''}
-  ${typeof shareVisHtml==='function'?shareVisHtml():''}${typeof gagAdminHtml==='function'?gagAdminHtml():''}
+  ${typeof shareVisHtml==='function'?shareVisHtml():''}
   <label class="f"><span>Dein Name (so steht es bei den anderen, z. B. „Neu von …“)</span><div class="pname"><input class="in-t" id="ownName" value="${esc(S.data.myName||'')}" autocomplete="off"><button class="pbtn" data-act="persName">Speichern</button></div></label>
   <div class="pnew"><div class="row2"><label class="f"><span>Name</span><input class="in-t" id="pnName" placeholder="z. B. Mama" autocomplete="off"></label>
     <label class="f"><span>Gmail-Adresse</span><input class="in-t" id="pnMail" type="email" placeholder="name@gmail.com" autocomplete="off"></label></div>
@@ -5690,7 +5687,6 @@ const hasAI=()=>canAIset()&&!!S.data.aiKey;
 const aiMain=()=>{const m=(S.data&&S.data.settings&&S.data.settings.aiMain)||'';return m||(S.data&&S.data.aiKey?'gemini':'claude');};
 const aiFallback=()=>!!(S.data&&S.data.settings&&S.data.settings.aiFallback);
 const geminiPrimary=()=>aiMain()==='gemini'&&hasAI();
-const claudeOn=()=>aiMain()==='claude'||aiFallback()||!hasAI();
 const geminiFallback=()=>aiMain()==='claude'&&aiFallback()&&hasAI();
 /* Google setzt das Tageslimit um Mitternacht kalifornischer Zeit zurück */
 function geminiReset(){try{const now=new Date(),la=new Date(now.toLocaleString('en-US',{timeZone:'America/Los_Angeles'})),ms=(24*3600-(la.getHours()*3600+la.getMinutes()*60+la.getSeconds()))*1000;
@@ -5879,46 +5875,6 @@ document.addEventListener('click',ev=>{const el=ev.target.closest('[data-act=ios
 const canAI32=()=>hasAI()&&(DEMO||(+S.data.scriptVersion||0)>=32);
 const imgPart=u=>{const m=String(u||'').match(/^data:([^;]+);base64,(.*)$/);return m?{mime:m[1],b64:m[2]}:null;};
 const aiLimitMsg=()=>toast('Die KI ist heute ausgelastet. Wieder verfügbar '+geminiReset()+'.',true);
-async function aiRecipeGo(btn,text){
-  const A=S.add;
-  if(!canAI32()){toast('Dafür bitte zuerst das Script aktualisieren (Code.gs).',true);return;}
-  A.date=val('aiDate')||A.date;A.time=val('aiTime')||A.time;A.meal=pickedMeal();
-  btn.disabled=true;btn.innerHTML='<span class="sp"></span> KI stellt das Rezept zusammen …';
-  try{await loadFoods().catch(()=>{});}catch(e){}
-  const req={text,cands:aiCands(text)};if(A.aiImg)req.img=imgPart(A.aiImg);
-  callT(110000,'aiRecipe',req).then(r=>{
-    if(r.limit){btn.disabled=false;btn.textContent='✨ Rezept erstellen';aiLimitMsg();return;}
-    A.aiRec=r;openSheet(aiRecHtml());vibe();
-  }).catch(e=>{btn.disabled=false;btn.textContent='✨ Rezept erstellen';if(!req.img&&gemFail(e,{inbox:{what:'Auftrag: Rezept anlegen: '+text.slice(0,300)},label:'Rezept anlegen'}))return;toast(e.message||String(e),true);});
-}
-function aiRecHtml(){
-  const r=S.add.aiRec,R=r.rec,dup=(S.data.recipes||[]).some(x=>x.name.toLowerCase()===R.name.toLowerCase());
-  return `<button class="back" data-act="aiRecBack">${ICON.back}Zurück</button><h2>Rezept prüfen</h2>
-    <label class="f"><span>Name</span><input class="in-t" id="arName" value="${esc(R.name)}"></label>
-    ${dup?'<p class="hint" style="color:var(--bad)">Ein Rezept mit diesem Namen gibt es schon. Bitte umbenennen.</p>':''}
-    <label class="f"><span>Portionen</span><input class="in-t" id="arP" inputmode="numeric" value="${R.portions}" style="max-width:110px"></label>
-    <div class="ing">${R.items.map(x=>`<div><span>${esc(x.name)} <small class="muted">${esc(x.amount.replace(' · geschätzt',''))}</small>${/geschätzt/.test(x.amount)?' <small title="Werte geschätzt">⚠︎</small>':''}</span><span class="num">${k(x.kcal)} kcal</span></div>`).join('')}</div>
-    <div class="nut" id="arNut" style="margin-top:10px">${aiRecPer(R.portions)}</div>
-    ${r.unsure&&r.unsure.length?`<p class="hint">⚠︎ Geschätzt (nicht in deinen Lebensmitteln): ${esc(r.unsure.join(', '))}. Kannst du später im Rezept anpassen.</p>`:''}
-    ${r.ins&&r.ins.steps.length?`<p class="hint">Zubereitung mit ${r.ins.steps.length} Schritten wird mitgespeichert.</p>`:''}
-    <label class="sw"><div><b>Gleich 1 Portion eintragen</b><span>${esc(MEAL_SHORT[S.add.meal]||S.add.meal||'')}${S.add.date&&S.add.date!==today()?' · '+shortDate(S.add.date):''}</span></div><span class="tg"><input type="checkbox" id="arEat" ${S.add.aiEat?'checked':''}><i></i></span></label>
-    <button class="btn" data-act="aiRecSave">Rezept speichern</button>`;
-}
-function aiRecPer(P){const R=S.add.aiRec.rec,s=key=>R.items.reduce((a,x)=>a+(+x[key]||0),0),p=Math.max(1,+P||1);
-  return `<div><small>kcal/Port.</small><b class="num">${k(s('kcal')/p)}</b></div><div><small>Eiweiß</small><b class="num">${g1(s('p')/p)}</b></div><div><small>KH</small><b class="num">${g1(s('c')/p)}</b></div><div><small>Fett</small><b class="num">${g1(s('f')/p)}</b></div>`;}
-document.addEventListener('input',ev=>{if(ev.target.id!=='arP')return;const n=$('#arNut');if(n&&S.add.aiRec)n.innerHTML=aiRecPer(parseInt(ev.target.value,10));});
-function aiRecSave(){
-  const A=S.add,r=A.aiRec,name=val('arName').trim(),P=parseInt(val('arP'),10);
-  if(!name){toast('Bitte einen Namen angeben.',true);return;}
-  if(!(P>0)){toast('Bitte die Portionen angeben.',true);return;}
-  if((S.data.recipes||[]).some(x=>x.name.toLowerCase()===name.toLowerCase())){toast('Ein Rezept „'+name+'“ gibt es schon. Bitte umbenennen.',true);return;}
-  const its=r.rec.items,sm=f=>its.reduce((a,x)=>a+(+x[f]||0),0);
-  const rec={name,portions:P,per:{kcal:Math.round(sm('kcal')/P),p:r1(sm('p')/P),c:r1(sm('c')/P),f:r1(sm('f')/P)},items:its},ins=r.ins?Object.assign({title:name},r.ins):null,eat=$('#arEat')&&$('#arEat').checked;
-  commit('saveRecipe',[rec,null,ins]);
-  if(eat){const rows=recipeEntryRows(rec,1,A.date||today(),A.time||nowHM(),A.meal||mealByTime(nowHM()));doneAdd(commit('addEntries',[rows]),A.date||today(),'Rezept gespeichert und eingetragen: '+name);}
-  else{closeSheet();toast('Rezept gespeichert: '+name);render();}
-  A.aiRec=null;A.aiText='';
-}
 
 /* --- Nachpflegen mit Gemini --- */
 /* gegessene Gramm aus der Mengenangabe; bei Rezeptzeilen „1 von 6 Portionen (Anteil von 500 g)“ nur der Anteil */
@@ -5990,8 +5946,6 @@ function lblFixSave(){
 document.addEventListener('click',ev=>{
   const el=ev.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
   if(a==='aiMode'){S.add.aiText=val('aiText');const e=$('#aiEat');if(e)S.add.aiEat=e.checked;S.add.aiMode=el.dataset.v;openSheet(aiHtml());return;}
-  if(a==='aiRecBack'){openSheet(aiHtml());return;}
-  if(a==='aiRecSave'){aiRecSave();return;}
   if(a==='aiFixGo'){aiFixGo(el);return;}
   if(a==='nachClaude'){openNachpflegen(true);return;}
   if(a==='lblFixSave'){lblFixSave();return;}
@@ -6365,7 +6319,8 @@ ICON.training='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const TR_MINI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>';
 const PAD_STD=['Sitz','Rücken','Fußplatte','Griff','Sonstiges'];
 const canTR=()=>S.data&&(DEMO||(LIVE&&(+S.data.scriptVersion||0)>=25));
-const TRD=()=>S.data.training||(S.data.training={devices:[],plans:[],log:[]});
+/* 3.2: Training kommt nicht mehr mit jedem Laden; trEnsure (p_320) holt es beim ersten Zugriff und merkt es 2 Std. */
+const TRD=()=>{if(typeof trEnsure==='function')trEnsure();return S.data.training||(S.data.training={devices:[],plans:[],log:[]});};
 const trOpt=()=>Object.assign({step:0.5,timer:false,timerSec:90,trainedBtn:true,cal:true},(S.data.settings||{}).training||{});
 const trDev=id=>(TRD().devices||[]).find(d=>d.id===id);
 const TRS=()=>S.tr||(S.tr={open:{},ex:null,pend:{},t:null,fresh:{},sel:null,ren:null});
@@ -6402,6 +6357,7 @@ function trRemove(items,i){const x=items[i];if(i>0&&items[i-1].sup)items[i-1].su
 /* ---------- Ansicht ---------- */
 function vTraining(){
   if(!canTR())return '<div class="card faint">Für das Training bitte das Script im Sheet auf Version 25 bringen.</div>';
+  TRD();if(!S.data.trAt&&S.trP)return '<div class="card faint trload"><span class="sp"></span> Training wird geladen …</div>';
   const plans=TRD().plans||[],days=trDays(),t=today();
   let strip='';for(let i=27;i>=0;i--){const d=addDays(t,-i),on=days.has(d),pn=on?[...new Set(TRD().log.filter(r=>r[0]===d&&trCnt(r)).map(r=>r[1]))].join(', '):'';
     strip+=`<button class="${on?'on':''} ${d===t?'t':''}" data-act="trDay" data-d="${d}" title="${shortDate(d)}${pn?': '+esc(pn):''}" aria-label="${shortDate(d)}">${on?TR_MINI:''}</button>`;}
@@ -6934,9 +6890,7 @@ function uApplyLocal(name,brand,unit,g,label){
   const same=f=>f&&f[0]===name&&(f[1]||'')===(brand||'');
   const set=f=>{if(unit==='st'){if((!f[8]&&!f[9])||/st(ü|u)ck|stk/i.test(f[8]||'')){f[8]=f[8]||'1 Stück';f[9]=g;}else f[15]=g;}else{if(/st(ü|u)ck|stk/i.test(f[8]||'')&&f[9]>0&&!/st(ü|u)ck|stk/i.test(label||''))f[15]=f[15]||f[9];f[9]=g;f[8]=label||f[8]||'1 Portion';}};
   (S.foods||[]).forEach(x=>{if(same(x.f))set(x.f);});
-  const c=store.get(FOODS);
-  if(c){c.foods.forEach(f=>{if(same(f))set(f);});c.rev=S.data.foodsRev=(S.data.foodsRev||0)+1;store.set(FOODS,c);}
-  else S.data.foodsRev=(S.data.foodsRev||0)+1;
+  foodsCacheUpd(rows=>rows.forEach(f=>{if(same(f))set(f);}),{rev:true});
 }
 function uSetWeight(ctx,g,label,ai,saved){
   const A=S.add,src=uSrc(ctx),u=src.u;if(!(g>0))return;
@@ -7862,7 +7816,6 @@ function vRecFinish(L){
 /* Fenster zu oder anderer Schritt: zuhören abbrechen, nichts auswerten */
 function vRecCancel(){const L=S.vrec;if(!L)return;L.cancel=true;S.vrec=null;clearTimeout(L.wd);try{L.r&&L.r.abort();}catch(e){}vRecUi(L,false);}
 /* ---------- 6. Anzeige ---------- */
-const vDest=r=>!r.on?'aus':r.dest;
 function vBtnTxt(){
   const rs=(S.add&&S.add.v?S.add.v.rows:[]).filter(r=>r.on),a=rs.filter(r=>r.dest==='app'&&r.pick).length,ki=rs.filter(r=>r.dest==='ki').length;
   if(!a&&!ki)return 'Nichts ausgewählt';
@@ -8718,8 +8671,8 @@ document.addEventListener('click',ev=>{
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0);}return false;};
 function neuShow(list,go){
   let l=list||NEU_LOG;if(go){const f=l.filter(e=>verGt(e.v,APP_VERSION));l=f.length?f:l.slice(0,1);}l=l.slice(0,10);
-  const h=`<h2>${go?'Das ist neu':'Was ist neu'}</h2>${l.length?l.map(e=>`<div class="neuv"><div class="rfh">Version ${esc(e.v)} · ${esc(e.d||'')}</div><ul class="neul">${e.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join(''):'<p class="sub">Kleine Verbesserungen und Fehlerbehebungen.</p>'}
-    ${(()=>{const rest=NEU_LOG.filter(e=>!l.some(x=>x.v===e.v)).slice(0,Math.max(0,10-l.length));return list&&rest.length?`<details class="neuold"><summary>Frühere Änderungen</summary>${rest.map(e=>`<div class="neuv"><div class="rfh">Version ${esc(e.v)} · ${esc(e.d||'')}</div><ul class="neul">${e.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</details>`:'';})()}
+  const h=`<h2>${go?'Das ist neu':'Was ist neu'}</h2>${l.length?l.map(e=>`<div class="neuv"><div class="rfh">Version ${esc(e.v)} · ${esc(e.d||'')}</div>${e.t?`<div class="neut">${esc(e.t)}</div>`:''}<ul class="neul">${e.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join(''):'<p class="sub">Kleine Verbesserungen und Fehlerbehebungen.</p>'}
+    ${(()=>{const rest=NEU_LOG.filter(e=>!l.some(x=>x.v===e.v)).slice(0,Math.max(0,10-l.length));return list&&rest.length?`<details class="neuold"><summary>Frühere Änderungen</summary>${rest.map(e=>`<div class="neuv"><div class="rfh">Version ${esc(e.v)} · ${esc(e.d||'')}</div>${e.t?`<div class="neut">${esc(e.t)}</div>`:''}<ul class="neul">${e.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</details>`:'';})()}
     ${go?'<button class="btn" data-act="neuGo">Jetzt laden</button>':''}`;
   S.neuGo=go||null;openSheet(h);
 }
@@ -8728,7 +8681,7 @@ document.addEventListener('click',ev=>{const el=ev.target.closest('[data-act=neu
 /* nach einem Update einmal kurz zeigen, was neu ist */
 function neuAfterUpdate(){
   try{const seen=localStorage.getItem('et-ver');localStorage.setItem('et-ver',APP_VERSION);
-    if(seen&&verGt(APP_VERSION,seen)&&!window.PREVIEW&&!window.DEMO&&!(typeof finalSeen==='function'&&!finalSeen()))setTimeout(()=>toast('Neu in Version '+APP_VERSION+'.',false,{label:'Ansehen',fn:()=>neuShow(NEU_LOG.filter(e=>verGt(e.v,seen)),null)}),2500);}catch(e){}
+    if(seen&&verGt(APP_VERSION,seen)&&!window.PREVIEW&&!window.DEMO&&!(typeof finalSeen==='function'&&!finalSeen()))setTimeout(()=>toast('Neu in Version '+APP_VERSION+((NEU_LOG[0]||{}).v===APP_VERSION&&NEU_LOG[0].t?': '+NEU_LOG[0].t:'')+'.',false,{label:'Ansehen',fn:()=>neuShow(NEU_LOG.filter(e=>verGt(e.v,seen)),null)}),2500);}catch(e){}
 }
 /* ================= 1.12/1.13: Woche planen und Kochplan =================
    Die App plant selbst (rechnet genau, sofort, offline). Immer Montag bis Sonntag, immer 1 Portion je Mahlzeit.
@@ -8763,7 +8716,6 @@ function wpFitsName(name,kcal,m,c){
   if(m==='Snacks / Sonstiges')return kcal<=350;
   return !bf||/bowl|omelett|ruhrei|pfannkuchen/.test(t);
 }
-const wpFits=(r,m)=>{const o=typeof recMealsOwn==='function'&&recMealsOwn(r.name);if(o)return o.includes(m);return wpFitsName(r.name,r.per.kcal,m,wpMealCounts()[r.name]);};   /* 1.25: eigene Angabe im Rezept geht vor */
 function wpWarmOf(name,steps){
   const w=typeof recWarmOwn==='function'&&recWarmOwn(name);if(w)return w;if(typeof recSt==='function'&&recSt(name).warm==='e')return '';
   const o=uiPref('rt',{})[name];if(o)return o;
@@ -9437,9 +9389,7 @@ function foodApplyLocal(name,brand,v){
   const same=f=>f&&f[0]===name&&(f[1]||'')===(brand||'');
   const set=f=>{f[2]=Math.round(v.kcal);f[3]=v.p;f[4]=v.c;f[5]=v.sugar===''?null:v.sugar;f[6]=v.f;f[7]=v.fiber===''?null:v.fiber;if(!/von Hand/.test(f[10]||''))f[10]=(f[10]?f[10]+' · ':'')+'Werte von Hand korrigiert';};
   (S.foods||[]).forEach(x=>{if(same(x.f))set(x.f);});
-  const c=store.get(FOODS);
-  if(c){c.foods.forEach(f=>{if(same(f))set(f);});c.rev=S.data.foodsRev=(S.data.foodsRev||0)+1;store.set(FOODS,c);}
-  else S.data.foodsRev=(S.data.foodsRev||0)+1;
+  foodsCacheUpd(rows=>rows.forEach(f=>{if(same(f))set(f);}),{rev:true});
 }
 /* Lebensmittel-Schritt: Werte pro 100 g */
 function foodEditHtml(fd,u){
@@ -10305,25 +10255,6 @@ function planMoveItem(d,id,to){
   (p[to]=p[to]||[]).push(it);savePlan(p);vibe(8);
   toast(it.name+' → '+(to===addDays(today(),1)?'morgen':DS[wd(to)]+' '+shortDate(to)),false,{label:'Rückgängig',fn:()=>savePlan(before)});
 }
-function planShiftHtml(){
-  const P=S.pshift,mon=monday(P.from),days=[0,1,2,3,4,5,6].map(i=>addDays(mon,i));
-  const n=P.n,cnt=planShiftItems(clonePlan()).length;
-  return `<h2>Plan verschieben</h2>
-    <div class="pmhead"><b>Ab welchem Tag?</b><span class="pmwk"><button data-act="pshWk" data-n="-7" aria-label="Woche zurück">‹</button><small>KW ${isoWeek(mon)}</small><button data-act="pshWk" data-n="7" aria-label="Woche vor">›</button></span></div>
-    <div class="pdays">${days.map((x,i)=>`<button class="${x===P.from?'on':''}" data-act="pshDay" data-d="${x}"><b>${DS[i]}</b><small>${shortDate(x)}</small></button>`).join('')}</div>
-    <div class="seg" style="margin-top:12px"><button class="${P.all?'':'on'}" data-act="pshAll" data-v="0">Nur dieser Tag</button><button class="${P.all?'on':''}" data-act="pshAll" data-v="1">Ab hier alles</button></div>
-    <div class="sw"><div><b>Um wie viele Tage?</b><span>${n>0?'nach hinten (später)':'nach vorne (früher)'}</span></div><div class="stepper sm"><button data-act="pshN" data-dd="-1" aria-label="weniger">−</button><b class="num">${n>0?'+':''}${n}</b><button data-act="pshN" data-dd="1" aria-label="mehr">+</button></div></div>
-    <button class="btn" data-act="pshGo" ${cnt?'':'disabled'} style="margin-top:12px">${cnt?cnt+(cnt===1?' Gericht':' Gerichte')+' verschieben':'Da ist nichts geplant'}</button>
-    <p class="hint">Schon Gegessenes bleibt, wo es ist.</p>`;
-}
-function planShiftItems(p){const P=S.pshift,out=[];Object.keys(p).forEach(d=>{if(P.all?d>=P.from:d===P.from)(p[d]||[]).forEach(it=>{if(!it.done)out.push([d,it]);});});return out;}
-function planShiftGo(){
-  const P=S.pshift,before=clonePlan(),p=clonePlan(),its=planShiftItems(p);if(!its.length)return;
-  its.forEach(([d,it])=>{p[d]=p[d].filter(x=>x!==it);});
-  its.forEach(([d,it])=>{const to=addDays(d,P.n);if(it.prep)it.prep=addDays(it.prep,P.n);(p[to]=p[to]||[]).push(it);});
-  savePlan(p);closeSheet();vibe();
-  toast(its.length+(its.length===1?' Gericht':' Gerichte')+' um '+Math.abs(P.n)+(Math.abs(P.n)===1?' Tag':' Tage')+(P.n>0?' nach hinten':' nach vorne')+' verschoben.',false,{label:'Rückgängig',fn:()=>savePlan(before)});
-}
 
 document.addEventListener('click',ev=>{
   const el=ev.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
@@ -10590,13 +10521,12 @@ document.addEventListener('click',ev=>{const el=ev.target.closest('[data-act="sv
   S.data.shareVis=vis;S.svisOpen=true;if(typeof refreshPersonsBox==='function')refreshPersonsBox();vibe(5);
   call('setShareVis',w,ids).then(r=>{if(r&&r.shareVis)S.data.shareVis=r.shareVis;}).catch(e=>{S.data.shareVis=old;if(typeof refreshPersonsBox==='function')refreshPersonsBox();toast(e.message||String(e),true);});
 });
-/* ================= 2.6: Geplantes ziehen, wieder als geplant, Plan-Export, Scherz =================
+/* ================= 2.6: Geplantes ziehen, wieder als geplant, Plan-Export =================
    - Heute (PC): geplante Zeile mit der Maus auf eine andere Mahlzeit ziehen (Handy: Lange drücken → Verschieben).
    - Ändern-Fenster: Haken „Wieder als geplant“ (heute/später) → Zeilen aus dem Tagebuch, als geplanter Eintrag zurück.
    - Planer → „📄 Exportieren“: Zeitraum frei, Übersicht (Raster) / Einkaufsliste / Rezepte mit Anleitung; PDF über Drucken,
      Übersicht auch als Bild (Canvas, ohne Bibliothek).
-   - Scherz „Testversion abgelaufen“ (Script ab 57): S.data.gag > settings.gagSeen → einmal zeigen. Besitzer stellt unter
-     Personen verwalten ein, wer ihn (wieder) bekommt (setGag). */
+   (Der Scherz „Testversion abgelaufen“ aus 2.6 ist seit 3.2 wieder entfernt.) */
 
 /* --- Heute: geplante Zeile ziehen (nur Maus) --- */
 (function(){
@@ -10750,60 +10680,6 @@ document.addEventListener('change',ev=>{const t=ev.target;if(!S.pex||!t)return;
   if(t.dataset&&t.dataset.pexfut){S.pex.fut=t.checked;return;}
   if(t.id==='pexFrom'||t.id==='pexTo'){const f=val('pexFrom'),to=val('pexTo');if(!f||!to)return;S.pex.from=f<=to?f:to;S.pex.to=f<=to?to:f;
     if(dayIdx(S.pex.to,S.pex.from)>=PEX_MAX){S.pex.to=addDays(S.pex.from,PEX_MAX-1);toast('Höchstens '+PEX_MAX+' Tage.');}pexDraw();}
-});
-
-/* ================= Scherz „Testversion abgelaufen“ ================= */
-const canGag=()=>S.data&&(!LIVE||(+S.data.scriptVersion||0)>=57);
-const gagSeen=()=>+((S.data&&S.data.settings||{}).gagSeen)||0;
-function gagCheck(){
-  if(!canGag()||S.gagOn||S.gagDone)return;
-  const n=+S.data.gag||0;if(!(n>gagSeen()))return;
-  S.gagDone=true;try{const i=new Image();i.src='gag.jpg';}catch(e){}
-  setTimeout(()=>gagShow(n),1600);
-}
-function gagEl(){let o=$('#gag');if(!o){o=document.createElement('div');o.id='gag';document.body.appendChild(o);}return o;}
-function gagShow(n,preview){
-  S.gagOn={n,preview:!!preview};const o=gagEl();o.className='gag on g1';
-  o.innerHTML=`<div class="gag-box"><div class="gag-warn">⚠️</div><h1>TESTVERSION<br>ABGELAUFEN</h1>
-    <p class="gag-l">Deine 30 Tage gratis Kalorienzählen sind vorbei. Ab sofort zählt sich nichts mehr von selbst weg.</p>
-    <div class="gag-offer"><b>Ernährungstagebuch Pro Max Ultra</b><div class="gag-price"><s>999,99 €</s> <span>499,99 €</span></div><small>einmalig · zzgl. 19 % Kaloriensteuer</small>
-      <ul><li>✓ Schokolade wird als Gemüse gezählt</li><li>✓ Kalorien am Wochenende zählen nur zur Hälfte</li><li>✓ Die Waage zeigt immer 2 kg weniger</li><li>✓ Pizza gilt als Salat, wenn Rucola drauf ist</li></ul></div>
-    <button class="gag-b gag-pay" data-gag="2">💳 Jetzt einmalig bezahlen</button>
-    <button class="gag-b" data-gag="2">🫘 Mit einer Niere bezahlen</button>
-    <button class="gag-b" data-gag="2">📆 Ratenzahlung: 1 Cent pro Kalorie</button>
-    <button class="gag-x" data-gag="2" aria-label="Schließen">✕</button></div>`;
-}
-function gagStep2(){const o=gagEl();o.className='gag on g2';
-  o.innerHTML=`<div class="gag-box"><img class="gag-img" src="gag.jpg" alt="Lachendes Pferd"><h1 class="gag-v">VERARSCHT 😃</h1>
-    <p class="gag-l">Alles bleibt gratis. Das Pferd hat sich schlappgelacht.</p>
-    <button class="gag-b" data-gag="1">🔁 Nochmal!</button><button class="gag-b gag-ok" data-gag="3">Ok, nicht mehr anzeigen</button></div>`;}
-function gagStep3(){const o=gagEl();o.className='gag on g3';
-  o.innerHTML=`<div class="gag-box"><div class="gag-warn">✅</div><h1 class="gag-paid">Zahlung erfolgreich</h1>
-    <p class="gag-l"><b>Wir haben dir 200 € abgebucht.</b><br>Vielen Dank für deinen Einkauf!</p><div class="gag-cd" id="gagCd">3</div></div>`;
-  const G=S.gagOn;if(G&&!G.preview){const s=JSON.parse(JSON.stringify(S.data.settings||{}));s.gagSeen=G.n;commit('saveSettings',[s],true);}
-  let i=3;const tick=()=>{i--;const c=$('#gagCd');if(i>0){if(c)c.textContent=i;setTimeout(tick,1000);}else{if(c)c.textContent='💨';setTimeout(gagClose,450);}};setTimeout(tick,1000);
-}
-function gagClose(){const o=$('#gag');if(o){o.classList.remove('on');setTimeout(()=>o.remove(),400);}S.gagOn=null;}
-document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('#gag [data-gag]');if(!b)return;ev.preventDefault();ev.stopPropagation();
-  const s=b.dataset.gag;if(s==='1')gagShow(S.gagOn?S.gagOn.n:0,S.gagOn&&S.gagOn.preview);else if(s==='2')gagStep2();else if(s==='3')gagStep3();},true);
-
-/* Besitzer: wer bekommt den Scherz (wieder) */
-function gagAdminHtml(){
-  if(!S.data||!S.data.isOwner||!canGag())return '';
-  const all=[{id:'owner',name:'Du',seen:gagSeen()}].concat((S.data.persons||[]).map(p=>({id:p.id,name:p.name,seen:+((p.ai||{}).gagSeen)||0}))),G=S.data.gagAll||{};
-  const st=x=>{const n=+G[x.id]||0;return !n?'off':n>x.seen?'wait':'seen';};
-  return `<details class="clb svis" ${S.gagOpen?'open':''} data-gagd="1"><summary>😈 Scherz „Testversion abgelaufen“</summary>
-    <p class="hint" style="margin-top:4px">Kommt einmal beim nächsten Öffnen. Antippen: an / aus, bei „gesehen“ kommt er nochmal.</p>
-    <div class="svc">${all.map(x=>{const s=st(x);return `<button type="button" class="fchip gagc ${s}" data-act="gagTog" data-w="${esc(x.id)}" data-s="${s}">${esc(x.name)} · ${s==='wait'?'wartet ⏳':s==='seen'?'gesehen ✓ → nochmal':'aus'}</button>`;}).join('')}</div>
-    <button class="linkbtn" data-act="gagPreview">Selbst ansehen (Vorschau, zählt nicht)</button></details>`;
-}
-document.addEventListener('toggle',ev=>{const d=ev.target;if(d&&d.dataset&&d.dataset.gagd)S.gagOpen=d.open;},true);
-document.addEventListener('click',ev=>{const el=ev.target.closest('[data-act]');if(!el)return;
-  if(el.dataset.act==='gagPreview'){closeSheet();setTimeout(()=>gagShow(0,true),250);return;}
-  if(el.dataset.act!=='gagTog')return;
-  const w=el.dataset.w,on=el.dataset.s!=='wait';S.gagOpen=true;el.disabled=true;
-  call('setGag',w,on).then(r=>{S.data.gagAll=r.gagAll||{};if(w==='owner')S.data.gag=+S.data.gagAll.owner||0;if(typeof refreshPersonsBox==='function')refreshPersonsBox();toast(on?'😈 Kommt beim nächsten Öffnen.':'Scherz aus.');})
-    .catch(e=>{el.disabled=false;toast(e.message||String(e),true);});
 });
 /* ================= 2.7: Vorlage als ein Eintrag · Lebensmittel bearbeiten (Meine/Alle) · KI prüft Werte =================
    - Vorlage mit mehreren Zeilen: Haken „Als ein Eintrag“ → eine Tagebuchzeile mit dem Vorlagen-Namen und den Summen.
@@ -11264,9 +11140,14 @@ function recentNewFood(){
 
 /* ---------- Rückmeldungen kopieren (nur Besitzer) ---------- */
 const fbTxt=x=>(x.kind==='Bug'?'🐞':'💡')+' '+x.kind+(x.from?' (von '+x.from+')':'')+'\n'+String(x.text||'').trim();
+/* Kopieren mit Rückfall für ältere Browser. Gibt ein Promise zurück (wie die frühere Fassung aus p_share,
+   3.2: die hatte dieselbe Funktion überschrieben, deshalb gingen Einkaufsliste/Rezept/Link kopieren nicht). Mit ok: Meldung selbst. */
 function copyText(t,ok){
-  const fb=()=>{try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();const r=document.execCommand('copy');a.remove();if(r)toast(ok);else toast('Kopieren ging nicht.',true);}catch(e){toast('Kopieren ging nicht.',true);}};
-  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast(ok),fb);return;}}catch(e){}fb();
+  const fb=()=>{let r=false;try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();r=document.execCommand('copy');a.remove();}catch(e){}
+    return r?Promise.resolve():Promise.reject(new Error('Kopieren ging nicht.'));};
+  let p;try{p=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).catch(fb):fb();}catch(e){p=fb();}
+  if(ok)p.then(()=>toast(ok),()=>toast('Kopieren ging nicht.',true));
+  return p;
 }
 const fbCopyAllBtn=()=>S.data&&S.data.isOwner&&(S.data.feedback||[]).some(x=>!x.done)?'<button class="pbtn fbcpall" data-act="fbCopyAll">📋 Alle offenen kopieren</button>':'';
 (function(){
@@ -11296,6 +11177,113 @@ function toastLogHtml(){
     <button class="linkbtn" data-act="tlogClr" style="margin-top:6px">Liste leeren</button></details>`;
 }
 document.addEventListener('click',ev=>{const el=ev.target.closest('[data-act="tlogClr"]');if(!el)return;try{localStorage.removeItem(TLOG);}catch(e){}const d=el.closest('.tlog');if(d)d.remove();},true);
+/* ================= 3.2: Performance Update =================
+   - Großer Speicher (IndexedDB) für Lebensmittel-Kopie und Rezept-Bilder. Vorher lag alles im kleinen localStorage
+     (ca. 5 MB, beim „startet leer“-Fehler voll). Fehlt IndexedDB (z. B. privater Modus), bleibt alles wie vorher.
+   - Hinweis „Stand vom …“, wenn beim Start ein älterer gespeicherter Stand gezeigt wird (p4 start, staleShow).
+   - Training erst laden, wenn es gebraucht wird (TRD → trEnsure), dann 2 Std. merken.
+   - Alte Einkaufslisten-Häkchen (je Woche ein Eintrag) nach 8 Wochen aufräumen. */
+
+/* ---------- großer Speicher ---------- */
+const IDB={p:null,
+  open(){
+    if(this.p)return this.p;
+    this.p=new Promise((res,rej)=>{
+      let r;try{if(!window.indexedDB)throw new Error('kein IndexedDB');r=indexedDB.open('et-store',1);}catch(e){rej(e);return;}
+      r.onupgradeneeded=()=>{try{r.result.createObjectStore('kv');}catch(e){}};
+      r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error||new Error('IndexedDB'));r.onblocked=()=>rej(new Error('IndexedDB blockiert'));
+    });
+    this.p.catch(()=>{});return this.p;},
+  tx(mode,fn){return this.open().then(db=>new Promise((res,rej)=>{
+    let out,t;try{t=db.transaction('kv',mode);}catch(e){rej(e);return;}
+    const rq=fn(t.objectStore('kv'));if(rq)rq.onsuccess=()=>{out=rq.result;};
+    t.oncomplete=()=>res(out);t.onerror=t.onabort=()=>rej(t.error||new Error('IndexedDB'));}));},
+  get(k){return this.tx('readonly',st=>st.get(k));},
+  set(k,v){return this.tx('readwrite',st=>st.put(v,k));},
+  del(k){return this.tx('readwrite',st=>st.delete(k));},
+  clear(){return this.tx('readwrite',st=>st.clear());}
+};
+let IDB_OK=null;   /* null = noch unbekannt, true/false nach dem ersten Versuch */
+/* Lesen: erst IndexedDB, sonst (Umzug, Rückfall) localStorage. Schreiben: IndexedDB, sonst localStorage wie früher. */
+function bigGet(k){
+  return IDB.get(k).then(v=>{IDB_OK=true;if(v!==undefined&&v!==null)return v;
+    const old=store.get(k);if(old){IDB.set(k,old).then(()=>{try{localStorage.removeItem(k);}catch(e){}}).catch(()=>{});}return old;},
+    ()=>{IDB_OK=false;return store.get(k);});
+}
+function bigSet(k,v){return IDB.set(k,v).then(()=>{IDB_OK=true;try{localStorage.removeItem(k);}catch(e){}},()=>{IDB_OK=false;store.set(k,v);});}
+/* Lebensmittel-Kopie nach einer Änderung in der App nachziehen (S.foods ist schon geändert).
+   mut(rows) ändert die Zeilen der Kopie; o.rev: Stand +1 (wie das Script), o.count: neue Anzahl. */
+function foodsCacheUpd(mut,o){
+  o=o||{};const rev0=S.data.foodsRev||0;if(o.rev)S.data.foodsRev=rev0+1;
+  return bigGet(FOODS).then(c=>{if(!c||!Array.isArray(c.foods)||(c.rev||0)!==rev0)return;mut(c.foods);c.rev=S.data.foodsRev||0;if(o.count!=null)c.count=o.count;return bigSet(FOODS,c);}).catch(()=>{});
+}
+
+/* ---------- Rezept-Bilder: im Speicher der App, dauerhaft in IndexedDB ---------- */
+const IMG_MEM={};
+let IMG_READY=false;
+/* alle gemerkten Bilder einmal in den Speicher holen; alte aus localStorage umziehen (macht dort Platz für den Sofortstart) */
+const IMG_P=(function(){
+  const legacy=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(LS_IMG)===0)legacy.push(k);}}catch(e){}
+  return new Promise(res=>{
+    IDB.open().then(db=>{
+      let t;try{t=db.transaction('kv','readonly');}catch(e){res(false);return;}
+      const c=t.objectStore('kv').openCursor();
+      c.onsuccess=()=>{const cur=c.result;if(!cur)return;const k=String(cur.key);if(k.indexOf('img:')===0)IMG_MEM[k.slice(4)]=cur.value;cur.continue();};
+      t.oncomplete=()=>{IDB_OK=true;
+        legacy.forEach(k=>{let v=null;try{v=localStorage.getItem(k);}catch(e){}if(!v)return;const id=k.slice(LS_IMG.length);
+          if(!IMG_MEM[id])IMG_MEM[id]=v;IDB.set('img:'+id,v).then(()=>{try{localStorage.removeItem(k);}catch(e){}}).catch(()=>{});});
+        res(true);};
+      t.onerror=t.onabort=()=>res(false);
+    },()=>{IDB_OK=false;res(false);});
+  }).then(ok=>{IMG_READY=true;
+    if(S.data&&Object.keys(IMG_MEM).length){try{if(!isTyping()&&!S.sheetOpen)render();else loadImages();}catch(e){}}
+    return ok;});
+})();
+function imgMem(id){
+  if(DEMO_IMG[id])return DEMO_IMG[id];
+  if(IMG_MEM[id])return IMG_MEM[id];
+  if(IDB_OK)return null;
+  try{return localStorage.getItem(LS_IMG+id);}catch(e){return null;}
+}
+function imgPut(id,url){
+  if(!url)return;IMG_MEM[id]=url;
+  IDB.set('img:'+id,url).catch(()=>{try{if(lsUsage()+String(url).length>2e6)return;localStorage.setItem(LS_IMG+id,url);}catch(e){}});
+}
+
+/* ---------- Hinweis „Stand vom …“ ---------- */
+function staleShow(t){
+  S.staleOn=true;let b=$('#stale');
+  if(!b){b=document.createElement('div');b.id='stale';b.className='stale';const v=$('#view');if(v&&v.parentNode)v.parentNode.insertBefore(b,v);else document.body.appendChild(b);}
+  const d=new Date(+t||Date.now()),dd=('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.';
+  b.innerHTML=`<span class="sp"></span> Stand vom ${dd} · wird aktualisiert …`;
+}
+function staleHide(){S.staleOn=false;const b=$('#stale');if(b)b.remove();}
+
+/* ---------- Training bei Bedarf (Script ab 58) ---------- */
+const TR_KEEP=2*36e5;
+const trLazy=()=>S.data&&(DEMO||(LIVE&&(+S.data.scriptVersion||0)>=58));
+function trEnsure(){
+  if(!S.data||S.trP||!trLazy())return;
+  if(S.data.trAt&&Date.now()-S.data.trAt<TR_KEEP)return;
+  if(S.trFail&&Date.now()-S.trFail<60000)return;
+  const v=S.trVer||0;
+  S.trP=call('getTraining').then(t=>{S.trP=null;if(!t||!S.data)return;
+    /* in der Zwischenzeit selbst etwas am Training geändert: das Gespiegelte behalten, beim nächsten Zugriff neu holen */
+    if((S.trVer||0)!==v){S.data.trAt=0;return;}
+    S.data.training={devices:t.devices||[],plans:t.plans||[],log:t.log||[]};S.data.trAt=Date.now();
+    try{render();}catch(e){}
+  }).catch(()=>{S.trP=null;S.trFail=Date.now();try{render();}catch(e){}});
+}
+['setDeviceVideo','savePlans','logTraining','deleteTraining'].forEach(f=>{const o=L[f];if(typeof o!=='function')return;
+  L[f]=function(){S.trVer=(S.trVer||0)+1;return o.apply(this,arguments);};});
+
+/* ---------- alte Einkaufslisten-Häkchen aufräumen (et-shop-/et-shopall-/et-shopclr-<Montag>, älter als 8 Wochen) ---------- */
+function shopGc(){
+  try{const lim=addDays(today(),-56),ks=[];
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),m=k&&k.match(/^et-shop(?:all|clr)?-(\d{4}-\d{2}-\d{2})$/);if(m&&m[1]<lim)ks.push(k);}
+    ks.forEach(k=>localStorage.removeItem(k));return ks.length;}catch(e){return 0;}
+}
+setTimeout(shopGc,6000);
 /* ================= Sheets (Overlays) ================= */
 function openSheet(html,o){
   if(typeof stopScan==='function')stopScan();
@@ -11636,13 +11624,12 @@ function toast(msg,err,action){
 }
 function busy(on){$('#btnReload').classList.toggle('spin',on);}
 function apply(data,fromCache){if(!data||!Array.isArray(data.diary))return;   /* 1.7: kaputte Antwort beim Nachladen nie übernehmen */
-  if(isTyping()){S.pendingData=[data,fromCache];return;}fixRecipePer(data);S.data=data;useDefaultDesign(data);S.setBase=JSON.parse(JSON.stringify(data.settings||{}));migrateLook(data.settings);applyTheme(data.settings.theme,data.settings.looks);applyZoom(+data.settings.zoom||1);uiApply(fromCache);if(!fromCache&&LIVE)store.set(CACHE,{t:Date.now(),d:data});index();render();if(!fromCache&&typeof plAuto==='function')setTimeout(plAuto,400);if(!fromCache&&typeof gagCheck==='function')gagCheck();}
-function run(fn,args,ok,keepOpen){
-  busy(true);
-  const btn=document.activeElement&&document.activeElement.classList.contains('btn')?document.activeElement:null;if(btn)btn.disabled=true;
-  return call(fn,...args).then(d=>{busy(false);if(d&&d.diary)apply(d);if(!keepOpen)closeSheet();if(ok)toast(ok);return d;})
-    .catch(e=>{busy(false);if(btn)btn.disabled=false;toast((e&&e.message)||String(e),true);return null;});
-}
+  if(isTyping()){S.pendingData=[data,fromCache];return;}fixRecipePer(data);
+  /* 3.2: Zeit des letzten vollen Ladens (Schnell-Check höchstens 30 min danach); Training bleibt, wenn es nicht mitkam (lädt beim Öffnen) */
+  if(!fromCache){data.fullAt=Date.now();if(typeof staleHide==='function')staleHide();}
+  if(data.training===undefined&&S.data&&S.data.training&&S.data.trAt){data.training=S.data.training;data.trAt=S.data.trAt;}
+  else if(data.training!==undefined&&!data.trAt&&!fromCache)data.trAt=Date.now();
+  S.data=data;useDefaultDesign(data);S.setBase=JSON.parse(JSON.stringify(data.settings||{}));migrateLook(data.settings);applyTheme(data.settings.theme,data.settings.looks);applyZoom(+data.settings.zoom||1);uiApply(fromCache);if(!fromCache&&LIVE)store.set(CACHE,{t:Date.now(),d:data});index();render();if(!fromCache&&typeof plAuto==='function')setTimeout(plAuto,400);}
 function undoTemp(temp){
   const items=(temp||[]).map(t=>{const r=findRow(t);return r&&{row:r[0],date:r[1],name:r[4]};}).filter(Boolean);
   if(items.length){commit('deleteRows',[items]);toast('Rückgängig gemacht.');}
@@ -11845,7 +11832,7 @@ document.addEventListener('click',ev=>{
     commit('updateRows',[items,1,m,d0,'']);endSel();closeSheet();vibe();toast(items.length+' Einträge verschoben nach '+MEAL_SHORT[m]+(d0!==today()?' am '+shortDate(d0):''));break;}
   case 'disconnect':
     if(!S.delArm){S.delArm=true;el.textContent='Wirklich trennen?';el.style.color='var(--bad)';break;}
-    ['et-conn',CACHE,'et-queue',FOODS,'et-theme','et-over','et-zoom','et-kiw'].forEach(k=>store.del(k));location.reload();break;
+    ['et-conn',CACHE,'et-queue',FOODS,'et-theme','et-over','et-zoom','et-kiw'].forEach(k=>store.del(k));IDB.clear().catch(()=>{}).then(()=>location.reload());break;
   case 'connectLink':{const m=(val('cLink')||'').match(/#verbinden=([^\s]+)/);if(!m){toast('Das ist kein Verbindungslink (er enthält „#verbinden=“).',true);break;}
     try{const c=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(!(c&&c.key&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(c.url)))throw 0;
       window.etSetConn(c.url,c.key);localStorage.setItem('et-cl-open','1');location.reload();}catch(e){toast('Der Link ist nicht vollständig. Bitte nochmal kopieren.',true);}break;}
@@ -11978,7 +11965,7 @@ $('#cbtn').innerHTML=ICON.claude;
 $('#btnSettings').addEventListener('click',openSettings);
 $('#btnMore').addEventListener('click',openMore);
 $('#btnReload').addEventListener('click',()=>{if(LIVE)resync(true);else toast('Vorschau: nichts zu aktualisieren.');});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!S.data||!LIVE)return;pump();if(!Q.q.length&&Date.now()-(S.lastSync||0)>90000)resync();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!S.data||!LIVE)return;pump();if(!Q.q.length&&Date.now()-(S.lastSync||0)>90000)resync(false,{check:true});});
 
 /* Wischen zwischen den Reitern */
 (function(){
@@ -12118,7 +12105,7 @@ const Demo=(()=>{
   const out=added=>{const d=JSON.parse(JSON.stringify(data));if(added)d.added=added;return d;};
   const find=it=>{const r=data.diary.find(x=>x[0]===it.row);if(!r||r[1]!==it.date||r[4]!==it.name)throw new Error('Eintrag nicht gefunden.');return r;};
   return {
-    getData:()=>out(),
+    getData:()=>out(),getTraining:()=>JSON.parse(JSON.stringify(data.training||{devices:[],plans:[],log:[]})),
     personNeu:(name,mail)=>{const id='p'+((data.persons||[]).length+1);(data.persons=data.persons||[]).push({id,name,email:mail,sheetUrl:'https://docs.google.com/spreadsheets/d/VORSCHAU/edit'});return {id,name,key:'vorschau-'+id,persons:data.persons};},
     personSchluessel:(id,neu)=>{const p=(data.persons||[]).find(x=>x.id===id);if(!p)throw new Error('Diese Person gibt es nicht mehr.');return {id,name:p.name,key:'vorschau-'+id+(neu?'-neu':'')};},
     personEntfernen:id=>{data.persons=(data.persons||[]).filter(x=>x.id!==id);return {persons:data.persons};},
@@ -12144,7 +12131,6 @@ const Demo=(()=>{
     setDefaultDesign:x=>{data.defaultDesign=x;return {defaultDesign:x};},
     setShareVis:(w,ids)=>{const v=data.shareVis=Object.assign({},data.shareVis||{});if(ids===null||ids===undefined)delete v[w];else v[w]=ids.slice();return {shareVis:v};},
     planTake:(d,id,rows)=>({added:[]}),
-    setGag:(w,on)=>{const v=data.gagAll=Object.assign({},data.gagAll||{});if(on)v[w]=Math.max(+v[w]||0,w==='owner'?Math.max(+data.settings.gagSeen||0,+((S.data||{}).settings||{}).gagSeen||0):0)+1;else delete v[w];if(w==='owner')data.gag=+v[w]||0;return {gagAll:v};},
     saveSettingsPatch:p=>{const s=data.settings;Object.keys(p).forEach(k=>{const v=p[k];if(v===null)delete s[k];else if(v&&typeof v==='object'&&!Array.isArray(v)){s[k]=Object.assign({},s[k]||{});Object.keys(v).forEach(sk=>{if(v[sk]===null)delete s[k][sk];else s[k][sk]=v[sk];});}else s[k]=v;});return s;},
     deleteDevice:id=>{data.training.devices=data.training.devices.filter(x=>x.id!==id);return {devices:data.training.devices};},
     savePlans:pl=>({ok:true}),logTraining:e=>({ok:true}),deleteTraining:q=>({ok:true,n:0}),
@@ -12204,10 +12190,11 @@ function connectScreen(){
   if(!LIVE&&!DEMO){connectScreen();return;}
   if(typeof neuAfterUpdate==='function')neuAfterUpdate();
   const cached=LIVE?store.get(CACHE):null;
-  /* 1.11: Gespeicherter Stand nur sofort zeigen, wenn er höchstens 3 Tage alt ist. Ein lange nicht benutztes Gerät
-     holt erst den aktuellen Stand (sonst sieht man kurz alte Einstellungen); ohne Netz dann doch den gespeicherten. */
-  if(cached&&cached.d&&Date.now()-(+cached.t||0)<3*864e5){apply(cached.d,true);updateSyncBadge();
-    if(Q.q.length)pump();else resync();
+  /* 3.2: Gespeicherten Stand immer sofort zeigen. Vorher nur bis 3 Tage alt (1.11, wegen kurz sichtbarer alter Einstellungen);
+     wer länger nicht reinschaute, sah 10–15 s nur „Lade Tagebuch …“. Ab 3 Tagen mit Hinweis „Stand vom …“, bis der frische da ist. */
+  if(cached&&cached.d){const old=Date.now()-(+cached.t||0)>=3*864e5;apply(cached.d,true);updateSyncBadge();
+    if(old)staleShow(cached.d.fullAt||cached.t);
+    if(Q.q.length)pump();else resync(false,{spin:old,check:true});
     setTimeout(()=>loadFoods().catch(()=>{}),1500);return;}
   (LIVE?getDataOnce():call('getData')).then(d=>{busy(false);S.lastSync=Date.now();apply(d);if(Q.q.length)pump();setTimeout(()=>loadFoods().catch(()=>{}),1200);})
     .catch(e=>{busy(false);if(cached&&cached.d){apply(cached.d,true);updateSyncBadge();if(Q.q.length)pump();toast('Keine Verbindung, zeige gespeicherten Stand.',true);}
