@@ -1,5 +1,12 @@
 [
  {
+  "v": "3.5",
+  "d": "12.12.2026",
+  "items": [
+   "Einkaufsliste: Bei Angaben wie „1 Packung (250 g)“ stehen jetzt die Gramm auf der Liste statt „1 Stück“ (auch bei Becher, Portion, EL, „2 große (300 g)“ …). Stück, Dosen und Bund bleiben wie bisher"
+  ]
+ },
+ {
   "v": "3.4",
   "d": "12.12.2026",
   "items": [
