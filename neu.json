@@ -1,5 +1,14 @@
 [
  {
+  "v": "3.8",
+  "d": "13.12.2026",
+  "t": "Training: Verschieben repariert",
+  "items": [
+   "Übungen und Pläne lassen sich am Griff ⋮⋮ wieder verschieben (vorher wurde dabei die letzte Übung des Plans gelöscht)",
+   "Nach dem Verschieben gibt es „Rückgängig“"
+  ]
+ },
+ {
   "v": "3.7",
   "d": "13.12.2026",
   "t": "Fehlerkorrekturen",
