@@ -2383,6 +2383,36 @@ button.more{display:block;width:100%;text-align:center}
 .nfdbi span small,.nfdbi em small{color:var(--muted);font-size:11px}
 .nfdbi em{font-style:normal;font-size:12.5px;color:var(--muted);flex:none}
 .nfdbi.on{background:color-mix(in srgb,var(--brand) 12%,transparent);border-radius:8px}
+/* 3.6: Einkaufsliste – Stift je Zeile, Fortschritt, Erledigtes unten, Bearbeiten, KI sortieren */
+.shop .shed{flex:none;width:34px;height:34px;margin:-6px -4px -6px 0;border-radius:10px;display:grid;place-items:center;color:var(--muted);opacity:.55}
+.shop .shed svg{width:17px;height:17px}
+.shop .shed:hover,.shop .shed:focus-visible{opacity:1;background:var(--soft)}
+.shopdone .shop .shed{opacity:.35}
+.shprog{display:flex;align-items:center;gap:10px;margin:2px 2px 2px}
+.shprog>div{flex:1;height:6px;border-radius:4px;background:var(--soft);overflow:hidden}
+.shprog>div i{display:block;height:100%;border-radius:4px;background:var(--brand);transition:width .3s ease}
+.shprog small{font-size:12px;color:var(--muted);white-space:nowrap}
+.shprog.all small{color:var(--brand);font-weight:650}
+.shopdone{opacity:.8}
+.shop.shout{height:0!important;padding-top:0!important;padding-bottom:0!important;opacity:0;overflow:hidden;border-bottom-width:0}
+.res-h.shout{height:0!important;margin-top:0!important;margin-bottom:0!important;opacity:0;overflow:hidden}
+.shop.shflash{animation:shflash 1.7s ease}
+@keyframes shflash{0%,35%{background:color-mix(in srgb,var(--brand) 11%,var(--card))}100%{background:transparent}}
+.shtools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.shai{border:0;cursor:pointer}
+.shai:disabled{opacity:.75}
+.shai .sp{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:spin .9s linear infinite;vertical-align:-2px}
+.shedf{display:grid;grid-template-columns:1fr 34%;gap:10px;margin:6px 0 4px}
+.shedf label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.shedf label span{font-size:12px;font-weight:600;color:var(--muted)}
+.shedf .in-t{width:100%;min-width:0}
+.shedhint{margin:2px 2px 12px;line-height:1.45}
+.shedhint:empty{display:none}
+.shedh{margin:18px 0 8px;font-size:14px}
+.shedacts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.shedacts .pbtn{border:0;cursor:pointer}
+.shcats .fchip.on{background:var(--brand);color:var(--on-brand)}
+@media (prefers-reduced-motion:reduce){.shop.shflash{animation:none}.shprog>div i{transition:none}}
 </style>
 </head>
 <body>
@@ -2410,7 +2440,7 @@ button.more{display:block;width:100%;text-align:center}
 <div class="toast" id="toast"></div>
 
 <script>
-const NEU_LOG=[{"v": "3.5", "d": "12.12.2026", "items": ["Einkaufsliste: Bei Angaben wie „1 Packung (250 g)“ stehen jetzt die Gramm auf der Liste statt „1 Stück“ (auch bei Becher, Portion, EL, „2 große (300 g)“ …). Stück, Dosen und Bund bleiben wie bisher"]}, {"v": "3.4", "d": "12.12.2026", "items": ["Bilder im Planer und in den Listen sind sofort wieder da. Die App holt jedes Bild einzeln, sobald es gebraucht wird, und merkt sich dafür eine kleine Vorschau. Das große Bild kommt nur in der Rezeptansicht", "Einkaufsliste über mehrere Wochen: oben 1, 2 oder 3 Wochen wählen oder einen eigenen Zeitraum von–bis. Die Mengen werden zusammengerechnet", "„Nicht gefunden“ → Nachtragen: Du kannst jetzt auch in den Lebensmitteln suchen. Treffer antippen, die Werte werden auf deine Menge umgerechnet und eingetragen", "Jahr auch im Reiter „Verlauf“ bei Tagen, die älter als 12 Monate sind, und beim Gewicht unter „Aktuell“"]}, {"v": "3.3", "d": "12.12.2026", "items": ["Geplant, aber nicht eingetragen? Statt es am nächsten Tag still einzutragen, fragt die App jetzt oben auf „Heute“: „Gestern geplant – gegessen?“ ✓ Ja trägt es dort ein, wo es geplant war, ✗ Nein lässt es weg. Abschalten unter Einstellungen → Heute → „Nach Geplantem fragen“", "Gewicht: Liegt eine Wiegung mehr als 12 Monate zurück, steht in der Kurve, beim Antippen und in der Liste das Jahr dabei (z. B. 12.12.25)", "Löschen: War die Liste nicht mehr aktuell (rote Meldung „Das Tagebuch hat sich geändert“), lädt die App jetzt selbst neu, sucht denselben Eintrag und löscht ihn dann"]}, {"v": "3.2", "d": "12.12.2026", "t": "Performance Update – App schneller machen", "items": ["Die App lädt deutlich schneller. Das Script öffnet nicht mehr bei jedem Laden alle Tabellen, liest Rezept-Bilder nur noch einmal und hält Kochbuch, Rückmeldungen und geteilte Rezepte bis zu 6 Stunden bereit (dafür das neue Script 2.5 einspielen)", "Schnell-Check: Kommst du in die App zurück, fragt sie erst, ob sich seit dem letzten Laden überhaupt etwas geändert hat. Wenn nicht, ist sie in etwa einer Sekunde fertig. Der Aktualisieren-Knopf lädt weiter immer alles frisch", "Nach dem Eintragen lädt die App erst neu, wenn ein paar Sekunden Ruhe ist, statt nach jeder einzelnen Änderung. Das spart Akku und Wartezeit", "Wer die App länger nicht geöffnet hat, sieht sofort den letzten Stand mit dem Hinweis „Stand vom …“ statt einer leeren Seite", "Training wird erst geladen, wenn du es öffnest (oder den Monat ansiehst), und dann 2 Stunden gemerkt", "Lebensmittel-Liste und Rezept-Bilder liegen jetzt im großen Speicher des Geräts. Der Fehler „startet leer“ kann so nicht wiederkommen", "Formel-Reparatur in den Ansichten und „Claude verbunden?“ laufen jetzt jede Nacht um 2 Uhr statt beim Laden", "Behoben: Einkaufsliste, Rezept-Text und Verbindungslink ließen sich seit 3.0 nicht mehr kopieren", "Aufgeräumt: Scherz-Funktion und alter, ungenutzter Code entfernt, App-Symbole kleiner (Updates laden schneller)"]}, {"v": "3.1", "d": "11.12.2026", "items": ["Behoben: Die App startete leer und musste erst aktualisiert werden. Der Speicher auf dem Gerät war mit Rezept-Bildern voll, dadurch konnte der letzte Stand nicht mehr gespeichert werden. Bilder belegen jetzt höchstens einen Teil des Speichers, und bei Platzmangel räumt die App sie selbst weg"]}, {"v": "3.0", "d": "11.12.2026", "items": ["Woche und Monat: neue Karte „Gespart“ – wie viel du gegenüber deinem Verbrauch tatsächlich eingespart hast, und die Prognose bis Wochen- bzw. Monatsende (Rest mit Tagesziel, mit „inkl. Geplantem“ mit dem Geplanten)", "Gewicht: „Tief und Hoch“ mit eigenem Zeitraum – 7, 14, 30, 90 Tage, 1 Jahr oder eigene Anzahl Tage (Trends → Anpassen)", "Plan verschieben: jetzt ab Tag und Mahlzeit, um Mahlzeiten (Fr Abend → Sa Mittag, Frühstück und Snacks bleiben) oder um ganze Tage (Fr Abend → Sa Abend)", "Zuletzt gegessen: Der Stift steht immer neben dem Namen. Fehlt das Lebensmittel in der Datenbank (z. B. von der KI geschätzt), legt der Stift es aus dem Eintrag neu an", "Rückmeldungen: 📋 an jeder Meldung und „Alle offenen kopieren“ (nur für dich)", "Im (!)-Fenster: „Letzte Meldungen“ – die Hinweise, die unten kurz aufploppen, zum Nachlesen", "Script 2.4: repariert verrutschte Formeln in den Tabellen selbst (Tagesansicht zeigte sonst „keine Einträge“)"]}, {"v": "2.9", "d": "10.12.2026", "items": ["Einstellungen → Lebensmittel: Unter „Meine“ ein Lebensmittel nach rechts wischen (PC: mit der Maus ziehen) nimmt es aus „Meine“. Es bleibt mit seinen Werten unter „Alle“, „Rückgängig“ holt es zurück"]}, {"v": "2.8", "d": "10.12.2026", "items": ["Einkaufsliste: Gleiches Rezept kurz hintereinander (z. B. abends und am nächsten Mittag) steht nur einmal drauf – einmal kochen, Rest 🥡. Wie viele Tage, stellst du unter „Portionen“ oder Einstellungen → Einkaufsliste ein (für Mealprep länger)", "Schon gekocht (z. B. gestern) kommt nicht mehr auf die Liste. Jedes Rezept lässt sich unter „Portionen“ abhaken, jeder Termin auf „neu kochen“ oder „ist Rest“ stellen", "Export: Rezept-Bilder in Übersicht und Rezepten, jedes Rezept nur einmal, Einkaufsliste wahlweise nur für Gerichte ab heute", "„inkl. Geplantem“: Eiweiß, KH, Fett und „Mehr Werte“ zeigen beim Antippen auch das Geplante", "Bug/Wunsch: Der Text bleibt drin, wenn du das Fenster schließt. ✕ löscht ihn", "PC: Leisten (Foto/KI/Mikro, Häufig …) mit dem Mausrad, durch Ziehen oder mit ‹ › seitlich scrollen"]}, {"v": "2.7", "d": "09.12.2026", "items": ["Vorlagen mit mehreren Teilen: Haken „Als ein Eintrag“ → im Tagebuch steht z. B. nur „Kaffee mit Milch“ mit allen Werten zusammen (wird je Vorlage gemerkt)", "Einstellungen → 🥫 Lebensmittel: „Meine“ und „Alle“ durchsuchen und Werte ändern. Was du änderst, landet bei „Meine“. Filter „⚠ Verdächtig“ zeigt Werte, die nicht zusammenpassen", "Beim Ändern eines Lebensmittels: „✨ KI prüfen“ zeigt jetzt → KI und übernimmt auf Wunsch", "Plus: Die Suche rutscht beim Tippen nicht mehr halb unter den oberen Rand"]}, {"v": "2.6", "d": "09.12.2026", "items": ["Geplantes auf Heute am PC mit der Maus in eine andere Mahlzeit ziehen (Handy: lange drücken → Verschieben)", "Ring antippen („inkl. Geplantem“): Geplantes zeigt alle Werte wie ein Eintrag, grau, und die Mahlzeit rechnet es mit („davon … geplant“)", "Aus Versehen eingetragen? Eintrag antippen → Ändern → „Wieder als geplant“", "Planer am PC: Gerichte auch auf „+ Mittag“ & Co. ziehen", "Planer → „📄 Exportieren“: Zeitraum frei wählen, Übersicht, Einkaufsliste und Rezepte mit Anleitung als PDF, Übersicht auch als Bild"]}, {"v": "2.5", "d": "09.12.2026", "items": ["Planen beim Eintragen: Liegt die Uhrzeit in der Zukunft, ist der Haken „📅 Geplant“ gesetzt. Haken raus = gleich eintragen. Standard einstellbar unter Einstellungen → Heute (braucht Script 2.2)", "Geplantes steht auf Heute direkt in seiner Mahlzeit, an der geplanten Uhrzeit. „Eintragen“ antippen, fertig", "Was bis zum nächsten Tag weder eingetragen noch gelöscht ist, trägt die App beim Öffnen automatisch so ein wie geplant", "Gewicht: „Ziel“ unter der Grafik antippen, dann zoomt sie heraus, bis das Ziel zu sehen ist", "Personen verwalten (nur Besitzer): „Wer sieht wen beim Teilen“ einstellen (braucht Script 2.2)"]}, {"v": "2.4", "d": "09.12.2026", "items": ["Beschwerden ändern oder löschen: auf Heute die Beschwerde antippen, in der Auswertung „Ändern“ (braucht Script 2.1)", "Einkaufsliste nach Laufweg im Laden: Obst & Gemüse zuerst, Tiefkühl am Schluss. Reihenfolge selbst ändern unter Einstellungen → Einkaufs-Kategorien", "Design anpassen: Die Farbverläufe der Regler gehen jetzt mit, wenn du einen anderen Regler verschiebst"]}];
+const NEU_LOG=[{"v": "3.7", "d": "13.12.2026", "t": "Fehlerkorrekturen", "items": ["Bleibt die App über Nacht offen, springt „Heute“ morgens auf den neuen Tag (vorher landeten neue Einträge auf gestern)", "Geplantes, das du schon anders eingetragen hast (Suche, KI), fragt die App nicht mehr nach und zählt es nicht doppelt", "Datum im Datumswähler gelöscht? Dann gilt der zuletzt gewählte Tag (vorher entstand ein Eintrag ohne Datum, den die App nicht zeigte)", "Aufträge an die KI mit „Getränke“ gehen nicht mehr verloren", "Eintrag → „Nochmal“ → „Zurück“ geht wieder zurück zum Eintrag", "Kleinere Fehler behoben (Suche beim Wechseln der Ansicht, ⚙ beim ersten Laden, Werte vom Etikett übernehmen, Bericht mit leerem Datum)"]}, {"v": "3.6", "d": "13.12.2026", "t": "Einkaufsliste – besser sortiert, bearbeiten, KI sortieren", "items": ["Einkaufsliste sortiert deutlich besser: TK-Ware landet unter Tiefkühl (TK Basilikum, Pommes Botato, Erbsen TK), neue Kategorien „Nüsse, Süßes & Snacks“ und „Drogerie & Haushalt“, Brühpulver, Saucen, Essig & Co. stehen richtig", "Stift an jeder Zutat: Name und Menge ändern, in eine andere Kategorie verschieben (auch mitten im Einkauf), „Diesmal nicht kaufen“ oder „Hab ich immer daheim“", "Abhaken: Erledigtes rutscht nach kurzer Zeit nach unten, oben siehst du, wie viel noch fehlt", "Namen auf der Liste ohne Quellen-Hinweise (BLS, fddb, roh …), gleiche Zutaten mit verschiedenen Namen werden zusammengefasst", "✨ Mit KI sortieren (mit Gemini): ordnet alles neu, kürzt Namen und fasst Doppeltes zusammen – mit Rückgängig", "„Reihenfolge im Laden“ direkt aus der Einkaufsliste einstellen"]}, {"v": "3.5", "d": "12.12.2026", "items": ["Einkaufsliste: Bei Angaben wie „1 Packung (250 g)“ stehen jetzt die Gramm auf der Liste statt „1 Stück“ (auch bei Becher, Portion, EL, „2 große (300 g)“ …). Stück, Dosen und Bund bleiben wie bisher"]}, {"v": "3.4", "d": "12.12.2026", "items": ["Bilder im Planer und in den Listen sind sofort wieder da. Die App holt jedes Bild einzeln, sobald es gebraucht wird, und merkt sich dafür eine kleine Vorschau. Das große Bild kommt nur in der Rezeptansicht", "Einkaufsliste über mehrere Wochen: oben 1, 2 oder 3 Wochen wählen oder einen eigenen Zeitraum von–bis. Die Mengen werden zusammengerechnet", "„Nicht gefunden“ → Nachtragen: Du kannst jetzt auch in den Lebensmitteln suchen. Treffer antippen, die Werte werden auf deine Menge umgerechnet und eingetragen", "Jahr auch im Reiter „Verlauf“ bei Tagen, die älter als 12 Monate sind, und beim Gewicht unter „Aktuell“"]}, {"v": "3.3", "d": "12.12.2026", "items": ["Geplant, aber nicht eingetragen? Statt es am nächsten Tag still einzutragen, fragt die App jetzt oben auf „Heute“: „Gestern geplant – gegessen?“ ✓ Ja trägt es dort ein, wo es geplant war, ✗ Nein lässt es weg. Abschalten unter Einstellungen → Heute → „Nach Geplantem fragen“", "Gewicht: Liegt eine Wiegung mehr als 12 Monate zurück, steht in der Kurve, beim Antippen und in der Liste das Jahr dabei (z. B. 12.12.25)", "Löschen: War die Liste nicht mehr aktuell (rote Meldung „Das Tagebuch hat sich geändert“), lädt die App jetzt selbst neu, sucht denselben Eintrag und löscht ihn dann"]}, {"v": "3.2", "d": "12.12.2026", "t": "Performance Update – App schneller machen", "items": ["Die App lädt deutlich schneller. Das Script öffnet nicht mehr bei jedem Laden alle Tabellen, liest Rezept-Bilder nur noch einmal und hält Kochbuch, Rückmeldungen und geteilte Rezepte bis zu 6 Stunden bereit (dafür das neue Script 2.5 einspielen)", "Schnell-Check: Kommst du in die App zurück, fragt sie erst, ob sich seit dem letzten Laden überhaupt etwas geändert hat. Wenn nicht, ist sie in etwa einer Sekunde fertig. Der Aktualisieren-Knopf lädt weiter immer alles frisch", "Nach dem Eintragen lädt die App erst neu, wenn ein paar Sekunden Ruhe ist, statt nach jeder einzelnen Änderung. Das spart Akku und Wartezeit", "Wer die App länger nicht geöffnet hat, sieht sofort den letzten Stand mit dem Hinweis „Stand vom …“ statt einer leeren Seite", "Training wird erst geladen, wenn du es öffnest (oder den Monat ansiehst), und dann 2 Stunden gemerkt", "Lebensmittel-Liste und Rezept-Bilder liegen jetzt im großen Speicher des Geräts. Der Fehler „startet leer“ kann so nicht wiederkommen", "Formel-Reparatur in den Ansichten und „Claude verbunden?“ laufen jetzt jede Nacht um 2 Uhr statt beim Laden", "Behoben: Einkaufsliste, Rezept-Text und Verbindungslink ließen sich seit 3.0 nicht mehr kopieren", "Aufgeräumt: Scherz-Funktion und alter, ungenutzter Code entfernt, App-Symbole kleiner (Updates laden schneller)"]}, {"v": "3.1", "d": "11.12.2026", "items": ["Behoben: Die App startete leer und musste erst aktualisiert werden. Der Speicher auf dem Gerät war mit Rezept-Bildern voll, dadurch konnte der letzte Stand nicht mehr gespeichert werden. Bilder belegen jetzt höchstens einen Teil des Speichers, und bei Platzmangel räumt die App sie selbst weg"]}, {"v": "3.0", "d": "11.12.2026", "items": ["Woche und Monat: neue Karte „Gespart“ – wie viel du gegenüber deinem Verbrauch tatsächlich eingespart hast, und die Prognose bis Wochen- bzw. Monatsende (Rest mit Tagesziel, mit „inkl. Geplantem“ mit dem Geplanten)", "Gewicht: „Tief und Hoch“ mit eigenem Zeitraum – 7, 14, 30, 90 Tage, 1 Jahr oder eigene Anzahl Tage (Trends → Anpassen)", "Plan verschieben: jetzt ab Tag und Mahlzeit, um Mahlzeiten (Fr Abend → Sa Mittag, Frühstück und Snacks bleiben) oder um ganze Tage (Fr Abend → Sa Abend)", "Zuletzt gegessen: Der Stift steht immer neben dem Namen. Fehlt das Lebensmittel in der Datenbank (z. B. von der KI geschätzt), legt der Stift es aus dem Eintrag neu an", "Rückmeldungen: 📋 an jeder Meldung und „Alle offenen kopieren“ (nur für dich)", "Im (!)-Fenster: „Letzte Meldungen“ – die Hinweise, die unten kurz aufploppen, zum Nachlesen", "Script 2.4: repariert verrutschte Formeln in den Tabellen selbst (Tagesansicht zeigte sonst „keine Einträge“)"]}, {"v": "2.9", "d": "10.12.2026", "items": ["Einstellungen → Lebensmittel: Unter „Meine“ ein Lebensmittel nach rechts wischen (PC: mit der Maus ziehen) nimmt es aus „Meine“. Es bleibt mit seinen Werten unter „Alle“, „Rückgängig“ holt es zurück"]}, {"v": "2.8", "d": "10.12.2026", "items": ["Einkaufsliste: Gleiches Rezept kurz hintereinander (z. B. abends und am nächsten Mittag) steht nur einmal drauf – einmal kochen, Rest 🥡. Wie viele Tage, stellst du unter „Portionen“ oder Einstellungen → Einkaufsliste ein (für Mealprep länger)", "Schon gekocht (z. B. gestern) kommt nicht mehr auf die Liste. Jedes Rezept lässt sich unter „Portionen“ abhaken, jeder Termin auf „neu kochen“ oder „ist Rest“ stellen", "Export: Rezept-Bilder in Übersicht und Rezepten, jedes Rezept nur einmal, Einkaufsliste wahlweise nur für Gerichte ab heute", "„inkl. Geplantem“: Eiweiß, KH, Fett und „Mehr Werte“ zeigen beim Antippen auch das Geplante", "Bug/Wunsch: Der Text bleibt drin, wenn du das Fenster schließt. ✕ löscht ihn", "PC: Leisten (Foto/KI/Mikro, Häufig …) mit dem Mausrad, durch Ziehen oder mit ‹ › seitlich scrollen"]}, {"v": "2.7", "d": "09.12.2026", "items": ["Vorlagen mit mehreren Teilen: Haken „Als ein Eintrag“ → im Tagebuch steht z. B. nur „Kaffee mit Milch“ mit allen Werten zusammen (wird je Vorlage gemerkt)", "Einstellungen → 🥫 Lebensmittel: „Meine“ und „Alle“ durchsuchen und Werte ändern. Was du änderst, landet bei „Meine“. Filter „⚠ Verdächtig“ zeigt Werte, die nicht zusammenpassen", "Beim Ändern eines Lebensmittels: „✨ KI prüfen“ zeigt jetzt → KI und übernimmt auf Wunsch", "Plus: Die Suche rutscht beim Tippen nicht mehr halb unter den oberen Rand"]}, {"v": "2.6", "d": "09.12.2026", "items": ["Geplantes auf Heute am PC mit der Maus in eine andere Mahlzeit ziehen (Handy: lange drücken → Verschieben)", "Ring antippen („inkl. Geplantem“): Geplantes zeigt alle Werte wie ein Eintrag, grau, und die Mahlzeit rechnet es mit („davon … geplant“)", "Aus Versehen eingetragen? Eintrag antippen → Ändern → „Wieder als geplant“", "Planer am PC: Gerichte auch auf „+ Mittag“ & Co. ziehen", "Planer → „📄 Exportieren“: Zeitraum frei wählen, Übersicht, Einkaufsliste und Rezepte mit Anleitung als PDF, Übersicht auch als Bild"]}];
 /* ================= Grundlagen ================= */
 const MEALS=['Frühstück','Mittagessen','Abendessen','Snacks / Sonstiges','Getränke'];
 const DRINK_MEAL='Getränke',PLAN_MEALS=MEALS.slice(0,4);   /* 1.4: Getränke = über den Tag getrunken; Wochenplan bleibt bei 4 Mahlzeiten */
@@ -2476,7 +2506,7 @@ function navTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{}
 function topTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{},top=navTopOf(s);return tabOrder(s).filter(key=>tabOn(key,s)&&top.includes(key)).map(key=>ALL_TABS.find(t=>t[0]===key));}
 
 var DEMO_IMG={};
-const APP_VERSION='3.5';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
+const APP_VERSION='3.7';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
 const MIN_SCRIPT=54;   /* so neu muss Code.gs mindestens sein */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -4108,31 +4138,70 @@ function openShareRecipe(name){
   drawCard(recipeCardData(r)).then(b=>{S.share.blob=b;const im=$('#sharePv');if(im){im.src=URL.createObjectURL(b);im.parentNode.classList.add('ok');}});
 }
 
-/* ---- Einkaufsliste: Kategorien ---- */
-const SHOP_CATS=[
-  ['Tiefkühl',/\b(tk|tiefkuhl|gefroren)/],
-  ['Konserven & Soßen',/passiert|stuckige tomaten|tomatenmark|kokosmilch|dose|sojasos|ketchup|senf|bruhe|fond|pesto|essig|mayo|sauce|sosse/],
-  ['Gewürze, Öle & Backen',/salz|pfeffer|curry|kreuzkummel|paprikapulver|gewurz|zimt|\bol\b|olivenol|rapsol|sesam|honig|sirup|zucker|backpulver|vanille|chili|oregano|kurkuma|muskat|hefe|mehl|kakao|susstoff/],
-  ['Kühlregal & Eier',/milch|quark|skyr|joghurt|kase|feta|mozzarella|sahne|butter|\beier?\b|huhnerei|frischkase|schmand|tofu|parmesan|creme fraiche|kefir/],
-  ['Fleisch & Fisch',/hahnchen|huhn|pute|rind|hack|schwein|lachs|thunfisch|fisch|garnele|schinken|wurst|speck|filet|steak/],
-  ['Brot, Nudeln, Reis & Co.',/brot|brotchen|nudel|spaghetti|pasta|reis|hafer|couscous|quinoa|linsen|bulgur|wrap|toast|musli|kichererbse|bohne|cornflakes|knackebrot/],
-  ['Obst & Gemüse',/apfel|banane|beere|zitron|limett|orange|tomate|gurke|paprika|zwiebel|knoblauch|mohre|karotte|kartoffel|brokkoli|spinat|salat|zucchini|pilz|champignon|lauch|krauter|petersilie|basilikum|schnittlauch|avocado|ingwer|kohl|sellerie|mango|traube|birne|kiwi|erbse|mais|aubergine|kurbis|frucht|obst|gemuse|rucola|radieschen/],
-  ['Getränke',/saft|wasser|kaffee|tee\b|limo|cola|bier|wein/]
-];
-/* 2.1: eigene Kategorien (settings.shopCatsOwn) und gemerkte Zuordnung je Zutat (settings.shopCatMap, Schlüssel ingKey) */
+/* ---- Einkaufsliste: Kategorien ----
+   3.6 neu gebaut (Kevin: „TK Basilikum unter Sonstiges, Pommes Botato unter Sonstiges“). Stichwörter je Kategorie
+   (normalisiert: klein, ä→a, ß→ss). Es zählt das Hauptwort: im Namen vor Komma, Klammer und „in/mit/aus …“ gewinnt
+   das Stichwort, das am weitesten hinten endet (Kartoffel-Burger-Buns → Brot, Hühnerbouillonpulver → Brühe,
+   Erdnussbutter → Nüsse), bei Gleichstand das längere (Rahmspinat → Tiefkühl statt Spinat). Feste Regeln:
+   TK/tiefgefroren → Tiefkühl, Eiweißpulver → Snacks, Dose/Glas bei Frischem → Konserven, getrocknet/gemahlen. */
+const SHOP_KW={
+  'Obst & Gemüse':'apfel|banane|beer|zitron|limett|limone|orange|mandarine|clementine|grapefruit|tomate|gurke|paprika|zwiebel|schalotte|knoblauch|mohre|karotte|kartoffel|brokkoli|broccoli|blumenkohl|spinat|salat|zucchini|pilz|champignon|lauch|porree|krauter|petersilie|basilikum|schnittlauch|\\bdill|minze|koriander|kresse|rucola|thymian|rosmarin|salbei|estragon|avocado|ingwer|kohl|wirsing|sellerie|fenchel|mango|ananas|traube|birne|kiwi|melone|pfirsich|nektarine|aprikose|pflaume|zwetschge|kirsch|granatapfel|feige|aubergine|kurbis|frucht|obst|gemuse|radieschen|rettich|\\bbete\\b|ruben\\b|rube\\b|pastinake|spargel|mangold|pak choi|zuckerschote|zuckererbse|maiskolben|artischocke|okra|chili|peperoni|papaya|physalis|rhabarber|sprossen|kohlrabi|eisberg|romana|feldsalat|zitronensaft|limettensaft|grune bohne|brechbohne|buschbohne|keniabohne|stangenbohne|prinzessbohne|suppengrun|zitronengras|lollo',
+  'Brot, Nudeln, Reis & Co.':'brot|semmel|baguette|ciabatta|toast|tortilla|wrap|fladenbrot|naan|pita|knackebrot|zwieback|croissant|bagel|buns|\\bbun\\b|brezel|breze\\b|laugen|pumpernickel|nudel|spaghetti|pasta|penne|fusilli|makkaroni|maccheroni|tagliatelle|farfalle|rigatoni|lasagne|risoni|orzo|teigwaren|reis|risotto|basmati|couscous|bulgur|quinoa|hirse|hafer|musli|granola|cornflakes|porridge|polenta|griess|linse|graupen|buchweizen|amaranth|ramen|udon|soba|klosse|knodel|spatzle|flocken',
+  'Kühlregal & Eier':'milch|quark|skyr|joghurt|jogurt|kase|feta|mozzarella|sahne|butter|\\bei\\b|\\beier\\b|huhnerei|schmand|tofu|parmesan|creme fraiche|creme|kefir|salakis|gouda|edamer|emmentaler|camembert|\\bbrie\\b|cheddar|mascarpone|ricotta|burrata|halloumi|grana padano|pecorino|harzer|exquisa|philadelphia|almette|bresso|hummus|pudding|margarine|gnocchi|tortellini|ravioli|maultasche|schupfnudel|teig\\b|kochcreme|cremefine|milchgetrank|mandeldrink|haferdrink|sojadrink|reisdrink|hafermilch|sojamilch|mandelmilch|kimchi|dessert|smoothie|tzatziki|nudelsalat|kartoffelsalat|eiersalat|krautsalat|schmalz|ayran|lassi|frischkase|huttenkase',
+  'Fleisch & Fisch':'hahnchen|huhn|pute|puten|rind|hack|gehacktes|schwein|lachs|fisch|garnele|shrimp|scampi|krabbe|schinken|wurst|speck|filet|steak|schnitzel|gulasch|geschnetzelt|kotelett|braten|lamm|kalb|\\bente\\b|entenbrust|\\bgans\\b|hirsch|salami|chorizo|aufschnitt|leberkase|frikadelle|bulette|patty|patties|pangasius|seelachs|kabeljau|forelle|dorade|scholle|tilapia|makrele|hering|matjes|calamari|tintenfisch|muschel|pulled pork|pork|beef|chicken|bacon|\\bmett\\b|nacken|keule|brust|haxe|rippchen|spareribs|ribs\\b|burger|fleisch|geflugel|schaschlik|doner|gyros|cevapcici|mortadella|pastrami|roastbeef|tatar|carpaccio|hummer|rollmops|surimi|thunfischsteak|wiener|knacker|krakauer',
+  'Konserven & Soßen':'passiert|passata|tomatenmark|tomatenpuree|pizzatomaten|dosentomaten|kokosmilch|kokosnussmilch|kokoscreme|konserve|sojasosse|sojasauce|ketchup|senf|bruhe|bruh|bouillon|fond\\b|pesto|mayo|mayonnaise|remoulade|sauce|sosse|soss|dip\\b|chutney|salsa|dressing|salatcreme|salatsosse|thunfisch|kichererbse|bohne|mais|oliven|kapern|cornichon|gewurzgurke|essiggurke|salzgurke|sauerkraut|currypaste|paste\\b|apfelmus|pflaumenmus|kompott|ajvar|paprikamark|sambal|tabasco|worcester|suppe|eintopf|rostzwiebel|fertiggericht|antipasti|kondensmilch|maronen|jackfruit|sardine|sardelle|anchovis|mirin|nori|wasabi|miso\\b|reispapier|ramen-sosse',
+  'Gewürze, Öle & Backen':'salz|pfeffer|curry|kummel|paprikapulver|gewurz|zimt|ol\\b|honig|sirup|zucker|backpulver|natron|vanille|chilipulver|chiliflocken|oregano|kurkuma|muskat|muskatnuss|hefe|mehl|kakao|susstoff|stevia|xylit|erythrit|starke|gelatine|agar|schokotropf|kuvertur|essig|balsamico|kardamom|nelke|lorbeer|majoran|italienische krauter|krauter der provence|krautermischung|brosel|paniermehl|panko|hefeflocken|harissa|garam masala|ras el hanout|zaatar|sumach|piment|sternanis|anis\\b|fenchelsamen|senfkorner|senfsaat|knoblauchpulver|knoblauchgranulat|zwiebelpulver|ingwerpulver|edelsuss|rosenscharf|paprika geraucht|geraucherte paprika|sossenbinder|puddingpulver|sahnesteif|aroma\\b|lebensmittelfarbe|zuckerstreusel|backmischung|dattelsirup|ahornsirup|agavendicksaft|ghee|marzipan|oblaten|tonkabohne|vanilleschote',
+  'Nüsse, Süßes & Snacks':'nuss|nusse|kern\\b|kerne|mandel|pistazie|cashew|erdnuss|walnuss|haselnuss|macadamia|pekannuss|paranuss|pinienkern|leinsamen|samen\\b|chiasamen|\\bchia|sesam|kokosraspel|kokosflocken|kokoschips|rosine|sultanine|cranberr|trockenobst|trockenfrucht|dattel|studentenfutter|nussmus|mandelmus|cashewmus|erdnussmus|erdnussbutter|nussbutter|tahin|tahini|nutella|nougat|marmelade|konfiture|aufstrich|chips|cracker|keks|schoko|gummi|bonbon|riegel|praline|popcorn|popcornmais|salzstange|salzbrezel|reiswaffel|maiswaffel|protein|whey|eiweisspulver|snack|sussigkeit|lakritz|kuchen|waffel|flips|nachos|muffin|brownie|kokosnuss',
+  'Getränke':'saft|wasser|sprudel|kaffee|espresso|tee\\b|teebeutel|limo\\b|limonade|cola|bier\\b|wein\\b|sekt|prosecco|schorle|eistee|energy|getrank|drink|kaffeebohne|kaffeepad|kapsel|tonic',
+  'Tiefkühl':'erbse|pommes|botato|kroketten|\\brosti\\b|wedges|fischstabchen|rahmspinat|speiseeis|eiscreme|\\beis\\b|[^r]eis\\b|stieleis|eis am stiel|edamame|tiefkuhl|gefroren|\\btk\\b|frosta|iglo|gemusemischung|kaisergemuse|buttergemuse|wokgemuse|beerenmischung|\\bpizza\\b',
+  'Drogerie & Haushalt':'tempo|taschentuch|taschentucher|klopapier|toilettenpapier|kuchenrolle|kuchentuch|spulmittel|tabs\\b|waschmittel|weichspuler|zahnpasta|zahncreme|zahnburste|zahnseide|shampoo|duschgel|spulung|seife|\\bdeo|rasier|mullbeutel|mulltute|mullsack|abfallbeutel|alufolie|frischhaltefolie|backpapier|gefrierbeutel|schwamm|putzmittel|reiniger|allzweck|batterie|kerze|wattepad|wattestabchen|hautcreme|handcreme|sonnencreme|bodylotion|binden\\b|tampon|windel|katzenfutter|hundefutter|tierfutter|katzenstreu|servietten|pflaster|klarspuler|regeneriersalz|entkalker|geschirrtuch|mundspulung|haarspray|vitamin|tabletten|magnesium|nahrungserganzung|grillkohle|holzkohle|anzunder|frischhaltebeutel'
+};
+/* je Kategorie ein Ausdruck, längere Stichwörter zuerst (damit an derselben Stelle das längere greift) */
+const SHOP_RX=Object.keys(SHOP_KW).map(c=>[c,new RegExp(SHOP_KW[c].split('|').sort((a,b)=>b.length-a.length).join('|'),'g')]);
+const SC_TK=/\btk\b|tiefkuhl|tiefgekuhlt|gefroren|\bfrosta\b|\biglo\b/;
+const SC_PROT=/whey|proteinpulver|eiweisspulver|sahneprotein|protein ?sahne/;
+const SC_BOX=/\b(dosen?|konserven?|glas)\b|im glas|gehackte tomaten|tomaten gehackt|stuckige tomaten|tomaten stuckig|getrocknete tomaten|tomaten,? getrocknet/;
+const SC_FRUIT=/apfel|aprikose|pflaume|cranberr|dattel|feige|rosine|mango|banane|beer|ananas|kirsch|frucht|obst|papaya|kokos/;
+const SC_FRESH=['Obst & Gemüse','Fleisch & Fisch','Brot, Nudeln, Reis & Co.','Kühlregal & Eier','Tiefkühl'];
+/* Hauptteil des Namens: ohne Klammern, bis zum ersten Komma, ohne „in Lake“, „mit Kohlensäure“ … */
+function shopMainN(t){return t.replace(/\([^()]*\)/g,' ').replace(/\([^()]*\)/g,' ').replace(/[()]/g,' ').replace(/(\d),(\d)/g,'$1.$2').split(/[,;]/)[0]
+  .replace(/\s(im|in|mit|aus|vom|von|ohne|zum|zur|fur|statt)\s.*$/,'').trim();}
+function shopHead(s){let b=null;if(!s)return null;
+  SHOP_RX.forEach(([c,re])=>{re.lastIndex=0;let m;while((m=re.exec(s))){const e=m.index+m[0].length,l=m[0].length;if(!b||e>b.e||(e===b.e&&l>b.l))b={c,e,l};re.lastIndex=m.index+1;}});
+  return b?b.c:null;}
+function shopCatCalc(t){
+  if(SC_TK.test(t))return 'Tiefkühl';
+  if(SC_PROT.test(t))return 'Nüsse, Süßes & Snacks';
+  const h=shopHead(shopMainN(t))||shopHead(t.replace(/[()]/g,' ')),fresh=!h||SC_FRESH.indexOf(h)>=0;
+  if(fresh&&SC_BOX.test(t))return 'Konserven & Soßen';
+  if((!h||h==='Obst & Gemüse')&&/getrocknet|\bgetr\.|\bdried\b/.test(t))return SC_FRUIT.test(t)?'Nüsse, Süßes & Snacks':'Gewürze, Öle & Backen';
+  if((!h||h==='Obst & Gemüse')&&/gemahlen/.test(t))return 'Gewürze, Öle & Backen';
+  if(h==='Getränke'&&/frisch gepresst|ausgepresst/.test(t))return 'Obst & Gemüse';
+  return h||'Sonstiges';
+}
+/* 2.1: eigene Kategorien (settings.shopCatsOwn) und gemerkte Zuordnung je Zutat (settings.shopCatMap, Schlüssel shopIKey) */
 const shopCatsOwn=()=>{const l=S.data&&S.data.settings&&S.data.settings.shopCatsOwn;return Array.isArray(l)?l:[];};
 const shopCatMap=()=>(S.data&&S.data.settings&&S.data.settings.shopCatMap)||{};
-/* 2.4: Anzeige-Reihenfolge = Laufweg im Laden (SHOP_CATS bleibt die Trefferreihenfolge der Regex). Eigene Reihenfolge in settings.shopCatOrder */
-const CAT_WALK=['Obst & Gemüse','Brot, Nudeln, Reis & Co.','Kühlregal & Eier','Fleisch & Fisch','Konserven & Soßen','Gewürze, Öle & Backen','Getränke'];
+/* 2.4: Anzeige-Reihenfolge = Laufweg im Laden. Eigene Reihenfolge in settings.shopCatOrder. 3.6: + Nüsse/Snacks, Drogerie */
+const CAT_WALK=['Obst & Gemüse','Brot, Nudeln, Reis & Co.','Kühlregal & Eier','Fleisch & Fisch','Konserven & Soßen','Gewürze, Öle & Backen','Nüsse, Süßes & Snacks','Getränke','Drogerie & Haushalt'];
 const catDefault=()=>CAT_WALK.concat(shopCatsOwn(),['Tiefkühl','Sonstiges']);
 const catOrder=()=>{const all=catDefault(),o=S.data&&S.data.settings&&S.data.settings.shopCatOrder;if(!Array.isArray(o)||!o.length)return all;
   const r=o.filter(c=>all.includes(c));all.forEach((c,i)=>{if(r.includes(c))return;const prev=all.slice(0,i).reverse().find(x=>r.includes(x));r.splice(prev?r.indexOf(prev)+1:0,0,c);});return r;};
-const shopCatAuto=n=>{const t=norm(n);const c=SHOP_CATS.find(([,re])=>re.test(t));return c?c[0]:'Sonstiges';};
-const shopCat=n=>{const m=shopCatMap()[ingKey(n)];return m&&catOrder().includes(m)?m:shopCatAuto(n);};
-function shopGroups(list){const g={};list.forEach(x=>{const c=shopCat(x.name);(g[c]=g[c]||[]).push(x);});return catOrder().filter(c=>g[c]).map(c=>[c,g[c]]);}
+const SC_MEM=new Map();
+const shopCatAuto=n=>{const t=norm(n);let c=SC_MEM.get(t);if(c)return c;c=shopCatCalc(t);if(SC_MEM.size>3000)SC_MEM.clear();SC_MEM.set(t,c);return c;};
+/* 3.6: Schlüssel je Zutat für die Einkaufsliste: TK-Ware getrennt von frischer (Basilikum ≠ Basilikum TK),
+   außer die Zutat ist sowieso Tiefkühlware (Erbsen = Erbsen TK) */
+const shopIKey=n=>{const k=ingKey(n),t=norm(n);if(!SC_TK.test(t))return k;
+  return shopCatAuto(t.replace(/\btk\b|tiefkuhl\w*|tiefgekuhlt\w*|\w*gefroren\w*|\bfrosta\b|\biglo\b/g,' '))==='Tiefkühl'?k:k+' tk';};
+const shopCat=n=>{const m=shopCatMap()[shopIKey(n)];return m&&catOrder().includes(m)?m:shopCatAuto(n);};
+/* 3.6: Kategorie eines Listeneintrags: gemerkt über die Originalnamen (auch zusammengefasste), sonst automatisch (umbenannt → neuer Name) */
+function shopCatX(x){const map=shopCatMap(),ns=x.names&&x.names.length?x.names:[x.name0||x.name];
+  for(let i=0;i<ns.length;i++){const m=map[shopIKey(ns[i])];if(m&&catOrder().includes(m))return m;}
+  return shopCatAuto(x.ren?x.name:(x.name0||x.name));}
+function shopGroups(list){const g={};list.forEach(x=>{const c=shopCatX(x);(g[c]=g[c]||[]).push(x);});return catOrder().filter(c=>g[c]).map(c=>[c,g[c]]);}
 function shopShareText(){
   const got=store.get(shopKey(S.pweek))||{},list=shopVisible(S.pweek).filter(x=>!got[x.key]);
-  const EMO={'Obst & Gemüse':'🥦','Fleisch & Fisch':'🥩','Kühlregal & Eier':'🧀','Brot, Nudeln, Reis & Co.':'🍞','Konserven & Soßen':'🥫','Gewürze, Öle & Backen':'🧂','Tiefkühl':'❄️','Getränke':'🥤','Sonstiges':'🛒'};
+  const EMO={'Obst & Gemüse':'🥦','Fleisch & Fisch':'🥩','Kühlregal & Eier':'🧀','Brot, Nudeln, Reis & Co.':'🍞','Konserven & Soßen':'🥫','Gewürze, Öle & Backen':'🧂','Nüsse, Süßes & Snacks':'🥜','Tiefkühl':'❄️','Getränke':'🥤','Drogerie & Haushalt':'🧻','Sonstiges':'🛒'};
   return `🛒 *Einkaufsliste KW ${isoWeek(S.pweek)}*\n`+shopGroups(list).map(([c,xs])=>`\n${EMO[c]||'🧺'} *${c}*\n`+xs.map(x=>'• '+x.name+(x.amount?' – '+x.amount:'')).join('\n')).join('\n');
 }
 
@@ -4357,13 +4426,39 @@ function shopAmt(amount){
   const p=a.match(/\((?:[^()]*?\s)?(?:ca\.\s*)?(\d+(?:[.,]\d+)?)\s*(g|kg|ml|l)\b/i);
   return p&&!/^(Stück|Stk\.?|Dose|Dosen|Bund)$/i.test(u)?p[1]+' '+p[2]:a;
 }
+/* 3.6: Name auf der Einkaufsliste ohne Quellen-Hinweise: „Basilikum, TK (BLS roh)“ → „Basilikum, TK“,
+   „Whey Vanille (vorläufig: Myprotein Impact, fddb)“ → „Whey Vanille (Myprotein Impact)“. Marken, Bio, Dose/Glas bleiben. */
+const NICE_DROP=/\b(bls|fddb|usda|vorlaufig|geschatzt|angenommen|annahme|verpackung|kcal|makros?|erganzt|typischer wert|hellofresh|hello fresh|abgetropft|aufgetaut|naturprodukt|statt|abtropfgewicht)\b/;
+function shopNice(name){
+  const s0=String(name||'').trim();let s=s0,main=s0;for(let i=0;i<3;i++)main=main.replace(/\([^()]*\)/g,' ');main=norm(main);
+  for(let i=0;i<3&&/\([^()]*\)/.test(s);i++)s=s.replace(/\s*\(([^()]*)\)/g,(m0,inn)=>{
+    const keep=inn.split(/[,;]/).map(t=>t.replace(/^\s*(vorläufig|vorlaeufig|geschätzt|ca\.)\s*:\s*/i,'').replace(/(^|\s)roh(?=\s|$)/gi,' ').replace(/\s+/g,' ').trim()).filter(t=>{
+      if(!t)return false;const n=norm(t);if(NICE_DROP.test(n))return false;const w=(n.match(/[a-z0-9]+/)||[''])[0];return !(w.length>=3&&main.indexOf(w)>=0);});
+    return keep.length?' \u0001'+keep.join(', ')+'\u0002':'';});
+  s=s.replace(/\u0001/g,'(').replace(/\u0002/g,')').replace(/,\s*(roh|abgetropft|aufgetaut)(?=\s*(,|\(|$))/gi,'').replace(/(^|\s)roh(?=\s|,|\(|$)/gi,'$1')
+    .replace(/\s+/g,' ').replace(/\s+,/g,',').replace(/,\s*(?=\(|$)/g,' ').replace(/^[\s,]+|[\s,]+$/g,'').replace(/\s+/g,' ');
+  return s||s0;
+}
+/* 3.6: gleiche Zutat = ein Eintrag. Schlüssel shopMKey: wie bisher über ingKey (Ei/Eier …), TK getrennt von frisch (shopIKey),
+   dazu Möhre = Karotte, Hühnerei = Ei …, „Dinkel Vollkornmehl“ = „Dinkelvollkornmehl“ (ohne Leerzeichen verglichen).
+   Von Hand oder von der KI als gleich erkannt: settings.shopSame {Schlüssel: Ziel-Schlüssel}. Umbenannt: settings.shopNames {Schlüssel: Name} */
+const SHOP_SYN={huhnerei:'ei',mohr:'karott',speisezwiebel:'zwiebel',tomatenketchup:'ketchup'};
+const shopSameMap=()=>(S.data&&S.data.settings&&S.data.settings.shopSame)||{};
+const shopNames=()=>(S.data&&S.data.settings&&S.data.settings.shopNames)||{};
+/* Fettstufe bleibt getrennt (Milch 1,5 % ≠ Milch 3,5 %), Farbe in der Klammer zählt mit („Speisezwiebel (rot)“ = „Rote Zwiebel“) */
+function shopMKey(name){
+  const t=norm(name),ws=shopIKey(name).split(' ').map(w=>SHOP_SYN[w]||w).filter((w,i,a)=>w!==a[i-1]),pc=t.match(/(\d+(?:[.,]\d+)?)\s*%/),col=t.match(/\((?:[^()]*[\s,])?(rot|rote|gelb|gelbe|grun|grune)(?=[\s,)])/);
+  if(col){const c=wStem(col[1]);if(ws.indexOf(c)<0)ws.unshift(c);}
+  if(pc)ws.push(pc[1].replace(',','.')+'%');
+  const k=ws.join(' '),al=shopSameMap();return al[k]&&al[k]!==k?al[k]:k;}
 function shopItems(mon,dayList){   /* 2.6: dayList = feste Tage (Export), sonst Woche ab mon */
-  const agg=new Map();
-  /* 2.0: gleiche Zutat = ein Eintrag (Ei/Eier, Tomate/Tomaten …), Schlüssel über ingKey */
+  const idx=new Map(),ents=[];
   const put=(name,amount,f,from)=>{
     const a=shopAmt(amount),m=a.match(/^(?:ca\.\s*)?(\d+(?:[.,]\d+)?)\s*(g|kg|ml|l|Stück|Stk\.?|EL|TL|Dose|Dosen|Bund|Prise)?\b/i);
-    const key=ingKey(name);let e=agg.get(key);if(!e){e={name,units:{},raw:[],from:new Set()};agg.set(key,e);}
-    e.from.add(from);
+    /* gleich, wenn dieselben Wörter (auch umgestellt: „Paprika rot“ = „Rote Paprika“) oder zusammengeschrieben */
+    const mk=shopMKey(name),ws=mk.split(' '),fs='s:'+ws.slice().sort().join(''),fu='u:'+ws.join('');let e=idx.get(fs)||idx.get(fu);
+    if(!e){e={names:new Set(),mks:new Set(),units:{},raw:[],from:new Set()};ents.push(e);}idx.set(fs,e);idx.set(fu,e);
+    e.names.add(name);e.mks.add(mk);e.from.add(from);
     if(m){let n=parseFloat(m[1].replace(',','.'))*f,u=(m[2]||'Stück').replace(/^Stk\.?$/i,'Stück');if(/^kg$/i.test(u)){n*=1000;u='g';}if(/^l$/i.test(u)){n*=1000;u='ml';}if(/^Dosen$/i.test(u))u='Dose';e.units[u]=(e.units[u]||0)+n;}
     else if(a)e.raw.push(a);
   };
@@ -4376,41 +4471,61 @@ function shopItems(mon,dayList){   /* 2.6: dayList = feste Tage (Export), sonst 
   if(days.length)(dayList?shopGroupsDays(dayList):shopGroupsWeek(mon)).forEach(g=>{if(g.why)return;const f=cookAmt(g)/(g.r.portions||1);
     g.r.items.forEach(x=>put(x.name,x.amount,f,g.r.name));});
   const fmt=(n,u)=>u==='g'&&n>=1000?fmtN(Math.round(n/100)/10)+' kg':u==='ml'&&n>=1000?fmtN(Math.round(n/100)/10)+' l':(u==='g'||u==='ml'?Math.round(n/5)*5||Math.round(n):/^(Stück|Dose|Dosen|Bund)$/i.test(u)?Math.ceil(n-0.05):Math.round(n*10)/10).toString().replace('.',',')+' '+u;
-  return [...agg.entries()].map(([key,e])=>({key,name:e.name,amount:Object.entries(e.units).map(([u,n])=>fmt(n,u)).concat(e.raw).join(' + '),from:[...e.from]})).sort((a,b)=>a.name.localeCompare(b.name,'de'));
+  const nm=shopNames(),cmp=(a,b)=>a<b?-1:a>b?1:0;
+  return ents.map(e=>{
+    const mks=[...e.mks].sort((a,b)=>(a.split(' ').length-b.split(' ').length)||cmp(a,b)),key=mks[0];
+    /* angezeigt wird der kürzeste aufgeräumte Name (gleich bei jedem Öffnen) */
+    const ns=[...e.names].map(n=>[n,shopNice(n)]).sort((a,b)=>(a[1].length-b[1].length)||(a[0].length-b[0].length)||cmp(a[0],b[0]));
+    const ov=nm[key]?String(nm[key]):'';
+    return {key,name:ov||ns[0][1],nice:ns[0][1],name0:ns[0][0],ren:!!ov,names:ns.map(x=>x[0]),mks,amount:Object.entries(e.units).map(([u,n])=>fmt(n,u)).concat(e.raw).join(' + '),from:[...e.from]};
+  }).sort((a,b)=>a.name.localeCompare(b.name,'de'));
 }
 /* 2.0: feste Einkaufsliste. Eigene Sachen (Tempos …) in settings.shopOwn (auf allen Geräten gleich),
    „Liste leeren“ blendet die Zutaten aus dem Plan aus (et-shopclr-<Woche>: Schlüssel → Menge). Kommt Neues dazu
-   oder ändert sich die Menge, steht es wieder auf der Liste. */
+   oder ändert sich die Menge, steht es wieder auf der Liste.
+   3.6: Menge von Hand geändert: et-shopamt-<Woche> {Schlüssel: {a: neue Menge, b: Menge laut Plan}}; ändert sich der Plan, gilt wieder der Plan. */
 const shopOwn=()=>{const o=(S.data.settings||{}).shopOwn;return Array.isArray(o)?o:[];};
 function shopOwnSave(l){const s=JSON.parse(JSON.stringify(S.data.settings||{}));s.shopOwn=l;commit('saveSettings',[s],true);}
 const shopClrKey=mon=>'et-shopclr-'+mon;
+const shopAmtKey=mon=>'et-shopamt-'+mon;
 function shopVisible(mon){
-  const clr=store.get(shopClrKey(mon))||{},plan=shopSplit(shopItems(mon)).buy.filter(x=>clr[x.key]!==x.amount);
-  return shopOwn().map(o=>({key:'o:'+norm(o.n),name:o.n,amount:o.a||'',from:['eigene Sache'],own:true})).concat(plan);
+  const clr=store.get(shopClrKey(mon))||{},am=store.get(shopAmtKey(mon))||{};
+  const plan=shopSplit(shopItems(mon)).buy.filter(x=>clr[x.key]!==x.amount).map(x=>{const o=am[x.key];if(o&&o.b===x.amount&&typeof o.a==='string'){x.amt0=x.amount;x.amount=o.a;}return x;});
+  return shopOwn().map(o=>({key:'o:'+norm(o.n),name:o.n,name0:o.n,amount:o.a||'',from:['eigene Sache'],own:true})).concat(plan);
 }
 const shopKey=mon=>'et-shop-'+mon;
-/* 1.14: Basics, die du immer daheim hast (Salz, Öl …): stehen nicht auf der Liste. Einstellung settings.pantry */
+/* 1.14: Basics, die du immer daheim hast (Salz, Öl …): stehen nicht auf der Liste. Einstellung settings.pantry
+   3.6: verglichen wird ohne Klammer und ohne „in …/mit …“ (Thunfisch in Öl, Knoblauch in Rapsöl sind keine Basics) */
 const PANTRY_DEF=['Salz','Pfeffer','Wasser','Öl'];
 const pantry=()=>{const p=(S.data.settings||{}).pantry;return Array.isArray(p)?p:PANTRY_DEF;};
-function pantryHit(name,list){const n=norm(name),ws=n.split(/[^a-z0-9]+/).filter(Boolean);return (list||pantry()).find(p=>{const q=norm(p).trim();if(!q)return false;
-  return n===q||(q.includes(' ')?n.includes(q):ws.includes(q)||ws.some(w=>w.length>=q.length+3&&w.endsWith(q)));})||null;}
-function shopSplit(list){const buy=[],home=[];list.forEach(x=>(pantryHit(x.name)?home:buy).push(x));return {buy,home};}
+function pantryHit(name,list){
+  const full=norm(String(name||'').replace(/\([^()]*\)/g,' ')).replace(/\s+/g,' ').trim(),main=full.replace(/\s(in|im|mit)\s.*$/,'').trim(),ws=main.split(/[^a-z0-9]+/).filter(Boolean);
+  return (list||pantry()).find(p=>{const q=norm(String(p||'').replace(/\([^()]*\)/g,' ')).replace(/\s+/g,' ').trim();if(!q)return false;
+    return full===q||main===q||(q.includes(' ')?main.includes(q):ws.includes(q)||ws.some(w=>w.length>=q.length+3&&w.endsWith(q)));})||null;}
+function shopSplit(list){const buy=[],home=[];list.forEach(x=>(pantryHit(x.name0||x.name)||(x.name0&&x.name!==x.name0&&pantryHit(x.name))?home:buy).push(x));return {buy,home};}
 function pantrySave(l){const s=JSON.parse(JSON.stringify(S.data.settings||{}));s.pantry=l;commit('saveSettings',[s],true);}
+/* 3.6: KI-Sortieren (p_360.js) – Knopf nur mit Gemini und ab Script 2.6 */
+const shopAiOk=()=>typeof hasAI==='function'&&hasAI()&&(DEMO||(+S.data.scriptVersion||0)>=59);
 function openShop(keep){
   const sh0=$('#sheet'),y=keep&&sh0?sh0.scrollTop:0;
   const mon=S.pweek,all=shopItems(mon),got=store.get(shopKey(mon))||{},sp=shopSplit(all),list=shopVisible(mon),pl=pantry(),clr=Object.keys(store.get(shopClrKey(mon))||{}).length,nR=shopRecipes(mon).length;
   const open=list.filter(x=>!got[x.key]),done=list.filter(x=>got[x.key]);
-  const row=x=>`<label class="shop ${got[x.key]?'got':''}"><input type="checkbox" data-shop="${esc(x.key)}" ${got[x.key]?'checked':''}><i>${ICON.check}</i><span><b>${esc(x.name)}</b><small>${esc(x.from.join(', '))}</small></span><em class="num">${esc(x.amount)}</em><button class="shhome shmv" data-act="shopMv" data-n="${esc(x.name)}" aria-label="${esc(x.name)}: Kategorie ändern" title="Kategorie ändern">⇄</button>${x.own?`<button class="shhome" data-act="shopOwnDel" data-n="${esc(x.name)}" aria-label="${esc(x.name)} löschen" title="Löschen">×</button>`:`<button class="shhome" data-act="pantryAdd" data-n="${esc(x.name)}" aria-label="Hab ich immer daheim" title="Hab ich immer daheim">🏠</button>`}</label>`;
+  /* 3.6: Stift statt ⇄/🏠/× – öffnet „Bearbeiten“ (Name, Menge, Kategorie, nicht kaufen, daheim) */
+  const row=x=>`<label class="shop ${got[x.key]?'got':''}" data-k="${esc(x.key)}"><input type="checkbox" data-shop="${esc(x.key)}" ${got[x.key]?'checked':''}><i>${ICON.check}</i><span><b>${esc(x.name)}</b><small>${esc(x.from.join(', '))}</small></span><em class="num">${esc(x.amount)}</em><button class="shed" data-act="shopMv" data-k="${esc(x.key)}" data-n="${esc(x.name0||x.name)}" aria-label="${esc(x.name)} bearbeiten" title="Bearbeiten">${EDIT_ICO}</button></label>`;
   const home=`<details class="wphelp shpan" ${S.panOpen?'open':''}><summary>🏠 Hast du immer daheim${sp.home.length?' ('+sp.home.length+')':''}</summary>
     ${sp.home.length?`<p class="small muted">Nicht auf der Liste: ${sp.home.map(x=>esc(x.name)).join(', ')}</p>`:''}
     <div class="pchips">${pl.map((p,i)=>`<button class="fchip on" data-act="pantryDel" data-i="${i}">${esc(p)} ×</button>`).join('')}</div>
     <div class="shpadd"><input class="in-t" id="pantryQ" placeholder="z. B. Essig, Zucker, Mehl" autocomplete="off"><button class="btn sm" data-act="pantryNew">Dazu</button></div></details>`;
-  /* 2.1: weniger Text, Portionen gut sichtbar, „Leeren“ und „Liste zurückholen“ als Knöpfe */
+  const pct=list.length?Math.round(done.length/list.length*100):0;
+  /* 2.1: weniger Text, Portionen gut sichtbar, „Leeren“ und „Liste zurückholen“ als Knöpfe
+     3.6: Fortschritt, Abgehaktes rutscht nach unten („Erledigt“), Reihenfolge im Laden und ✨ Mit KI sortieren direkt hier */
   openSheet(`<h2>Einkaufsliste</h2><p class="sub">KW ${isoWeek(mon)} · ${nR?nR+(nR===1?' Rezept':' Rezepte'):'keine Rezepte geplant'}</p>
     ${nR?`<button class="shport" data-act="shopOver"><span>🍽️</span><b>Portionen je Rezept ändern</b><i>›</i></button>`:''}
     <div class="shpadd shown"><input class="in-t" id="shopOwnQ" placeholder="Eigenes dazu, z. B. Tempos" autocomplete="off" enterkeyhint="done"><button class="btn sm" data-act="shopOwnAdd">Dazu</button></div>
-    ${list.length?`${shopGroups(open).map(([c,xs])=>`<div class="res-h">${esc(c)}</div><div class="shopl">${xs.map(row).join('')}</div>`).join('')}${done.length?`<div class="res-h">Schon da (${done.length})</div><div class="shopl">${done.map(row).join('')}</div>`:''}
-    <div class="pacts" style="margin-top:16px"><button class="btn" data-act="shopShare">Als Liste teilen</button><button class="btn ghost" data-act="shopImg">Als Bild teilen</button></div>`
+    ${list.length?`<div class="shprog${done.length===list.length?' all':''}"><div><i style="width:${pct}%"></i></div><small class="num">${done.length===list.length?'Alles erledigt 🎉':done.length+' von '+list.length+' erledigt'}</small></div>
+    ${shopGroups(open).map(([c,xs])=>`<div class="res-h">${esc(c)}</div><div class="shopl">${xs.map(row).join('')}</div>`).join('')}${done.length?`<div class="res-h shdone-h">Erledigt (${done.length})</div><div class="shopl shopdone">${done.map(row).join('')}</div>`:''}
+    <div class="shtools"><button class="plink" data-act="shopSort">⇅ Reihenfolge im Laden</button>${shopAiOk()&&open.length>1?'<button class="pbtn shai" data-act="shopAi">✨ Mit KI sortieren</button>':''}</div>
+    <div class="pacts" style="margin-top:12px"><button class="btn" data-act="shopShare">Als Liste teilen</button><button class="btn ghost" data-act="shopImg">Als Bild teilen</button></div>`
     :`<div class="empty">${clr?'Liste ist leer.':all.length?'Alles da – nur Basics.':'Noch nichts drauf.'}</div>`}
     <div class="shacts">${list.length?'<button class="pbtn" data-act="shopClear">🗑 Leeren</button>':''}${clr||done.length?`<button class="pbtn pri" data-act="shopRestore">↺ Liste zurückholen</button>`:''}${list.length?'<button class="pbtn" data-act="shopCopy">Kopieren</button>':''}</div>
     ${home}`);
@@ -6028,9 +6143,11 @@ function lblFixHtml(){
 }
 function lblFixSave(){
   const {e,food}=S.lblFix,g=parseFloat(val('lfG').replace(',','.'));if(!(g>0)){toast('Bitte die Menge in Gramm angeben.',true);return;}
+  const rid=LIVE&&typeof e.row==='string'?resolveId(e.row):e.row;   /* 3.7: vorläufige ID nie direkt ans Script */
+  if(rid===null){toast('Der Eintrag wird gerade noch gespeichert. Bitte gleich nochmal „Übernehmen“ tippen.',true);return;}
   const row=foodRow(food,g,e.meal,e.date,e.time,'');row[4]=String(r1(g)).replace('.',',')+' g (Packung)';
   if($('#lfDb')&&$('#lfDb').checked)commit('addFood',[foodSheetRow(food)]);
-  call('replaceEntry',{row:e.row,date:e.date,name:e.name},row).then(()=>{closeSheet();S.lblFix=null;(LIVE?resync():Promise.resolve()).then(()=>{if(!LIVE){const i=S.data.diary.findIndex(r=>r[0]===e.row);if(i>=0){S.data.diary[i]=[e.row].concat(row);index();}}S.unsure=null;render();toast('Übernommen: '+food[0]);});})
+  call('replaceEntry',{row:rid,date:e.date,name:e.name},row).then(()=>{closeSheet();S.lblFix=null;(LIVE?resync():Promise.resolve()).then(()=>{if(!LIVE){const i=S.data.diary.findIndex(r=>r[0]===e.row);if(i>=0){S.data.diary[i]=[e.row].concat(row);index();}}S.unsure=null;render();toast('Übernommen: '+food[0]);});})
     .catch(err=>toast(err.message||String(err),true));
 }
 document.addEventListener('click',ev=>{
@@ -10266,7 +10383,7 @@ function shopCatAdd(v){
 function shopCatSub(){const n=shopCatsOwn().length,m=Object.keys(shopCatMap()).length;return (n?n+' eigene':'keine eigenen')+(m?' · '+m+' gemerkt':'');}
 function shopCatSetHtml(){
   const own=shopCatsOwn(),map=shopCatMap(),ks=Object.keys(map).sort();
-  return `<p class="sub" style="margin-top:0">Eigene Kategorien für die Einkaufsliste, z. B. Haushalt oder Drogerie, und die Reihenfolge im Laden. Zutaten verschiebst du in der Liste mit ⇄.</p>
+  return `<p class="sub" style="margin-top:0">Eigene Kategorien für die Einkaufsliste, z. B. Haushalt oder Drogerie, und die Reihenfolge im Laden. Zutaten verschiebst du in der Einkaufsliste mit dem Stift neben der Zutat.</p>
     <div class="pchips">${own.map((c,i)=>`<button class="fchip on" data-act="shopCatDel" data-i="${i}" aria-label="${esc(c)} löschen">${esc(c)} ×</button>`).join('')||'<span class="small muted">Noch keine eigenen.</span>'}</div>
     <div class="shpadd shown" style="margin-top:10px"><input class="in-t" id="shopCatSetQ" placeholder="Neue Kategorie" autocomplete="off"><button class="btn sm" data-act="shopCatSetNew">Anlegen</button></div>
     ${ks.length?`<details class="wphelp" style="margin-top:10px"><summary>Gemerkt (${ks.length})</summary><div class="shmap">${ks.map(k2=>`<div><span>${esc(k2)} → <b>${esc(map[k2])}</b></span><button class="pfx" data-act="shopMapDel" data-k="${esc(k2)}" aria-label="${esc(k2)} vergessen">×</button></div>`).join('')}</div></details>`:''}${typeof catSortHtml==='function'?catSortHtml():''}`;
@@ -10563,7 +10680,7 @@ function plAuto(){
 }
 
 /* --- Heute: Geplantes direkt in seiner Mahlzeit (nach Uhrzeit einsortiert) --- */
-const plFor=d=>planOf(d).filter(x=>!x.done&&(plIsEntry(x)||mods().wochenplan));
+const plFor=d=>{const ent=typeof plEnteredIds==='function'?plEnteredIds(d):null;return planOf(d).filter(x=>!x.done&&(plIsEntry(x)||mods().wochenplan)&&!(ent&&ent.has(x.id)));};   /* 3.7: schon anders Eingetragenes nicht mehr */
 function plRowHtml(it,d){const v=planVals(it),wp=!!S.wplan,drag=fineMouse()?` draggable="true" data-drag-plan="${d}|${esc(it.id)}"`:'';
   /* 2.6: „inkl. Geplantem“ → Werte wie bei einem Eintrag (kcal groß, E/KH/F), aber grau und gestrichelt */
   const sub=wp?`Geplant${plIsEntry(it)&&it.rows.length===1&&it.rows[0][4]?' · '+esc(it.rows[0][4]):''} · ${g1(v.c)} KH · ${g1(v.f)} F`:`Geplant${v.kcal?' · '+k(v.kcal)+' kcal':''}${v.p?' · '+g1(v.p)+' g E':''}`;
@@ -11368,10 +11485,10 @@ function trEnsure(){
 ['setDeviceVideo','savePlans','logTraining','deleteTraining'].forEach(f=>{const o=L[f];if(typeof o!=='function')return;
   L[f]=function(){S.trVer=(S.trVer||0)+1;return o.apply(this,arguments);};});
 
-/* ---------- alte Einkaufslisten-Häkchen aufräumen (et-shop-/et-shopall-/et-shopclr-<Montag>, älter als 8 Wochen) ---------- */
+/* ---------- alte Einkaufslisten-Häkchen aufräumen (et-shop-/et-shopall-/et-shopclr-/et-shopamt-<Montag>, älter als 8 Wochen) ---------- */
 function shopGc(){
   try{const lim=addDays(today(),-56),ks=[];
-    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),m=k&&k.match(/^et-shop(?:all|clr)?-(\d{4}-\d{2}-\d{2})$/);if(m&&m[1]<lim)ks.push(k);}
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),m=k&&k.match(/^et-shop(?:all|clr|amt)?-(\d{4}-\d{2}-\d{2})$/);if(m&&m[1]<lim)ks.push(k);}
     ks.forEach(k=>localStorage.removeItem(k));return ks.length;}catch(e){return 0;}
 }
 setTimeout(shopGc,6000);
@@ -11489,10 +11606,12 @@ function shopRHtml(){
 }
 const openShop340=openShop;
 openShop=function(keep){
+  const sh0=$('#sheet'),y=keep&&sh0?sh0.scrollTop:0;
   openShop340(keep);
   const sub=$('#sheet .sub');if(!sub)return;
   sub.textContent=sub.textContent.replace(/^KW \d+/,shopRLbl(S.pweek));
   sub.insertAdjacentHTML('afterend',shopRHtml());
+  if(y){const sh=$('#sheet');if(sh)sh.scrollTop=y;}   /* 3.6: erst nach dem Einfügen, sonst springt die Liste um die Zeitraum-Leiste */
 };
 document.addEventListener('click',ev=>{const el=ev.target.closest&&ev.target.closest('[data-act="shopR"]');if(!el)return;ev.stopPropagation();
   const m=el.dataset.m,r=shopR();
@@ -11540,6 +11659,303 @@ document.addEventListener('click',ev=>{const el=ev.target.closest&&ev.target.clo
   const kp=$('#enKeep');if(kp)kp.checked=false;   /* nicht das Lebensmittel des Eintrags mit fremden Werten überschreiben */
   vibe(6);toast('Werte von „'+fd[0]+'“ für '+fmtN(g)+' g eingetragen. Jetzt speichern.');
 },true);
+/* ================= 3.6: Einkaufsliste – bearbeiten, verschieben, abhaken sortiert neu, ✨ Mit KI sortieren =================
+   Stift an jeder Zeile → „Bearbeiten“: Name (dauerhaft, settings.shopNames), Menge (nur diese Liste, et-shopamt-<Woche>),
+   Kategorie antippen = verschieben (settings.shopCatMap, für alle Namen der Zeile), „Diesmal nicht kaufen“ (et-shopclr),
+   „Hab ich immer daheim“ (pantry), „Wie im Plan“, eigene Sachen löschen.
+   Abhaken: kurz warten (mehrere schnell hintereinander gehen), dann rutscht Erledigtes nach unten (und zurück),
+   die Zeile unter dem Finger bleibt stehen.
+   ✨ Mit KI sortieren (Gemini über Script 2.6 aiShopSort): Kategorien, kurze Namen, Doppeltes zusammenfassen
+   (settings.shopSame). Die KI schreibt nichts ins Sheet, nur die Einstellungen ändern sich, mit Rückgängig. */
+function shopSetSave(fn){const s=JSON.parse(JSON.stringify(S.data.settings||{}));fn(s);commit('saveSettings',[s],true);}
+const shopListOpen=()=>!!(S.sheetOpen&&$('#shopOwnQ'));
+function shopEdX(){const e=S.shopEd;return e?shopVisible(S.pweek).find(x=>x.key===e.key)||null:null;}
+/* Namen einer Zeile, unter denen die Kategorie gemerkt wird */
+const shopEdNames=x=>x.own?[x.name]:(x.names&&x.names.length?x.names:[x.name0||x.name]);
+
+/* ---------- Bearbeiten ---------- */
+function shopEdHtml(x){
+  const al=shopSameMap(),src=x.own?[]:Object.keys(al).filter(k=>al[k]===x.key&&k!==x.key),edited=!x.own&&(shopNames()[x.key]!==undefined||x.amt0!==undefined);
+  const orig=x.own?[]:(x.names||[]),cur=shopCatX(x);
+  const hint=(x.own?'':'Der Name gilt auch für die nächsten Wochen, die Menge nur für diese Liste.')+(x.amt0!==undefined?' Laut Plan: '+esc(x.amt0)+'.':'')
+    +(orig.length>1||(orig.length===1&&orig[0]!==x.name)?'<br>'+(orig.length>1?'Zusammengefasst aus':'Im Rezept')+': '+orig.map(esc).join(' · '):'');
+  return `<button class="back" data-act="shopMvBack">${ICON.back}Einkaufsliste</button><h2>${esc(x.name)}</h2>
+    <p class="sub">${x.own?'Eigene Sache':'Für: '+esc(x.from.join(', '))}</p>
+    <div class="shedf"><label><span>Name auf der Liste</span><input class="in-t" id="shedN" value="${esc(x.name)}" maxlength="80" autocomplete="off" enterkeyhint="done"></label>
+      <label class="shedam"><span>Menge</span><input class="in-t" id="shedA" value="${esc(x.amount)}" maxlength="40" autocomplete="off" enterkeyhint="done"></label></div>
+    <p class="small muted shedhint">${hint}</p>
+    <button class="btn" data-act="shopEdSave">Speichern</button>
+    <h3 class="shedh">In andere Kategorie verschieben</h3>
+    <div class="shcats">${catOrder().map(c=>`<button class="fchip ${c===cur?'on':''}" data-act="shopMvTo" data-c="${esc(c)}"><span>${esc(c)}</span></button>`).join('')}</div>
+    <div class="shpadd shown" style="margin-top:12px"><input class="in-t" id="shopCatQ" placeholder="Neue Kategorie, z. B. Haushalt" autocomplete="off" enterkeyhint="done"><button class="btn sm" data-act="shopCatNew">Anlegen</button></div>
+    <p class="hint" style="text-align:left;margin-top:6px">Die App merkt sich die Kategorie für das nächste Mal.</p>
+    <div class="shedacts">${x.own?'<button class="pbtn bad" data-act="shopEdDel">× Löschen</button>':'<button class="pbtn" data-act="shopEdOff">✕ Diesmal nicht kaufen</button><button class="pbtn" data-act="shopEdHome">🏠 Hab ich immer daheim</button>'}${edited?'<button class="pbtn" data-act="shopEdReset">↺ Wie im Plan</button>':''}${src.length?'<button class="pbtn" data-act="shopEdSplit">Wieder einzeln aufführen</button>':''}</div>`;
+}
+function shopEdOpen(key){
+  const sh=$('#sheet');if(shopListOpen())S.shopY=sh.scrollTop;
+  S.shopEd={key};const x=shopEdX();if(!x){S.shopEd=null;return;}
+  openSheet(shopEdHtml(x));
+}
+/* Name/Menge aus den Feldern übernehmen. Rückgabe {key, changed} oder null (Fehler, Fenster bleibt offen) */
+function shopEdApply(x){
+  const iN=$('#shedN'),iA=$('#shedA');if(!iN||!iA)return {key:x.key,changed:false};
+  const n=String(iN.value||'').trim().replace(/\s+/g,' ').slice(0,80),a=String(iA.value||'').trim().replace(/\s+/g,' ').slice(0,40),mon=S.pweek;
+  if(!n){toast('Bitte einen Namen eingeben.',true);iN.focus();return null;}
+  if(n===x.name&&a===x.amount)return {key:x.key,changed:false};
+  if(x.own){
+    const l=shopOwn().map(o=>Object.assign({},o)),i=l.findIndex(o=>'o:'+norm(o.n)===x.key),nk='o:'+norm(n);
+    if(i<0)return null;
+    if(nk!==x.key&&l.some((o,j)=>j!==i&&'o:'+norm(o.n)===nk)){toast('„'+n+'“ steht schon auf der Liste.',true);return null;}
+    l[i]=Object.assign(l[i],{n,a});shopOwnSave(l);
+    if(nk!==x.key){   /* Haken und gemerkte Kategorie wandern mit */
+      const g=store.get(shopKey(mon))||{};if(g[x.key]){delete g[x.key];g[nk]=1;store.set(shopKey(mon),g);}
+      const k0=shopIKey(x.name),k1=shopIKey(n),m=shopCatMap();if(k0!==k1&&m[k0]&&!m[k1])shopCatSave(s=>{s.shopCatMap[k1]=m[k0];});}
+    return {key:nk,changed:true};
+  }
+  if(n!==x.name)shopSetSave(s=>{const o=Object.assign({},s.shopNames||{});if(n===x.nice)delete o[x.key];else o[x.key]=n;s.shopNames=o;});
+  if(a!==x.amount){const am=store.get(shopAmtKey(mon))||{},b=x.amt0!==undefined?x.amt0:x.amount;if(a===b)delete am[x.key];else am[x.key]={a,b};
+    if(Object.keys(am).length)store.set(shopAmtKey(mon),am);else store.del(shopAmtKey(mon));}
+  return {key:x.key,changed:true};
+}
+function shopEdSave(){const x=shopEdX();if(!x){shopMvBack();return;}const r=shopEdApply(x);if(!r)return;shopMvBack();if(r.changed){vibe(6);shopFlash([r.key]);toast('Gespeichert.');}}
+/* zurück zur Liste, an dieselbe Stelle */
+const shopMvBack210=shopMvBack;
+shopMvBack=function(){
+  if(!S.shopEd&&S.shopY===undefined&&S.shopMv)return shopMvBack210();
+  const y=S.shopY||0;S.shopEd=null;S.shopMv=null;S.shopY=undefined;openShop();const sh=$('#sheet');if(sh&&y)sh.scrollTop=y;
+};
+/* Kategorie antippen: Name/Menge gleich mitspeichern, für alle Namen der Zeile merken, zurück zur Liste */
+const shopMvTo210=shopMvTo;
+shopMvTo=function(c){
+  if(!S.shopEd)return shopMvTo210(c);
+  let x=shopEdX();if(!x){shopMvBack();return;}
+  const r=shopEdApply(x);if(!r)return;
+  if(r.key!==x.key){S.shopEd.key=r.key;x=shopEdX()||x;}
+  const auto=shopCatAuto(x.ren?x.name:(x.name0||x.name));
+  if(c!==shopCatX(x))shopCatSave(s=>{shopEdNames(x).forEach(n=>{const k=shopIKey(n);if(c===auto)delete s.shopCatMap[k];else s.shopCatMap[k]=c;});});
+  vibe(8);shopMvBack();shopFlash([x.key]);toast('„'+x.name+'“ steht jetzt unter „'+c+'“.');
+};
+document.addEventListener('click',ev=>{const el=ev.target.closest&&ev.target.closest('[data-act="shopMv"]');if(!el||!el.dataset.k)return;
+  ev.preventDefault();ev.stopPropagation();shopEdOpen(el.dataset.k);},true);
+document.addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const id=ev.target&&ev.target.id;if(id==='shedN'||id==='shedA'){ev.preventDefault();shopEdSave();}});
+function shopUndoRedraw(){if(shopListOpen())shopRedraw();}
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest&&ev.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
+  if(a==='shopEdSave'){shopEdSave();return;}
+  if(a==='shopSort'){shopSortOpen();return;}
+  if(a==='shopAi'){shopAiGo();return;}
+  if(!/^shopEd/.test(a))return;
+  const x=shopEdX();if(!x){shopMvBack();return;}const mon=S.pweek;
+  if(a==='shopEdOff'){const c0=store.get(shopClrKey(mon)),clr=Object.assign({},c0||{});clr[x.key]=x.amt0!==undefined?x.amt0:x.amount;store.set(shopClrKey(mon),clr);
+    shopMvBack();vibe(6);toast('„'+x.name+'“ diesmal nicht kaufen.',false,{label:'Rückgängig',fn:()=>{if(c0)store.set(shopClrKey(mon),c0);else store.del(shopClrKey(mon));shopUndoRedraw();}});return;}
+  if(a==='shopEdHome'){const n=x.name,l=pantry().slice();if(!pantryHit(n,l))l.push(n);pantrySave(l);
+    shopMvBack();toast('„'+n+'“ steht ab jetzt nicht mehr auf der Liste.',false,{label:'Rückgängig',fn:()=>{pantrySave(l.filter(y=>y!==n));shopUndoRedraw();}});return;}
+  if(a==='shopEdDel'){if(!x.own)return;const l0=shopOwn().slice();shopOwnSave(l0.filter(o=>'o:'+norm(o.n)!==x.key));
+    shopMvBack();toast('Gelöscht: '+x.name,false,{label:'Rückgängig',fn:()=>{shopOwnSave(l0);shopUndoRedraw();}});return;}
+  if(a==='shopEdReset'){if(shopNames()[x.key]!==undefined)shopSetSave(s=>{s.shopNames=Object.assign({},s.shopNames||{});delete s.shopNames[x.key];});
+    const am=store.get(shopAmtKey(mon))||{};if(am[x.key]){delete am[x.key];if(Object.keys(am).length)store.set(shopAmtKey(mon),am);else store.del(shopAmtKey(mon));}
+    shopMvBack();shopFlash([x.key]);toast('Wieder wie im Plan.');return;}
+  if(a==='shopEdSplit'){const al=shopSameMap(),src=Object.keys(al).filter(k=>al[k]===x.key);
+    shopSetSave(s=>{const o=Object.assign({},s.shopSame||{});src.forEach(k=>{delete o[k];});s.shopSame=o;});
+    shopMvBack();toast('Wieder einzeln auf der Liste.');return;}
+});
+
+/* ---------- Liste neu zeichnen, ohne dass sie springt ---------- */
+function shopRedraw(){
+  if(!shopListOpen())return;
+  const sh=$('#sheet'),top=sh.getBoundingClientRect().top,tc=$('#toast').className,rows=sh.querySelectorAll('label.shop[data-k]');
+  let anc=null,off=0;   /* erste sichtbare Zeile, die bleibt, wo sie ist */
+  for(let i=0;i<rows.length;i++){const r=rows[i];if(r.classList.contains('shout'))continue;const b=r.getBoundingClientRect();if(b.bottom>top+40){anc=r.dataset.k;off=b.top;break;}}
+  openShop(true);
+  $('#toast').className=tc;   /* laufende Meldung (z. B. Rückgängig) nicht wegnehmen */
+  if(anc!==null){let r=null;sh.querySelectorAll('label.shop[data-k]').forEach(l=>{if(!r&&l.dataset.k===anc)r=l;});
+    if(r){const d=r.getBoundingClientRect().top-off;if(Math.abs(d)>1){const want=sh.scrollTop+d,max=sh.scrollHeight-sh.clientHeight;
+      if(want>max)sh.insertAdjacentHTML('beforeend','<div class="shspace" style="height:'+Math.ceil(want-max)+'px"></div>');   /* am Ende: Platz schaffen, damit nichts nach unten rutscht */
+      sh.scrollTop=want;}}}
+}
+function shopFlash(keys){const sh=$('#sheet'),ks=new Set(keys||[]);if(!sh||!ks.size)return;
+  sh.querySelectorAll('label.shop[data-k]').forEach(l=>{if(!ks.has(l.dataset.k))return;l.classList.add('shflash');setTimeout(()=>l.classList.remove('shflash'),1800);});}
+
+/* ---------- Abhaken: Erledigtes rutscht nach unten ---------- */
+let shopRT=0;
+document.addEventListener('change',ev=>{const t=ev.target;if(!t||!t.dataset||t.dataset.shop===undefined)return;clearTimeout(shopRT);shopRT=setTimeout(shopResort,900);});
+function shopResort(){
+  shopRT=0;if(!shopListOpen())return;
+  const ae=document.activeElement;if(ae&&ae.tagName==='INPUT'&&ae.type!=='checkbox'){shopRT=setTimeout(shopResort,1200);return;}   /* tippt gerade */
+  const sh=$('#sheet'),mv=[...sh.querySelectorAll('label.shop[data-k]')].filter(l=>{const c=l.querySelector('input[data-shop]');return c&&c.checked!==!!l.closest('.shopdone');});
+  if(!mv.length)return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){shopRedraw();return;}
+  const fold=el=>{el.style.height=el.offsetHeight+'px';el.style.transition='height .22s ease,opacity .16s ease,padding .22s ease,margin .22s ease,border-width .22s ease';};
+  const hs=[];sh.querySelectorAll('.shopl').forEach(g=>{const ls=g.querySelectorAll('label.shop');const h=g.previousElementSibling;
+    if(ls.length&&[...ls].every(l=>mv.indexOf(l)>=0)&&h&&h.classList.contains('res-h'))hs.push(h);});   /* Kategorie wird leer: Überschrift mit einklappen */
+  const all=mv.concat(hs),tot=all.reduce((a,el)=>{const cs=getComputedStyle(el);return a+el.offsetHeight+(parseFloat(cs.marginTop)||0)+(parseFloat(cs.marginBottom)||0);},24);
+  sh.insertAdjacentHTML('beforeend','<div class="shspace" style="height:'+tot+'px"></div>');   /* ganz unten gescrollt: sonst zieht der Browser beim Einklappen alles nach unten */
+  all.forEach(fold);void sh.offsetHeight;all.forEach(el=>el.classList.add('shout'));
+  setTimeout(shopRedraw,240);
+}
+
+/* ---------- Reihenfolge im Laden (direkt aus der Liste) ---------- */
+const shopSortInner=()=>catSortHtml().replace(/^\s*<h3[^>]*>[^<]*<\/h3>/,'');
+function shopSortOpen(){const sh=$('#sheet');if(shopListOpen())S.shopY=sh.scrollTop;S.shopEd=null;
+  openSheet(`<button class="back" data-act="shopMvBack">${ICON.back}Einkaufsliste</button><h2>Reihenfolge im Laden</h2><div id="shsort">${shopSortInner()}</div>`);}
+const shopCatSetRedraw210=shopCatSetRedraw;
+shopCatSetRedraw=function(){shopCatSetRedraw210();const b=$('#shsort');if(b)b.innerHTML=shopSortInner();};
+
+/* ---------- ✨ Mit KI sortieren ---------- */
+function shopAiGo(){
+  if(S.shopAiBusy)return;
+  if(!shopAiOk()){toast('Dafür braucht es Gemini als KI und Script 2.6.',true);return;}
+  const got=store.get(shopKey(S.pweek))||{},list=shopVisible(S.pweek).filter(x=>!got[x.key]).slice(0,150);
+  if(list.length<2){toast('Zu wenig auf der Liste.');return;}
+  const btn=$('#sheet [data-act="shopAi"]');if(btn){btn.disabled=true;btn.innerHTML='<span class="sp"></span> KI sortiert …';}
+  S.shopAiBusy=true;
+  callT(60000,'aiShopSort',{items:list.map((x,i)=>({i,name:x.name,amount:x.amount,cat:shopCatX(x)})),cats:catOrder()}).then(r=>{
+    /* eigene Meldungen: die allgemeinen („ausgelastet“) würden die Liste durch „Gemini ist ausgelastet – Claude kann es machen“ ersetzen */
+    if(r&&r.limit){toast('Die KI hat für heute ihr Limit erreicht. Wieder '+geminiReset()+'.',true);return;}
+    shopAiApply(list,(r&&r.items)||[]);
+  }).catch(e=>{toast(isGemBusy(e)?'Die KI ist gerade nicht erreichbar. Bitte in ein paar Minuten nochmal.':((e&&e.message)||String(e)),true);}).then(()=>{S.shopAiBusy=false;const b2=$('#sheet [data-act="shopAi"]');if(b2){b2.disabled=false;b2.textContent='✨ Mit KI sortieren';}});
+}
+/* Ergebnis der KI übernehmen: res = [{i, c, n, dup}] zu list (gesendete Zeilen) */
+function shopAiApply(list,res){
+  const st=S.data.settings||{},keep={shopCatMap:st.shopCatMap,shopNames:st.shopNames,shopSame:st.shopSame};
+  const s=JSON.parse(JSON.stringify(st));s.shopCatMap=Object.assign({},s.shopCatMap||{});s.shopNames=Object.assign({},s.shopNames||{});s.shopSame=Object.assign({},s.shopSame||{});
+  const co=catOrder(),by={},touched=new Set(),par=list.map((x,i)=>i);let nMv=0,nRn=0,nDup=0;
+  (res||[]).forEach(r=>{const i=Math.round(+r.i);if(i>=0&&i<list.length&&!by[i])by[i]=r;});
+  const cOk=c=>c&&co.indexOf(c)>=0?c:'';
+  const find=i=>{let n=0;while(par[i]!==i&&n++<200)i=par[i];return i;};
+  /* 1. Doppeltes: nur Zutaten aus dem Plan (eigene Sachen bleiben, wie sie sind) */
+  list.forEach((x,i)=>{const r=by[i],d=r?Math.round(+r.dup):-1;if(!(d>=0&&d<list.length&&d!==i)||x.own||list[d].own)return;const a=find(i),b=find(d);if(a!==b)par[a]=b;});
+  const setCat=(x,c)=>{const auto=shopCatAuto(x.ren?x.name:(x.name0||x.name));shopEdNames(x).forEach(n=>{const k=shopIKey(n);if(c===auto)delete s.shopCatMap[k];else s.shopCatMap[k]=c;});};
+  list.forEach((x,i)=>{const ro=find(i);if(ro===i)return;const y=list[ro];
+    (x.mks||[x.key]).forEach(mk=>{if(mk!==y.key)s.shopSame[mk]=y.key;});
+    Object.keys(s.shopSame).forEach(k=>{if(s.shopSame[k]===x.key)s.shopSame[k]=y.key;});
+    const c=cOk(by[ro]&&by[ro].c)||shopCatX(y);   /* zusammengefasst: alle Namen unter die Kategorie der Ziel-Zeile */
+    shopEdNames(x).concat(shopEdNames(y)).forEach(n=>{s.shopCatMap[shopIKey(n)]=c;});
+    nDup++;touched.add(y.key);});
+  /* 2. Kategorien und kurze Namen (selbst umbenannte Zeilen behalten ihren Namen) */
+  list.forEach((x,i)=>{if(find(i)!==i)return;const r=by[i];if(!r)return;
+    const c=cOk(r.c);if(c&&c!==shopCatX(x)){setCat(x,c);nMv++;touched.add(x.key);}
+    const n=String(r.n||'').replace(/\s+/g,' ').trim().slice(0,60);
+    if(n&&!x.own&&!x.ren&&n!==x.name&&n!==x.nice){s.shopNames[x.key]=n;nRn++;touched.add(x.key);}});
+  if(!nMv&&!nRn&&!nDup){toast('✨ Passt schon – die KI hat nichts geändert.');return;}
+  commit('saveSettings',[s],true);
+  shopRedraw();shopFlash([...touched]);vibe(8);
+  const parts=[];if(nMv)parts.push(nMv+' verschoben');if(nRn)parts.push(nRn+(nRn===1?' Name':' Namen')+' gekürzt');if(nDup)parts.push(nDup+'× Doppeltes zusammengefasst');
+  toast('✨ Sortiert: '+parts.join(' · '),false,{label:'Rückgängig',fn:()=>{
+    const s2=JSON.parse(JSON.stringify(S.data.settings||{}));
+    ['shopCatMap','shopNames','shopSame'].forEach(k=>{if(keep[k]===undefined)delete s2[k];else s2[k]=JSON.parse(JSON.stringify(keep[k]));});
+    commit('saveSettings',[s2],true);shopUndoRedraw();}});
+}
+/* ================= 3.7: Fehlerkorrekturen aus der Durchsicht der ganzen App =================
+   1. Tageswechsel: Holt das Handy die App morgens aus dem Hintergrund (ohne Neuladen), stand „Heute“ noch auf
+      gestern – neue Einträge landeten dann auf gestern. Jetzt rückt alles, was auf dem alten „heute“ stand,
+      auf den neuen Tag (Tag, Woche, Planer-Woche, Monat). Wer bewusst einen anderen Tag ansieht, bleibt dort.
+   2. Geplantes, das schon anders eingetragen wurde (Suche, Claude, Gemini …): steht am selben Tag ein Eintrag mit
+      demselben Namen (Rezept: Rezeptname) im Tagebuch, zählt es als gegessen: keine Zeile „Eintragen“ mehr auf
+      Heute, nicht doppelt in „inkl. Geplantem“, und am nächsten Tag keine Frage „gegessen?“ (ein Ja hätte es
+      doppelt eingetragen). Erst gleiche Mahlzeit, dann andere; heute/künftig nur bei Gerichten (Rezept, Vorlage),
+      damit der Skyr vom Morgen nicht den geplanten Skyr am Abend „verbraucht“. Im Plan selbst ändert sich nichts.
+   3. Erster Start: ⚙/Mehr/+ antippen, bevor das Tagebuch geladen ist, stürzte ab (S.data fehlte) → kurzer Hinweis.
+      Scheitert das erste Laden, gab es keinen Ausweg → Karte mit „Nochmal versuchen“ / „Verbindung neu einrichten“ (p4.js).
+   4. Eingang „Schnell hinzufügen“: Ein Auftrag mit Mahlzeit „Getränke“ scheiterte an der alten Auswahlliste der
+      Tabelle und war weg (Tina 07.12.2026) → einmal mit „Snacks / Sonstiges“ nochmal. Script 2.7 korrigiert die Liste.
+   5. Eintrag → „Nochmal“ → „Zurück“ tat nichts (Absturz) → zurück zum Eintrag.
+   6. Datumsfeld geleert („Löschen“ im Datumswähler): Einträge wurden ohne Datum gespeichert (Script prüft bei addEntries/
+      repeatRows kein Datum) → val() nimmt den zuletzt gewählten bzw. ursprünglichen Tag (p3.js), beim Verlassen steht er wieder da.
+   Außerdem: p3.js Suche (Ansicht inzwischen gewechselt → nichts tun; S.add.q fehlt → leer), Bericht/Export mit geleertem
+   Datum (NaN-Diagramme), p_ai.js „Werte übernehmen“ (Etikett) schickt keine vorläufige ID mehr ans Script. */
+
+/* ---------- 1. Tageswechsel ---------- */
+let dayNow370=today();
+function dayRoll(){
+  const t=today();if(t===dayNow370)return false;
+  const old=dayNow370;dayNow370=t;
+  if(S.day===old)S.day=t;
+  if(S.week===monday(old))S.week=monday(t);
+  if(S.pweek===monday(old))S.pweek=monday(t);
+  if(S.month===old.slice(0,7))S.month=t.slice(0,7);
+  return true;
+}
+const render370=render;
+render=function(){dayRoll();return render370.apply(this,arguments);};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.data&&dayRoll()&&!S.sheetOpen)render();});
+
+/* ---------- 2. Geplant und schon eingetragen ---------- */
+const plKey=s=>norm(String(s||'').replace(/\s*\([^()]*\)/g,' ')).replace(/\s+/g,' ').trim();
+/* Plan-IDs eines Tages, die schon im Tagebuch stehen. Jedes Vorkommen im Tagebuch zählt nur für einen Plan-Eintrag
+   (gleiche Mahlzeit zuerst), Rezepte zählen je Mahlzeit + Uhrzeit einmal. */
+function plEnteredIds(d){
+  const out=new Set(),its=planOf(d).filter(x=>x&&!x.done&&x.name);if(!its.length||!S.data||!S.data.diary)return out;
+  const rows=S.data.diary.filter(r=>r&&r[1]===d);if(!rows.length)return out;
+  const occ=[],seen={},past=d<today();
+  rows.forEach(r=>{const rec=String(r[10]||'').trim(),k=plKey(rec||r[4]);if(!k)return;
+    if(rec){const g=k+'|'+r[3]+'|'+r[2];if(seen[g])return;seen[g]=1;}
+    occ.push({k,m:r[3],used:false});});
+  const single=[];
+  its.forEach(it=>{
+    if(plIsEntry(it)){const r0=it.rows[0]||[],rec=r0[9]&&it.rows.every(x=>x[9]===r0[9])?String(r0[9]):'';
+      if(!rec&&it.rows.length>1){   /* mehrere Sachen: alle müssen in dieser Mahlzeit eingetragen sein */
+        if(it.rows.every(x=>rows.some(r=>r[3]===it.meal&&plKey(r[4])===plKey(x[3]))))out.add(it.id);return;}
+      single.push({it,k:plKey(rec||r0[3]||it.name),cross:past||!!rec});return;}
+    single.push({it,k:plKey(it.name),cross:past||it.type==='recipe'||it.type==='tpl'});});
+  const take=(x,same)=>{if(out.has(x.it.id)||!x.k)return;const o=occ.find(o=>!o.used&&o.k===x.k&&(!same||o.m===x.it.meal));if(o){o.used=true;out.add(x.it.id);}};
+  /* erst gleiche Mahlzeit, dann andere – heute/künftig nur bei Gerichten (Skyr am Morgen ist nicht der geplante Skyr am Abend) */
+  single.forEach(x=>take(x,true));single.forEach(x=>{if(x.cross)take(x,false);});
+  return out;
+}
+/* Nachfrage „Geplant – gegessen?“ ohne schon Eingetragenes (ersetzt die Fassung aus p_330) */
+function plAskList(){
+  if(!S.data||!planAskOn()||typeof canPlanTake!=='function'||!canPlanTake())return [];
+  const t=today(),no=(S.data.settings||{}).planNo||{},out=[];
+  for(let i=3;i>=1;i--){const d=addDays(t,-i),ent=plEnteredIds(d);
+    planOf(d).forEach(it=>{if(!it||it.done||!it.name||no[d+'|'+it.id]||ent.has(it.id))return;if(!plIsEntry(it)&&!mods().wochenplan)return;out.push({d,it});});}
+  return out;
+}
+
+/* ---------- 3. Erster Start: Knöpfe oben, bevor das Tagebuch geladen ist ---------- */
+/* Ohne gespeicherten Stand dauert das erste Laden einige Sekunden; das Zahnrad war schon da und stürzte ab (S.data fehlt). */
+document.addEventListener('click',ev=>{
+  if(S.data)return;const el=ev.target.closest&&ev.target.closest('#btnSettings,#btnMore,#fab,#cbtn');if(!el)return;
+  ev.preventDefault();ev.stopPropagation();toast(S.loadErr?'Das Tagebuch ist noch nicht geladen: unten „Nochmal versuchen“.':'Einen Moment – das Tagebuch lädt noch.');
+},true);
+/* Erstes Laden gescheitert (kein gespeicherter Stand): Karte mit „Nochmal versuchen“ und „Verbindung neu einrichten“ (p4.js) */
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest&&ev.target.closest('[data-act=loadAgain]');if(!el)return;ev.stopPropagation();
+  el.disabled=true;el.textContent='Lade …';
+  resync(true).then(()=>{if(!S.data){el.disabled=false;el.textContent='Nochmal versuchen';}});
+},true);
+
+/* ---------- 4. Eingang: „Getränke“ an alter Auswahlliste ---------- */
+/* Im Tab „Schnell hinzufügen“ (Spalte B) erlauben Vorlage und ältere Tabellen nur 4 Mahlzeiten. Ein Auftrag an die KI mit
+   „Getränke“ scheiterte („verstoßen gegen die Datenvalidierungsregeln“) und wurde verworfen – die Eingabe war weg.
+   Jetzt: einmal mit „Snacks / Sonstiges“ nochmal schicken. Script 2.7 erweitert die Liste im Eingang (mealsCheck_). */
+const api370=api;
+api=function(url,key,fn,args){
+  return api370(url,key,fn,args).catch(e=>{
+    if((fn==='addInbox'||fn==='updateInbox')&&/Datenvalidierung|validation/i.test(String(e&&e.message||''))){
+      const a=JSON.parse(JSON.stringify(args||[])),o=a[fn==='addInbox'?0:1];
+      if(o&&o.meal&&o.meal!=='Snacks / Sonstiges'){o.meal='Snacks / Sonstiges';return api370(url,key,fn,a);}
+    }
+    throw e;});
+};
+
+/* ---------- 5. „Nochmal“ → „Zurück“ ---------- */
+/* Eintrag antippen → „Nochmal“ → „Zurück“ tat nichts (Absturz in resultsHtml, S.add.q fehlte). Jetzt zurück zum Eintrag. */
+const openAgain370=openAgain;
+openAgain=function(){const r=openAgain370.apply(this,arguments);if(S.add){S.add.again=true;if(S.add.q==null)S.add.q='';}return r;};
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest&&ev.target.closest('[data-act=addback]');
+  if(!el||!S.add||!S.add.again||S.add.step!=='recent'||!S.sel||!S.sheetOpen)return;
+  ev.preventDefault();ev.stopPropagation();openItem(S.sel);
+},true);
+
+/* ---------- 6. Datumsfeld leer ---------- */
+/* Im Datumswähler (Android/iPhone) gibt es „Löschen“. Ein leeres Feld speicherte Einträge ohne Datum (in der App unsichtbar).
+   val() nimmt dann den zuletzt gewählten bzw. ursprünglichen Tag (p3.js); beim Verlassen steht er auch wieder im Feld. */
+const dateLast370=ev=>{const t=ev.target;if(t&&t.type==='date'&&t.value&&/Date$/.test(t.id||''))t.dataset.last=t.value;};
+document.addEventListener('input',dateLast370,true);
+document.addEventListener('change',dateLast370,true);
+document.addEventListener('focusout',ev=>{const t=ev.target;if(!t||t.type!=='date'||t.value||!/Date$/.test(t.id||''))return;const v=t.dataset.last||t.defaultValue;if(v)t.value=v;},true);
 /* ================= Sheets (Overlays) ================= */
 function openSheet(html,o){
   if(typeof stopScan==='function')stopScan();
@@ -11574,7 +11990,7 @@ window.addEventListener('popstate',onBack);
 })();
 function mealPick(sel,list){return `<div class="mealpick">${(list||MEALS.filter(m=>m!==DRINK_MEAL||sel===DRINK_MEAL||drinkCardOn())).map(m=>`<button type="button" class="${m===sel?'on':''}" style="--mc:${MEAL_COLOR[m]}" data-act="pickmeal" data-meal="${m}"><i></i>${MEAL_SHORT[m]}</button>`).join('')}</div>`;}
 function pickedMeal(){const b=$('#sheet .mealpick button.on');return b?b.dataset.meal:MEALS[3];}
-const val=id=>{const el=document.getElementById(id);return el?el.value.trim():'';};
+const val=id=>{const el=document.getElementById(id);if(!el)return '';const v=String(el.value==null?'':el.value).trim();return v||(el.type==='date'&&/Date$/.test(id)?(el.dataset.last||el.defaultValue||''):'');};   /* 3.7: geleertes Datum (Android „Löschen“) → letzter Wert statt Eintrag ohne Datum */
 const numv=id=>{const v=val(id).replace(',','.');return v===''?'':Number(v);};
 const whenFields=(d,t,p)=>`<div class="row2"><label class="f"><span>Datum</span><input class="in-t" type="date" id="${p}Date" value="${d}" max="${addDays(today(),FUT_MAX)}"></label><div class="f"><span>Uhrzeit</span><button type="button" class="in-t tpb num" data-act="tpOpen" data-p="${p}" id="${p}TimeB" aria-label="Uhrzeit ändern">${esc(t)}</button><input type="hidden" id="${p}Time" value="${esc(t)}"></div></div><div class="tpw" id="${p}Tp" hidden></div>${typeof plChkHtml==='function'?plChkHtml(d,t,p):''}`;   /* 1.4: eigener Uhrzeit-Wähler (p_drink.js) statt Android-Uhr */
 
@@ -11667,7 +12083,7 @@ function recentBase(x){const a=String(x.amount||'');
   const pm=a.match(/^(\d+(?:[.,]\d+)?) von (\d+(?:[.,]\d+)?)/);if(pm&&parseFloat(pm[1].replace(',','.'))>0)return {base:parseFloat(pm[1].replace(',','.')),unit:'Port.',of:pm[2]};return null;}
 function factorHtml(cur){return `<label class="f"><span>Menge</span></label><div class="facts">${[0.5,1,1.5,2,3].map(f=>`<button class="${f===cur?'on':''}" data-act="factor" data-f="${f}">${f===0.5?'½':f===1.5?'1½':f}×</button>`).join('')}</div>`;}
 function resultsHtml(){
-  const q=S.add.q.trim();
+  const q=String(S.add.q||'').trim();   /* 3.7: „Nochmal“ und KI-Wege legen S.add ohne q an → „Zurück“ stürzte ab */
   const qw=norm(q).split(/[^a-z0-9]+/).filter(w=>w&&!/^(s|m|l|xl)$/.test(w));
   let rec=recentList().filter(x=>{if(!qw.length)return true;const ws=norm((x.recipe||x.name)+' '+x.amount).split(/[^a-z0-9]+/);return qw.every(w=>ws.some(v=>v.startsWith(w)));});
   if(!q&&S.add.mealOnly)rec=recentList().filter(x=>x.meal===S.add.mealOnly).slice(0,S.data.settings.recentN||20);
@@ -12015,7 +12431,7 @@ document.addEventListener('click',ev=>{
   case 'close':closeSheet();break;
   case 'openExport':openExport();break;
   case 'expKind':S.exp.kind=el.dataset.k;S.exp.parts=EXP_KINDS[el.dataset.k].parts.slice();openExport();break;
-  case 'expRange':S.exp.range=el.dataset.r;if(el.dataset.r==='eigen'){S.exp.from=val('expFrom');S.exp.to=val('expTo');}openExport();break;
+  case 'expRange':S.exp.range=el.dataset.r;if(el.dataset.r==='eigen'){S.exp.from=val('expFrom')||S.exp.from;S.exp.to=val('expTo')||S.exp.to;}openExport();break;   /* 3.7: geleertes Datumsfeld → alter Wert (sonst PDF mit NaN-Diagrammen) */
   case 'expPdf':printReport();break;
   case 'expCsv':exportCsv();break;
   case 'wTrendCfg':S.setOpen={wtr:true};openSettings();setTimeout(()=>{const d=document.querySelector('[data-sec=wtr]'),sh=$('#sheet');if(d&&sh)sh.scrollTop=d.offsetTop-70;},80);break;
@@ -12187,7 +12603,7 @@ document.addEventListener('change',ev=>{
   if(t.dataset&&t.dataset.wexp){wCfgSave({exp:t.checked});const sm=document.querySelector('[data-sec=wtr] summary small');if(sm)sm.textContent=wCfg().trends.length+' Trends ausgewählt'+(t.checked?' · erwartete Linie':'');return;}
   if(picIs(t,'phFile')&&t.files){photoPick(t.files[0]);return;}
   if(t.dataset&&t.dataset.rimg!==undefined&&t.files){pickRecipeImage(t.dataset.rimg,t.files[0]);t.value='';return;}
-  if((t.id==='expFrom'||t.id==='expTo')&&S.exp){S.exp.range='eigen';S.exp[t.id==='expFrom'?'from':'to']=t.value;document.querySelectorAll('[data-act=expRange]').forEach(b=>b.classList.toggle('on',b.dataset.r==='eigen'));}
+  if((t.id==='expFrom'||t.id==='expTo')&&S.exp){S.exp.range='eigen';if(t.value)S.exp[t.id==='expFrom'?'from':'to']=t.value;document.querySelectorAll('[data-act=expRange]').forEach(b=>b.classList.toggle('on',b.dataset.r==='eigen'));}
   if(t.dataset&&t.dataset.opt){
     const s=JSON.parse(JSON.stringify(S.data.settings));s[t.dataset.opt]=t.type==='checkbox'?t.checked:Number(t.value);commit('saveSettings',[s]);return;}
   if(t.dataset&&t.dataset.mod){
@@ -12203,7 +12619,7 @@ document.addEventListener('input',ev=>{
     const k=t.dataset.hsl,box=t.closest('.lc-b'),v=[...box.querySelectorAll('input[data-hsl]')].map(i=>+i.value),hex=hsl2hex(v[0],v[1],v[2]);
     setLook(k,hex,false);lookTracks(box,v);const sw=t.closest('.lc').querySelector('.lc-h i');sw.style.background=hex;t.closest('.lc').querySelector('.lc-h span').textContent=hex;return;}
   if(t.dataset&&t.dataset.look==='radius'){setLook('radius',+t.value,false);return;}
-  if(t.id==='q'){S.search=t.value;S.limit=120;clearTimeout(t._h);t._h=setTimeout(()=>{render();const q=$('#q');q.focus();q.setSelectionRange(q.value.length,q.value.length);},250);}
+  if(t.id==='q'){S.search=t.value;S.limit=120;clearTimeout(t._h);t._h=setTimeout(()=>{if(!$('#q'))return;render();const q=$('#q');if(!q)return;q.focus();q.setSelectionRange(q.value.length,q.value.length);},250);}   /* 3.7: Ansicht inzwischen gewechselt → nichts tun */
   if(t.id==='rpq'){S.add.rq=t.value;const b=$('#rplist');if(b){b.innerHTML=recipePickList();loadImages();}return;}
   if((t.id==='fg'||t.id==='rAmt')&&S.add&&(t.id==='fg'?S.add.uf:S.add.ur)){uInput(t);return;}
   if(t.id==='rAmt'&&S.add&&S.add.rbase){const v=parseFloat(t.value.replace(',','.'));const A=S.add;A.factor=v>0?v/A.rbase.base:1;$('#rnut').innerHTML=miniNut(A.recent.kcal,A.recent.p,A.factor);
@@ -12391,6 +12807,9 @@ const Demo=(()=>{
     deleteDevice:id=>{data.training.devices=data.training.devices.filter(x=>x.id!==id);return {devices:data.training.devices};},
     savePlans:pl=>({ok:true}),logTraining:e=>({ok:true}),deleteTraining:q=>({ok:true,n:0}),
     aiBarcode:img=>({ean:'4001234567890'}),
+    /* 3.6: Einkaufsliste mit KI sortieren – in der Demo: Kategorie wie die App, Namen aufgeräumt, Doppeltes über gleiche Wörter */
+    aiShopSort:q=>{const its=q.items||[],cats=q.cats||[],fk=n=>ingWords(n).join('');return {items:its.map((x,i)=>{const c=shopCatAuto(x.name),n=shopNice(x.name),j=its.findIndex((y,k)=>k<i&&fk(y.name)===fk(x.name));
+      return {i,c:cats.indexOf(c)>=0?c:x.cat,n:n!==x.name?n:'',dup:j};})};},
     aiIngredients:q=>({items:(q.items||[]).map(x=>({i:x.i,name:x.name,amount:/\d+\s*(g|ml)\b/.test(x.amount||'')?x.amount:((x.amount||'1 Stück')+' (100 g)'),kcal:120,p:6,c:10,f:5,unsure:!x.cands||!x.cands.length,fromDb:false,per100:{kcal:120,p:6,c:10,f:5}})),steps:q.steps?['Zutaten vorbereiten','Alles in einem Topf anbraten','Mit Flüssigkeit ablöschen und köcheln lassen','Abschmecken und servieren']:[]}),
     imgSearch:q=>{const svg=c=>'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><rect width="300" height="200" fill="'+c+'"/><circle cx="150" cy="100" r="60" fill="#fff8"/></svg>');
       return {q:'demo',list:[['#E9C46A','Curry bowl'],['#F4A261','Lentil soup'],['#8AB17D','Green curry']].map(([c,t],i)=>({url:svg(c),thumb:svg(c),title:t,creator:'Demo '+(i+1),license:'CC BY 2.0',page:''}))};},
@@ -12454,7 +12873,7 @@ function connectScreen(){
     setTimeout(()=>loadFoods().catch(()=>{}),1500);return;}
   (LIVE?getDataOnce():call('getData')).then(d=>{busy(false);S.lastSync=Date.now();apply(d);if(Q.q.length)pump();setTimeout(()=>loadFoods().catch(()=>{}),1200);})
     .catch(e=>{busy(false);if(cached&&cached.d){apply(cached.d,true);updateSyncBadge();if(Q.q.length)pump();toast('Keine Verbindung, zeige gespeicherten Stand.',true);}
-      else $('#view').innerHTML=`<div class="card"><b>Konnte das Tagebuch nicht laden.</b><p class="small muted">${esc(e.message||e)}</p></div>`;});
+      else{S.loadErr=true;$('#view').innerHTML=`<div class="card"><b>Konnte das Tagebuch nicht laden.</b><p class="small muted">${esc(e.message||e)}</p><button class="btn" data-act="loadAgain">Nochmal versuchen</button><button class="btn ghost" style="margin-top:8px" data-act="disconnect">Verbindung neu einrichten</button></div>`;}});   /* 3.7: vorher ohne Ausweg (⚙ stürzte ab) */
 })();
 
 /* Offline-Hilfe registrieren und auf neue Versionen hinweisen */

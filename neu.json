@@ -1,5 +1,31 @@
 [
  {
+  "v": "3.7",
+  "d": "13.12.2026",
+  "t": "Fehlerkorrekturen",
+  "items": [
+   "Bleibt die App über Nacht offen, springt „Heute“ morgens auf den neuen Tag (vorher landeten neue Einträge auf gestern)",
+   "Geplantes, das du schon anders eingetragen hast (Suche, KI), fragt die App nicht mehr nach und zählt es nicht doppelt",
+   "Datum im Datumswähler gelöscht? Dann gilt der zuletzt gewählte Tag (vorher entstand ein Eintrag ohne Datum, den die App nicht zeigte)",
+   "Aufträge an die KI mit „Getränke“ gehen nicht mehr verloren",
+   "Eintrag → „Nochmal“ → „Zurück“ geht wieder zurück zum Eintrag",
+   "Kleinere Fehler behoben (Suche beim Wechseln der Ansicht, ⚙ beim ersten Laden, Werte vom Etikett übernehmen, Bericht mit leerem Datum)"
+  ]
+ },
+ {
+  "v": "3.6",
+  "d": "13.12.2026",
+  "t": "Einkaufsliste – besser sortiert, bearbeiten, KI sortieren",
+  "items": [
+   "Einkaufsliste sortiert deutlich besser: TK-Ware landet unter Tiefkühl (TK Basilikum, Pommes Botato, Erbsen TK), neue Kategorien „Nüsse, Süßes & Snacks“ und „Drogerie & Haushalt“, Brühpulver, Saucen, Essig & Co. stehen richtig",
+   "Stift an jeder Zutat: Name und Menge ändern, in eine andere Kategorie verschieben (auch mitten im Einkauf), „Diesmal nicht kaufen“ oder „Hab ich immer daheim“",
+   "Abhaken: Erledigtes rutscht nach kurzer Zeit nach unten, oben siehst du, wie viel noch fehlt",
+   "Namen auf der Liste ohne Quellen-Hinweise (BLS, fddb, roh …), gleiche Zutaten mit verschiedenen Namen werden zusammengefasst",
+   "✨ Mit KI sortieren (mit Gemini): ordnet alles neu, kürzt Namen und fasst Doppeltes zusammen – mit Rückgängig",
+   "„Reihenfolge im Laden“ direkt aus der Einkaufsliste einstellen"
+  ]
+ },
+ {
   "v": "3.5",
   "d": "12.12.2026",
   "items": [
