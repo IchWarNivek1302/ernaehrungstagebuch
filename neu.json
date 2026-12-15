@@ -1,5 +1,19 @@
 [
  {
+  "v": "4.0",
+  "d": "15.12.2026",
+  "t": "Eure Wünsche: Rezepte abwandeln, Muskeln, kcal beim Training",
+  "items": [
+   "Rezepte abwandeln: Zutaten tauschen (z. B. Rinderhack statt Lammhack, Reis statt Kichererbsen) und dann „Nur diesmal essen“ oder „Als neues Rezept speichern“ – der Name passt sich von selbst an. Beim Eintragen eines Rezepts: „Zutaten diesmal ändern …“",
+   "Zutaten im Rezept geändert? Die KI passt die Anleitung an die neuen Zutaten an (sofort oder beim Speichern)",
+   "Geplantes anpassen: Mengen, Uhrzeit, Tag, Mahlzeit und Name ändern oder einzelne Zutaten herausnehmen",
+   "Kopieren in die Zukunft (z. B. Abendessen von gestern auf heute Mittag) wird jetzt als „📅 Geplant“ angelegt statt gleich eingetragen",
+   "Beschwerden: Die Auswertung zeigt die ganzen Mahlzeiten davor und welche am ehesten passt – auch wenn man etwas zum ersten Mal gegessen hat (fettreich, groß, neu …)",
+   "Training: Muskelgruppen je Plan und Übung, dazu „Muskeln in den letzten 7 Tagen“",
+   "Training: grober kcal-Richtwert beim Plan und am Trainingstag (einmal Alter und Geschlecht eintragen, Gewicht kommt von der Waage); in den Training-Einstellungen abschaltbar"
+  ]
+ },
+ {
   "v": "3.9",
   "d": "13.12.2026",
   "t": "Neue Übungen im Katalog",
