@@ -1,5 +1,15 @@
 [
  {
+  "v": "4.1",
+  "d": "15.12.2026",
+  "t": "Geplantes anpassen – nur diesmal oder dauerhaft",
+  "items": [
+   "Geplantes Rezept antippen → „✎ Anpassen“: Zutaten tauschen oder ändern, dann „📅 Nur für diesen Tag“ (das Rezept bleibt, wie es ist), „Rezept dauerhaft ändern“ oder „Als neues Rezept speichern“. Die Abwandlung landet auch so in Einkaufsliste und Kochmodus.",
+   "Geplante Vorlage antippen → „✎ Anpassen“: Mengen ändern oder Zutaten rausnehmen – nur für diesen Tag oder die Vorlage dauerhaft.",
+   "Abwandlung zurücknehmen: im geplanten Rezept „Wieder das Original“."
+  ]
+ },
+ {
   "v": "4.0",
   "d": "15.12.2026",
   "t": "Eure Wünsche: Rezepte abwandeln, Muskeln, kcal beim Training",
