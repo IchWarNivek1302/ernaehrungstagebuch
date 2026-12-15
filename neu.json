@@ -1,5 +1,15 @@
 [
  {
+  "v": "4.3",
+  "d": "15.12.2026",
+  "t": "Muskeln in 6 Stufen",
+  "items": [
+   "Das Körperbild beim Training zeigt jetzt 6 Stufen: weiß = nicht trainiert, blau = stabilisiert, hellorange = leicht, rot-orange = trainiert, hellrot = stark, dunkelrot = sehr stark.",
+   "Gerechnet wird nach Sätzen: Hauptmuskel zählt jeden Satz voll, mithelfende Muskeln ein Drittel. Cardio: 10 Minuten = 1 Satz.",
+   "Im offenen Plan: „Sätze je Muskel“ zum Aufklappen. Fläche antippen zeigt Muskel und Stufe."
+  ]
+ },
+ {
   "v": "4.2",
   "d": "15.12.2026",
   "t": "Muskeln als Bild",
