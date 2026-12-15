@@ -1,5 +1,14 @@
 [
  {
+  "v": "4.2",
+  "d": "15.12.2026",
+  "t": "Muskeln als Bild",
+  "items": [
+   "Training: Neben jedem Plan ein Körper von vorne und hinten – dunkelrot = viel trainiert, hellrot = leicht, weiß = gar nicht. Zugeklappt als kleines Bild rechts im Plan.",
+   "Jede Übung (offen im Plan und in der Übungs-Info) zeigt, welche Muskeln sie trainiert: dunkelrot = Hauptmuskeln, hellrot = mittrainiert. Antippen zeigt den Namen."
+  ]
+ },
+ {
   "v": "4.1",
   "d": "15.12.2026",
   "t": "Geplantes anpassen – nur diesmal oder dauerhaft",
