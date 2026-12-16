@@ -1,6 +1,7 @@
 # Tabelle im Detail (nur bei Bedarf lesen)
 
 - Tabs: Schnell hinzufügen, Tagesansicht, Wochenansicht, Monatsansicht, Verlauf, Tagebuch, Rezepte, Anleitungen, Lebensmittel, Suche, Beschwerden, Auswertung, Status, Zuletzt, Gewicht, Anweisungen. Versteckte Tabs der App (nur lesen): Wochenplan, Vorlagen, Bilder, Rezeptinfo.
+- **Abwandlungen** (ab App 4.5 / Script 3.0): abgewandelte Rezepte (z. B. „Linsen-Curry mit Kichererbsen“) stehen als ganz normale Rezepte im Tab Rezepte. Im Tab Rezeptinfo steht in Spalte H „Abwandlung von“ der Name des Originals. Sie lassen sich wie jedes Rezept ändern, essen und teilen; das Original bleibt unberührt. Neue Abwandlung anlegen: Rezept-Block wie sonst, dazu in Rezeptinfo eine Zeile mit Name, Datum und in H dem Original.
 - Status!A4:B25 komplett: B5–B7 Ziele (nur hier ändern), B10 heute, B11 kcal gegessen, B12 Eiweiß gegessen, B13 kcal übrig, B14 Eiweiß offen, B15 kcal Woche, B16 Woche übrig, B19 offene Eingangszeilen, B20 letzte Tagebuchzeile, B21 unvollständige Zeilen, B22 Zeilen mit unbekannter Mahlzeit, B23 letzte Rezeptzeile, B24 letzte Lebensmittelzeile, B25 vorläufige Zeilen.
 - Nachtrag für einen anderen Tag: Tagessumme aus Wochenansicht!A8:K14 (aktuelle Woche), sonst nur die Mahlzeitwerte nennen.
 - Änderungen an Menge/Portionen/Rezept-Zutat: ALLE Spalten der betroffenen Zeilen neu rechnen, bei Rezepten auch schon eingetragene Tagebuchzeilen.

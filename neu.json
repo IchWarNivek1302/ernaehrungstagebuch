@@ -1,5 +1,19 @@
 [
  {
+  "v": "4.5",
+  "d": "16.12.2026",
+  "t": "KI im Hintergrund, Schnellschalter, Abwandlungen als Rezepte",
+  "items": [
+   "Eintrag antippen → „✨ Werte von der KI prüfen lassen“: Die KI rechnet nach und korrigiert, falls nötig (mit Rückgängig).",
+   "KI-Prüfungen laufen jetzt im Script weiter – du kannst die App gleich schließen. Kam der Auftrag nicht raus (kein Netz), schickt die App ihn beim nächsten Öffnen.",
+   "Oben zwei kleine Symbole (Gemini/Claude) zum schnellen Umschalten, auch bei offenem Fenster – nur wenn beide KIs eingerichtet sind, abschaltbar unter Einstellungen → KI. Das Zahnrad steckt jetzt im Menü „Mehr“.",
+   "Bereiche lassen sich jetzt auch ins Menü „Mehr“ legen: Unten · Oben · Mehr · Aus.",
+   "„+ → Aus Rezept“ hat jetzt Suche und Filter wie unter Rezepte.",
+   "Abgewandelte Rezepte sind jetzt echte Rezepte (ausgeblendet, Filter „Abwandlungen zeigen“): Claude kann sie ändern, und du kannst sie teilen.",
+   "„✨ Makros genau prüfen“ fragt nicht mehr: Rezept wird gespeichert, die KI prüft im Hintergrund und übernimmt. Änderungen siehst du unter „Bearbeiten“ grün."
+  ]
+ },
+ {
   "v": "4.4",
   "d": "16.12.2026",
   "t": "Barcode: falsche Werte erkennen und korrigieren",
