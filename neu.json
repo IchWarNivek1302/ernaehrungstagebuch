@@ -1,5 +1,15 @@
 [
  {
+  "v": "4.4",
+  "d": "16.12.2026",
+  "t": "Barcode: falsche Werte erkennen und korrigieren",
+  "items": [
+   "Nach dem Scannen prüft die App still, ob die Werte stimmig sind (z. B. „zero“ oder Süßstoff, aber viel Zucker; kcal passen nicht zu Eiweiß, KH und Fett). Nur wenn etwas deutlich nicht passt, kommt ein gelber Hinweis.",
+   "Immer da: „Werte falsch? Korrigieren“. Dann selbst eintragen, 📷 Nährwerte fotografieren oder ✨ KI machen lassen.",
+   "Die KI prüft im Hintergrund – du kannst gleich eintragen. Danach werden das Lebensmittel und deine Einträge davon automatisch korrigiert."
+  ]
+ },
+ {
   "v": "4.3",
   "d": "15.12.2026",
   "t": "Muskeln in 6 Stufen",

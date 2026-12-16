@@ -2480,6 +2480,17 @@ button.more{display:block;width:100%;text-align:center}
 .mfrow{display:flex;justify-content:space-between;gap:8px;padding:2px 4px}
 .mfrow i,.mfex-t i{display:inline-block;width:10px;height:10px;border-radius:2px;border:1px solid #d9cfc6;margin-right:6px;vertical-align:-1px}
 .mfex-t span{font-size:12.5px;color:var(--muted,#777);line-height:1.35}
+/* 4.4: Barcode – Werte prüfen */
+.scq{margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:var(--soft,#f4f1ec);font-size:13.5px;line-height:1.4}
+.scq b{display:block;margin-bottom:2px}
+.scq span{display:block;color:var(--muted,#777)}
+.scq.warn{background:rgba(240,196,80,.16);border:1px solid rgba(220,170,60,.4)}
+.scq.ok{background:rgba(90,170,115,.15)}
+.scqopts{display:grid;gap:6px;margin-top:8px}
+.scqopts .btn{display:block;text-align:left;width:100%;padding:9px 12px;font-size:14px;cursor:pointer;background:var(--card,#fff)}
+.scqopts .btn small{display:block;font-weight:400;font-size:12px;color:var(--muted,#888);margin-top:1px}
+.scqlink{display:block;margin:2px 0 8px;font-size:13px;color:var(--muted,#888)}
+.scqok{margin-top:6px;font-size:13px}
 </style>
 </head>
 <body>
@@ -2507,7 +2518,7 @@ button.more{display:block;width:100%;text-align:center}
 <div class="toast" id="toast"></div>
 
 <script>
-const NEU_LOG=[{"v": "4.3", "d": "15.12.2026", "t": "Muskeln in 6 Stufen", "items": ["Das Körperbild beim Training zeigt jetzt 6 Stufen: weiß = nicht trainiert, blau = stabilisiert, hellorange = leicht, rot-orange = trainiert, hellrot = stark, dunkelrot = sehr stark.", "Gerechnet wird nach Sätzen: Hauptmuskel zählt jeden Satz voll, mithelfende Muskeln ein Drittel. Cardio: 10 Minuten = 1 Satz.", "Im offenen Plan: „Sätze je Muskel“ zum Aufklappen. Fläche antippen zeigt Muskel und Stufe."]}, {"v": "4.2", "d": "15.12.2026", "t": "Muskeln als Bild", "items": ["Training: Neben jedem Plan ein Körper von vorne und hinten – dunkelrot = viel trainiert, hellrot = leicht, weiß = gar nicht. Zugeklappt als kleines Bild rechts im Plan.", "Jede Übung (offen im Plan und in der Übungs-Info) zeigt, welche Muskeln sie trainiert: dunkelrot = Hauptmuskeln, hellrot = mittrainiert. Antippen zeigt den Namen."]}, {"v": "4.1", "d": "15.12.2026", "t": "Geplantes anpassen – nur diesmal oder dauerhaft", "items": ["Geplantes Rezept antippen → „✎ Anpassen“: Zutaten tauschen oder ändern, dann „📅 Nur für diesen Tag“ (das Rezept bleibt, wie es ist), „Rezept dauerhaft ändern“ oder „Als neues Rezept speichern“. Die Abwandlung landet auch so in Einkaufsliste und Kochmodus.", "Geplante Vorlage antippen → „✎ Anpassen“: Mengen ändern oder Zutaten rausnehmen – nur für diesen Tag oder die Vorlage dauerhaft.", "Abwandlung zurücknehmen: im geplanten Rezept „Wieder das Original“."]}, {"v": "4.0", "d": "15.12.2026", "t": "Eure Wünsche: Rezepte abwandeln, Muskeln, kcal beim Training", "items": ["Rezepte abwandeln: Zutaten tauschen (z. B. Rinderhack statt Lammhack, Reis statt Kichererbsen) und dann „Nur diesmal essen“ oder „Als neues Rezept speichern“ – der Name passt sich von selbst an. Beim Eintragen eines Rezepts: „Zutaten diesmal ändern …“", "Zutaten im Rezept geändert? Die KI passt die Anleitung an die neuen Zutaten an (sofort oder beim Speichern)", "Geplantes anpassen: Mengen, Uhrzeit, Tag, Mahlzeit und Name ändern oder einzelne Zutaten herausnehmen", "Kopieren in die Zukunft (z. B. Abendessen von gestern auf heute Mittag) wird jetzt als „📅 Geplant“ angelegt statt gleich eingetragen", "Beschwerden: Die Auswertung zeigt die ganzen Mahlzeiten davor und welche am ehesten passt – auch wenn man etwas zum ersten Mal gegessen hat (fettreich, groß, neu …)", "Training: Muskelgruppen je Plan und Übung, dazu „Muskeln in den letzten 7 Tagen“", "Training: grober kcal-Richtwert beim Plan und am Trainingstag (einmal Alter und Geschlecht eintragen, Gewicht kommt von der Waage); in den Training-Einstellungen abschaltbar"]}, {"v": "3.9", "d": "13.12.2026", "t": "Neue Übungen im Katalog", "items": ["Neu im Übungskatalog: Schrägbank-Shrugs (Kurzhantel) und Scapula-Züge am Latzug, mit Abbildung", "Katalog-Übungen können ein Video haben (▶ Video ansehen); es wird beim Hinzufügen zum Plan gleich mitgenommen – auch beim Hammer-Curl am Seilzug"]}, {"v": "3.8", "d": "13.12.2026", "t": "Training: Verschieben repariert", "items": ["Übungen und Pläne lassen sich am Griff ⋮⋮ wieder verschieben (vorher wurde dabei die letzte Übung des Plans gelöscht)", "Nach dem Verschieben gibt es „Rückgängig“"]}, {"v": "3.7", "d": "13.12.2026", "t": "Fehlerkorrekturen", "items": ["Bleibt die App über Nacht offen, springt „Heute“ morgens auf den neuen Tag (vorher landeten neue Einträge auf gestern)", "Geplantes, das du schon anders eingetragen hast (Suche, KI), fragt die App nicht mehr nach und zählt es nicht doppelt", "Datum im Datumswähler gelöscht? Dann gilt der zuletzt gewählte Tag (vorher entstand ein Eintrag ohne Datum, den die App nicht zeigte)", "Aufträge an die KI mit „Getränke“ gehen nicht mehr verloren", "Eintrag → „Nochmal“ → „Zurück“ geht wieder zurück zum Eintrag", "Kleinere Fehler behoben (Suche beim Wechseln der Ansicht, ⚙ beim ersten Laden, Werte vom Etikett übernehmen, Bericht mit leerem Datum)"]}, {"v": "3.6", "d": "13.12.2026", "t": "Einkaufsliste – besser sortiert, bearbeiten, KI sortieren", "items": ["Einkaufsliste sortiert deutlich besser: TK-Ware landet unter Tiefkühl (TK Basilikum, Pommes Botato, Erbsen TK), neue Kategorien „Nüsse, Süßes & Snacks“ und „Drogerie & Haushalt“, Brühpulver, Saucen, Essig & Co. stehen richtig", "Stift an jeder Zutat: Name und Menge ändern, in eine andere Kategorie verschieben (auch mitten im Einkauf), „Diesmal nicht kaufen“ oder „Hab ich immer daheim“", "Abhaken: Erledigtes rutscht nach kurzer Zeit nach unten, oben siehst du, wie viel noch fehlt", "Namen auf der Liste ohne Quellen-Hinweise (BLS, fddb, roh …), gleiche Zutaten mit verschiedenen Namen werden zusammengefasst", "✨ Mit KI sortieren (mit Gemini): ordnet alles neu, kürzt Namen und fasst Doppeltes zusammen – mit Rückgängig", "„Reihenfolge im Laden“ direkt aus der Einkaufsliste einstellen"]}, {"v": "3.5", "d": "12.12.2026", "items": ["Einkaufsliste: Bei Angaben wie „1 Packung (250 g)“ stehen jetzt die Gramm auf der Liste statt „1 Stück“ (auch bei Becher, Portion, EL, „2 große (300 g)“ …). Stück, Dosen und Bund bleiben wie bisher"]}, {"v": "3.4", "d": "12.12.2026", "items": ["Bilder im Planer und in den Listen sind sofort wieder da. Die App holt jedes Bild einzeln, sobald es gebraucht wird, und merkt sich dafür eine kleine Vorschau. Das große Bild kommt nur in der Rezeptansicht", "Einkaufsliste über mehrere Wochen: oben 1, 2 oder 3 Wochen wählen oder einen eigenen Zeitraum von–bis. Die Mengen werden zusammengerechnet", "„Nicht gefunden“ → Nachtragen: Du kannst jetzt auch in den Lebensmitteln suchen. Treffer antippen, die Werte werden auf deine Menge umgerechnet und eingetragen", "Jahr auch im Reiter „Verlauf“ bei Tagen, die älter als 12 Monate sind, und beim Gewicht unter „Aktuell“"]}, {"v": "3.3", "d": "12.12.2026", "items": ["Geplant, aber nicht eingetragen? Statt es am nächsten Tag still einzutragen, fragt die App jetzt oben auf „Heute“: „Gestern geplant – gegessen?“ ✓ Ja trägt es dort ein, wo es geplant war, ✗ Nein lässt es weg. Abschalten unter Einstellungen → Heute → „Nach Geplantem fragen“", "Gewicht: Liegt eine Wiegung mehr als 12 Monate zurück, steht in der Kurve, beim Antippen und in der Liste das Jahr dabei (z. B. 12.12.25)", "Löschen: War die Liste nicht mehr aktuell (rote Meldung „Das Tagebuch hat sich geändert“), lädt die App jetzt selbst neu, sucht denselben Eintrag und löscht ihn dann"]}, {"v": "3.2", "d": "12.12.2026", "t": "Performance Update – App schneller machen", "items": ["Die App lädt deutlich schneller. Das Script öffnet nicht mehr bei jedem Laden alle Tabellen, liest Rezept-Bilder nur noch einmal und hält Kochbuch, Rückmeldungen und geteilte Rezepte bis zu 6 Stunden bereit (dafür das neue Script 2.5 einspielen)", "Schnell-Check: Kommst du in die App zurück, fragt sie erst, ob sich seit dem letzten Laden überhaupt etwas geändert hat. Wenn nicht, ist sie in etwa einer Sekunde fertig. Der Aktualisieren-Knopf lädt weiter immer alles frisch", "Nach dem Eintragen lädt die App erst neu, wenn ein paar Sekunden Ruhe ist, statt nach jeder einzelnen Änderung. Das spart Akku und Wartezeit", "Wer die App länger nicht geöffnet hat, sieht sofort den letzten Stand mit dem Hinweis „Stand vom …“ statt einer leeren Seite", "Training wird erst geladen, wenn du es öffnest (oder den Monat ansiehst), und dann 2 Stunden gemerkt", "Lebensmittel-Liste und Rezept-Bilder liegen jetzt im großen Speicher des Geräts. Der Fehler „startet leer“ kann so nicht wiederkommen", "Formel-Reparatur in den Ansichten und „Claude verbunden?“ laufen jetzt jede Nacht um 2 Uhr statt beim Laden", "Behoben: Einkaufsliste, Rezept-Text und Verbindungslink ließen sich seit 3.0 nicht mehr kopieren", "Aufgeräumt: Scherz-Funktion und alter, ungenutzter Code entfernt, App-Symbole kleiner (Updates laden schneller)"]}];
+const NEU_LOG=[{"v": "4.4", "d": "16.12.2026", "t": "Barcode: falsche Werte erkennen und korrigieren", "items": ["Nach dem Scannen prüft die App still, ob die Werte stimmig sind (z. B. „zero“ oder Süßstoff, aber viel Zucker; kcal passen nicht zu Eiweiß, KH und Fett). Nur wenn etwas deutlich nicht passt, kommt ein gelber Hinweis.", "Immer da: „Werte falsch? Korrigieren“. Dann selbst eintragen, 📷 Nährwerte fotografieren oder ✨ KI machen lassen.", "Die KI prüft im Hintergrund – du kannst gleich eintragen. Danach werden das Lebensmittel und deine Einträge davon automatisch korrigiert."]}, {"v": "4.3", "d": "15.12.2026", "t": "Muskeln in 6 Stufen", "items": ["Das Körperbild beim Training zeigt jetzt 6 Stufen: weiß = nicht trainiert, blau = stabilisiert, hellorange = leicht, rot-orange = trainiert, hellrot = stark, dunkelrot = sehr stark.", "Gerechnet wird nach Sätzen: Hauptmuskel zählt jeden Satz voll, mithelfende Muskeln ein Drittel. Cardio: 10 Minuten = 1 Satz.", "Im offenen Plan: „Sätze je Muskel“ zum Aufklappen. Fläche antippen zeigt Muskel und Stufe."]}, {"v": "4.2", "d": "15.12.2026", "t": "Muskeln als Bild", "items": ["Training: Neben jedem Plan ein Körper von vorne und hinten – dunkelrot = viel trainiert, hellrot = leicht, weiß = gar nicht. Zugeklappt als kleines Bild rechts im Plan.", "Jede Übung (offen im Plan und in der Übungs-Info) zeigt, welche Muskeln sie trainiert: dunkelrot = Hauptmuskeln, hellrot = mittrainiert. Antippen zeigt den Namen."]}, {"v": "4.1", "d": "15.12.2026", "t": "Geplantes anpassen – nur diesmal oder dauerhaft", "items": ["Geplantes Rezept antippen → „✎ Anpassen“: Zutaten tauschen oder ändern, dann „📅 Nur für diesen Tag“ (das Rezept bleibt, wie es ist), „Rezept dauerhaft ändern“ oder „Als neues Rezept speichern“. Die Abwandlung landet auch so in Einkaufsliste und Kochmodus.", "Geplante Vorlage antippen → „✎ Anpassen“: Mengen ändern oder Zutaten rausnehmen – nur für diesen Tag oder die Vorlage dauerhaft.", "Abwandlung zurücknehmen: im geplanten Rezept „Wieder das Original“."]}, {"v": "4.0", "d": "15.12.2026", "t": "Eure Wünsche: Rezepte abwandeln, Muskeln, kcal beim Training", "items": ["Rezepte abwandeln: Zutaten tauschen (z. B. Rinderhack statt Lammhack, Reis statt Kichererbsen) und dann „Nur diesmal essen“ oder „Als neues Rezept speichern“ – der Name passt sich von selbst an. Beim Eintragen eines Rezepts: „Zutaten diesmal ändern …“", "Zutaten im Rezept geändert? Die KI passt die Anleitung an die neuen Zutaten an (sofort oder beim Speichern)", "Geplantes anpassen: Mengen, Uhrzeit, Tag, Mahlzeit und Name ändern oder einzelne Zutaten herausnehmen", "Kopieren in die Zukunft (z. B. Abendessen von gestern auf heute Mittag) wird jetzt als „📅 Geplant“ angelegt statt gleich eingetragen", "Beschwerden: Die Auswertung zeigt die ganzen Mahlzeiten davor und welche am ehesten passt – auch wenn man etwas zum ersten Mal gegessen hat (fettreich, groß, neu …)", "Training: Muskelgruppen je Plan und Übung, dazu „Muskeln in den letzten 7 Tagen“", "Training: grober kcal-Richtwert beim Plan und am Trainingstag (einmal Alter und Geschlecht eintragen, Gewicht kommt von der Waage); in den Training-Einstellungen abschaltbar"]}, {"v": "3.9", "d": "13.12.2026", "t": "Neue Übungen im Katalog", "items": ["Neu im Übungskatalog: Schrägbank-Shrugs (Kurzhantel) und Scapula-Züge am Latzug, mit Abbildung", "Katalog-Übungen können ein Video haben (▶ Video ansehen); es wird beim Hinzufügen zum Plan gleich mitgenommen – auch beim Hammer-Curl am Seilzug"]}, {"v": "3.8", "d": "13.12.2026", "t": "Training: Verschieben repariert", "items": ["Übungen und Pläne lassen sich am Griff ⋮⋮ wieder verschieben (vorher wurde dabei die letzte Übung des Plans gelöscht)", "Nach dem Verschieben gibt es „Rückgängig“"]}, {"v": "3.7", "d": "13.12.2026", "t": "Fehlerkorrekturen", "items": ["Bleibt die App über Nacht offen, springt „Heute“ morgens auf den neuen Tag (vorher landeten neue Einträge auf gestern)", "Geplantes, das du schon anders eingetragen hast (Suche, KI), fragt die App nicht mehr nach und zählt es nicht doppelt", "Datum im Datumswähler gelöscht? Dann gilt der zuletzt gewählte Tag (vorher entstand ein Eintrag ohne Datum, den die App nicht zeigte)", "Aufträge an die KI mit „Getränke“ gehen nicht mehr verloren", "Eintrag → „Nochmal“ → „Zurück“ geht wieder zurück zum Eintrag", "Kleinere Fehler behoben (Suche beim Wechseln der Ansicht, ⚙ beim ersten Laden, Werte vom Etikett übernehmen, Bericht mit leerem Datum)"]}, {"v": "3.6", "d": "13.12.2026", "t": "Einkaufsliste – besser sortiert, bearbeiten, KI sortieren", "items": ["Einkaufsliste sortiert deutlich besser: TK-Ware landet unter Tiefkühl (TK Basilikum, Pommes Botato, Erbsen TK), neue Kategorien „Nüsse, Süßes & Snacks“ und „Drogerie & Haushalt“, Brühpulver, Saucen, Essig & Co. stehen richtig", "Stift an jeder Zutat: Name und Menge ändern, in eine andere Kategorie verschieben (auch mitten im Einkauf), „Diesmal nicht kaufen“ oder „Hab ich immer daheim“", "Abhaken: Erledigtes rutscht nach kurzer Zeit nach unten, oben siehst du, wie viel noch fehlt", "Namen auf der Liste ohne Quellen-Hinweise (BLS, fddb, roh …), gleiche Zutaten mit verschiedenen Namen werden zusammengefasst", "✨ Mit KI sortieren (mit Gemini): ordnet alles neu, kürzt Namen und fasst Doppeltes zusammen – mit Rückgängig", "„Reihenfolge im Laden“ direkt aus der Einkaufsliste einstellen"]}, {"v": "3.5", "d": "12.12.2026", "items": ["Einkaufsliste: Bei Angaben wie „1 Packung (250 g)“ stehen jetzt die Gramm auf der Liste statt „1 Stück“ (auch bei Becher, Portion, EL, „2 große (300 g)“ …). Stück, Dosen und Bund bleiben wie bisher"]}, {"v": "3.4", "d": "12.12.2026", "items": ["Bilder im Planer und in den Listen sind sofort wieder da. Die App holt jedes Bild einzeln, sobald es gebraucht wird, und merkt sich dafür eine kleine Vorschau. Das große Bild kommt nur in der Rezeptansicht", "Einkaufsliste über mehrere Wochen: oben 1, 2 oder 3 Wochen wählen oder einen eigenen Zeitraum von–bis. Die Mengen werden zusammengerechnet", "„Nicht gefunden“ → Nachtragen: Du kannst jetzt auch in den Lebensmitteln suchen. Treffer antippen, die Werte werden auf deine Menge umgerechnet und eingetragen", "Jahr auch im Reiter „Verlauf“ bei Tagen, die älter als 12 Monate sind, und beim Gewicht unter „Aktuell“"]}, {"v": "3.3", "d": "12.12.2026", "items": ["Geplant, aber nicht eingetragen? Statt es am nächsten Tag still einzutragen, fragt die App jetzt oben auf „Heute“: „Gestern geplant – gegessen?“ ✓ Ja trägt es dort ein, wo es geplant war, ✗ Nein lässt es weg. Abschalten unter Einstellungen → Heute → „Nach Geplantem fragen“", "Gewicht: Liegt eine Wiegung mehr als 12 Monate zurück, steht in der Kurve, beim Antippen und in der Liste das Jahr dabei (z. B. 12.12.25)", "Löschen: War die Liste nicht mehr aktuell (rote Meldung „Das Tagebuch hat sich geändert“), lädt die App jetzt selbst neu, sucht denselben Eintrag und löscht ihn dann"]}];
 /* ================= Grundlagen ================= */
 const MEALS=['Frühstück','Mittagessen','Abendessen','Snacks / Sonstiges','Getränke'];
 const DRINK_MEAL='Getränke',PLAN_MEALS=MEALS.slice(0,4);   /* 1.4: Getränke = über den Tag getrunken; Wochenplan bleibt bei 4 Mahlzeiten */
@@ -2573,7 +2584,7 @@ function navTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{}
 function topTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{},top=navTopOf(s);return tabOrder(s).filter(key=>tabOn(key,s)&&top.includes(key)).map(key=>ALL_TABS.find(t=>t[0]===key));}
 
 var DEMO_IMG={};
-const APP_VERSION='4.3';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
+const APP_VERSION='4.4';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
 const MIN_SCRIPT=54;   /* so neu muss Code.gs mindestens sein */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3695,7 +3706,7 @@ function lookupEan(code){
   if(local){pickScanned(local.f,code,true);return;}
   const A=S.add;A.step='scanwait';
   openSheet(`<button class="back" data-act="addback">${ICON.back}Zurück</button><h2>Suche Produkt …</h2><p class="sub">Barcode ${esc(code)}</p><div class="loading" style="height:120px"><div class="sp"></div></div>`);
-  const f='product_name,product_name_de,generic_name_de,brands,nutriments,serving_quantity,serving_size,ingredients_text_de,ingredients_text';
+  const f='product_name,product_name_de,generic_name_de,brands,nutriments,serving_quantity,serving_size,ingredients_text_de,ingredients_text,data_quality_errors_tags';
   fetch('https://world.openfoodfacts.org/api/v2/product/'+code+'.json?fields='+f).then(r=>r.json()).then(j=>{
     const p=j&&j.status===1&&j.product,n=p&&p.nutriments;
     if(!p||!n||n['energy-kcal_100g']===undefined){notFound(code);return;}
@@ -3707,7 +3718,7 @@ function lookupEan(code){
     const name=(p.product_name_de||p.product_name||p.generic_name_de||'Produkt').trim(),brand=String(p.brands||'').split(',')[0].trim();
     const rec=[name,brand,Math.round(Number(n['energy-kcal_100g'])||0),o(n.proteins_100g)||0,o(n.carbohydrates_100g)||0,o(n.sugars_100g),o(n.fat_100g)||0,o(n.fiber_100g),
       sq?'Portion':'',sq,'Open Food Facts (EAN '+code+')',salt,sweetFrom(ingr),o(n.lactose_100g),caff];
-    pickScanned(rec,code,false);
+    pickScanned(rec,code,false,p.data_quality_errors_tags||[]);
   }).catch(()=>{toast('Produktdatenbank gerade nicht erreichbar.',true);notFound(code);});
 }
 function notFound(code){
@@ -12771,6 +12782,158 @@ const catFacts420=catFacts;
 catFacts=function(c){const x=musExHtml(c,0),h=catFacts420.apply(this,arguments);return x?x+h.replace(/<b>Muskeln:<\/b>[\s\S]*?<\/span>\s*· |<b>Muskeln:<\/b>[^<]*· /,'<b>Ausrüstung:</b> '):h;};   /* Muskeln stehen schon am Bild */
 document.addEventListener('click',ev=>{const el=ev.target.closest&&ev.target.closest('[data-act="musTap"]');if(!el)return;
   ev.stopPropagation();const m=el.dataset.m,f=el.closest('.musfig'),lvl=f?MF_COL.indexOf(el.getAttribute('fill')):-1;toast((MUS[m]||'')+(lvl>=0?' – '+MF_NAME[lvl]:''));},true);
+/* ================= 4.4: Barcode – Werte prüfen und korrigieren =================
+   Open Food Facts wird von Freiwilligen gepflegt, manche Einträge sind falsch (z. B. Capri-Sun Electrolytes:
+   59 kcal und 14 g Zucker statt fast nichts). Nach jedem Scan:
+   – stille Prüfung mit Toleranz (scqCheck); nur bei deutlichem Widerspruch ein gelber Hinweis
+   – immer ein kleiner Knopf „Werte falsch? Korrigieren“
+   – drei Wege: selbst eintragen · 📷 Nährwerte fotografieren · ✨ KI machen lassen (läuft im Hintergrund)
+   Korrigiert wird das Lebensmittel und alle geladenen Tagebuch-Einträge davon. */
+
+/* Prüfen: Gründe, warum die Werte nicht stimmen können (leer = passt). Bewusst tolerant. */
+function scqCheck(fd,qtags){
+  const why=[],n=x=>x===null||x===undefined||x===''?null:+x;
+  const kcal=n(fd[2])||0,p=n(fd[3])||0,c=n(fd[4])||0,sug=n(fd[5]),f=n(fd[6])||0,fib=n(fd[7])||0;
+  const nm=String(fd[0]||'')+' '+String(fd[1]||''),sweet=/^ja/i.test(String(fd[12]||''));
+  const alk=/\b(bier|wein|sekt|likör|likoer|schnaps|vodka|wodka|rum|gin|whisky|radler|aperol|prosecco)\b/i.test(nm);
+  const drink=/(drink|getränk|saft|schorle|limo|cola|electrolyt|elektrolyt|eistee|ice tea|\btee\b|wasser|smoothie|nektar|energy|capri|sirup|shake)/i.test(nm);
+  const light=/(zero|light|\bdiet\b|ohne zucker|zuckerfrei|sugar ?free|no sugar|0 ?% zucker)/i.test(nm);
+  if(light&&sug!==null&&sug>3)why.push('„'+(nm.match(/zero|light|diet|ohne zucker|zuckerfrei|sugar ?free|no sugar|0 ?% zucker/i)||[''])[0]+'“ im Namen, aber '+g1(sug)+' g Zucker');
+  else if(sweet&&sug!==null&&sug>8)why.push('mit Süßstoff, aber '+g1(sug)+' g Zucker');
+  const calc=4*p+4*c+9*f+2*fib;
+  if(!alk&&(kcal>0||calc>0)&&Math.abs(kcal-calc)>Math.max(30,calc*.25,kcal*.25))why.push(k(kcal)+' kcal passen nicht zu Eiweiß, KH und Fett (ergibt ca. '+k(calc)+')');
+  if(p+c+f+fib>105)why.push('mehr als 100 g Nährstoffe pro 100 g');
+  if(sug!==null&&sug>c+1)why.push('mehr Zucker als Kohlenhydrate');
+  if(drink&&!alk&&kcal>100)why.push(k(kcal)+' kcal pro 100 ml sind für ein Getränk sehr viel');
+  if(!kcal&&!p&&!c&&!f)why.push('keine Nährwerte');
+  if(why.length===0&&(qtags||[]).length)why.push('die Produktdatenbank meldet selbst einen Fehler im Eintrag');
+  return why;
+}
+/* Gilt die Prüfung für dieses Lebensmittel? Nur Produktdatenbank, nicht schon von Hand/Foto korrigiert */
+const scqFromOff=fd=>/Open Food Facts/i.test(String(fd[10]||''))&&!/von Hand|Foto|KI geprüft/i.test(String(fd[10]||''));
+
+const scqPick0=pickScanned;
+pickScanned=function(rec,code,known,qtags){
+  S.add.scq={fd:rec,code:String(code||''),known:!!known,why:scqFromOff(rec)?scqCheck(rec,qtags):[],open:false,done:false};
+  scqPick0(rec,code,known);
+  if(S.add.scq.why.length)toast('Gefunden – aber die Werte wirken nicht stimmig. Bitte kurz ansehen.');
+};
+
+/* Anzeige im Lebensmittel-Schritt */
+function scqHtml(){
+  const Q=S.add.scq;if(!Q)return '';
+  const gem=typeof geminiPrimary==='function'&&geminiPrimary()&&typeof canAI32==='function'&&canAI32();
+  const ki=gem||(typeof kiOn==='function'&&kiOn());
+  const foto=typeof canAI32==='function'&&canAI32();
+  if(Q.done)return Q.done===1?'':`<div class="scq ok">${esc(Q.done)}</div>`;
+  const opts=`<div class="scqopts">
+      <button class="btn ghost" data-act="scqHand">✏️ Selbst eintragen<small>von der Packung abtippen</small></button>
+      ${foto?`<label class="btn ghost scqfoto">📷 Nährwerte fotografieren<small>KI liest die Tabelle ab</small><input type="file" accept="image/*" capture="environment" id="scqFile" hidden></label>`:''}
+      ${ki?`<button class="btn ghost" data-act="scqKi">✨ KI machen lassen<small>läuft im Hintergrund, du kannst gleich eintragen</small></button>`:''}
+    </div>`;
+  if(Q.why.length)return `<div class="scq warn"><b>⚠ Die Werte wirken nicht stimmig</b><span>${Q.why.map(esc).join(' · ')}. Die Produktdatenbank wird von Freiwilligen gepflegt und hat manchmal Fehler.</span>${opts}
+    <button class="linkbtn scqok" data-act="scqOk">Passt so</button></div>`;
+  if(!Q.open)return `<button class="linkbtn scqlink" data-act="scqOpen">Werte falsch? Korrigieren ›</button>`;
+  return `<div class="scq"><b>Was stimmt nicht?</b><span>Wähle, wie die richtigen Werte reinkommen.</span>${opts}</div>`;
+}
+const scqDraw0=drawAdd;
+drawAdd=function(){
+  scqDraw0.apply(this,arguments);
+  const A=S.add;if(A.step!=='food'||!A.scq||A.scq.fd!==A.food)return;
+  const sub=document.querySelector('#sheet .fhead + .sub');if(!sub)return;
+  const old=document.getElementById('scqBox');if(old)old.remove();
+  const d=document.createElement('div');d.id='scqBox';d.innerHTML=scqHtml();sub.after(d);
+};
+
+/* Vorher/Nachher-Werte pro 100 */
+const scqVals=fd=>({kcal:+fd[2]||0,p:+fd[3]||0,c:+fd[4]||0,f:+fd[6]||0,sugar:fd[5]===null||fd[5]===undefined?'':+fd[5],fiber:fd[7]===null||fd[7]===undefined?'':+fd[7]});
+const scqEntryName=fd=>fd[0]+(fd[1]?' ('+fd[1]+')':'');
+const scqInFoods=fd=>(S.foods||[]).some(x=>x.f[0]===fd[0]&&(x.f[1]||'')===(fd[1]||''));
+
+/* Tagebuch-Einträge dieses Lebensmittels auf die neuen Werte bringen (nur geladene Einträge) */
+function scqFixDiary(fd,old,v){
+  const nm=scqEntryName(fd);let n=0;
+  ((S.data&&S.data.diary)||[]).forEach(r=>{
+    if(r[4]!==nm)return;
+    let g=typeof eatenGrams==='function'?eatenGrams(r[5]):null;
+    if(!(g>0)&&old.kcal>0&&+r[6]>0)g=+r[6]/old.kcal*100;
+    if(!(g>0))return;
+    const x=a=>a===''||a===null||a===undefined?'':r1(a*g/100);
+    commit('setRowValues',[[{row:r[0],date:r[1],name:r[4]}],{kcal:Math.round(v.kcal*g/100),p:x(v.p),c:x(v.c),f:x(v.f),sugar:x(v.sugar),fiber:x(v.fiber)}]);n++;
+  });
+  return n;
+}
+/* Neue Werte für das Lebensmittel übernehmen: noch nicht gespeichert → nur lokal (kommt mit addFood), sonst updateFood + Tagebuch */
+function scqApply(fd,v,src){
+  const old=scqVals(fd),A=S.add;
+  const setFd=()=>{fd[2]=Math.round(v.kcal);fd[3]=v.p;fd[4]=v.c;fd[5]=v.sugar===''?null:v.sugar;fd[6]=v.f;fd[7]=v.fiber===''?null:v.fiber;
+    if(src&&!/von Hand|Foto|KI geprüft/.test(fd[10]||''))fd[10]=(fd[10]?fd[10]+' · ':'')+src;};
+  if(A.scanNew&&A.food===fd&&!scqInFoods(fd)){setFd();return 0;}
+  if(!canNutEdit()){setFd();return 0;}
+  commit('updateFood',[{name:fd[0],brand:fd[1]||'',v}],true);setFd();
+  return scqFixDiary(fd,old,v);
+}
+const scqDiff=(a,b)=>Math.abs(a.kcal-b.kcal)>Math.max(8,b.kcal*.12)||['p','c','f'].some(x=>Math.abs((+a[x]||0)-(+b[x]||0))>Math.max(1.5,(+b[x]||0)*.15));
+
+/* ✨ KI im Hintergrund */
+function scqKi(){
+  const A=S.add,Q=A.scq,fd=A.food;if(!Q||!fd)return;
+  const gem=typeof geminiPrimary==='function'&&geminiPrimary()&&typeof canAI32==='function'&&canAI32();
+  const nm=scqEntryName(fd),old=scqVals(fd);
+  Q.done='✨ Die KI prüft „'+fd[0]+'“ im Hintergrund. Du kannst normal eintragen – die Werte werden danach automatisch korrigiert.';drawAdd();
+  if(!gem){
+    commit('addInbox',[{what:'Auftrag: Nährwerte prüfen für „'+nm+'“'+(Q.code?' (Barcode '+Q.code+')':'')+'. Bisher pro 100 g/ml: '+k(old.kcal)+' kcal, '+g1(old.p)+' g Eiweiß, '+g1(old.c)+' g KH'+(old.sugar!==''?' (Zucker '+g1(old.sugar)+' g)':'')+', '+g1(old.f)+' g Fett.'+(Q.why.length?' Verdacht: '+Q.why.join('; ')+'.':'')+' Bitte die echten Packungswerte suchen, das Lebensmittel korrigieren und die Tagebuch-Einträge davon anpassen.',amount:'',meal:'',date:today(),time:nowHM()}]);
+    toast('Wird im Hintergrund geprüft, kann ein paar Minuten dauern.');return;
+  }
+  toast('Wird im Hintergrund geprüft, kann ein paar Minuten dauern.');
+  const q=nm+(Q.code?', Barcode '+Q.code:'')+' – echte Packungswerte';
+  callT(120000,'aiIngredients',{name:'Nährwerte prüfen',portions:1,all:[q+' 100 g'],items:[{i:0,name:q,amount:'100 g',cands:[]}],steps:false}).then(r=>{
+    if(r&&r.limit){aiLimitMsg();return;}
+    const P=((r&&r.items)||[])[0]&&r.items[0].per100;
+    if(!P||!(+P.kcal>=0)){toast('✨ Die KI hat für „'+fd[0]+'“ keine Werte gefunden. Bitte die Nährwerte fotografieren.',true);return;}
+    const nv={kcal:+P.kcal||0,p:+P.p||0,c:+P.c||0,f:+P.f||0,
+      sugar:P.sugar!==undefined&&P.sugar!==null&&P.sugar!==''?+P.sugar:(old.sugar===''?'':Math.min(old.sugar,+P.c||0)),
+      fiber:P.fiber!==undefined&&P.fiber!==null&&P.fiber!==''?+P.fiber:old.fiber};
+    if(!scqDiff(nv,scqVals(fd))){Q.done='✓ ✨ Geprüft: Die Werte passen.';if(S.add&&S.add.scq===Q&&S.sheetOpen)drawAdd();toast('✨ Geprüft: Die Werte von „'+fd[0]+'“ passen.');return;}
+    const n=scqApply(fd,nv,'KI geprüft');
+    Q.done='✓ ✨ Korrigiert: '+k(old.kcal)+' → '+k(nv.kcal)+' kcal pro 100'+(n?', '+n+(n===1?' früherer Eintrag':' frühere Einträge')+' angepasst':'')+'.';
+    if(S.add&&S.add.step==='food'&&S.add.food===fd&&S.sheetOpen){S.add.uf=null;drawAdd();}else if(typeof render==='function')render();
+    toast('✨ „'+fd[0]+'“ korrigiert: '+k(old.kcal)+' → '+k(nv.kcal)+' kcal pro 100'+(n?', '+n+(n===1?' Eintrag':' Einträge')+' angepasst':'')+'.');
+  }).catch(e=>{toast('✨ KI-Prüfung ging nicht: '+(e.message||String(e)),true);});
+}
+
+/* ✏️ selbst: vorhandenes Werte-Fenster; nach dem Speichern Tagebuch nachziehen */
+const scqEditSave0=foodEditSave;
+foodEditSave=function(){
+  const A=S.add,Q=A.scq,fd=A.food,on=Q&&Q.fd===fd;
+  const old=on?scqVals(fd):null,was=on&&!A.scanNew&&scqInFoods(fd);
+  scqEditSave0.apply(this,arguments);
+  if(!on||A.fedit)return;
+  const nv=scqVals(fd);if(!scqDiff(nv,old)&&nv.sugar===old.sugar)return;
+  const n=was?scqFixDiary(fd,old,nv):0;
+  Q.done=n?'✓ Werte gespeichert, '+n+(n===1?' früherer Eintrag':' frühere Einträge')+' angepasst.':1;drawAdd();
+};
+
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,Q=S.add&&S.add.scq;
+  if(!/^scq/.test(a)||!Q)return;
+  if(a==='scqOpen'){Q.open=true;drawAdd();}
+  else if(a==='scqOk'){Q.why=[];Q.done=1;drawAdd();}
+  else if(a==='scqHand'){S.add.fedit=true;drawAdd();setTimeout(()=>{const i=$('#fe_kcal');if(i){i.scrollIntoView({block:'center'});i.focus();}},60);}
+  else if(a==='scqKi')scqKi();
+});
+document.addEventListener('change',async ev=>{
+  const t=ev.target;if(t.id!=='scqFile'||!t.files||!t.files[0])return;
+  const f=t.files[0];t.value='';const A=S.add,Q=A.scq,fd=A.food;if(!Q||!fd)return;
+  try{
+    const food=await aiLabelRead(f,scqEntryName(fd));if(!food)return;
+    const old=scqVals(fd),nv=scqVals(food);
+    if(food[11]!==null&&food[11]!==undefined)fd[11]=food[11];
+    const n=scqApply(fd,nv,'Werte vom Foto');
+    Q.done='✓ Vom Foto übernommen: '+k(old.kcal)+' → '+k(nv.kcal)+' kcal pro 100'+(n?', '+n+(n===1?' früherer Eintrag':' frühere Einträge')+' angepasst':'')+'.';
+    A.uf=null;drawAdd();
+  }catch(e){toast(e.message||String(e),true);}
+});
 /* ================= Sheets (Overlays) ================= */
 function openSheet(html,o){
   if(typeof stopScan==='function')stopScan();
