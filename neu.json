@@ -1,5 +1,19 @@
 [
  {
+  "v": "4.6",
+  "d": "20.12.2026",
+  "t": "Eure Rückmeldungen: Abwandeln, Vorlagen, Beschwerden",
+  "items": [
+   "„📅 Nur für diesen Tag“ (und „Nur diesmal essen“) klappt jetzt beim ersten Tipp: Wer eine Zutat geändert und gleich den Knopf getippt hat, musste bisher zweimal tippen.",
+   "Neben der Uhrzeit ein Knopf „Jetzt“ (nur am heutigen Tag).",
+   "Beschwerden: Zu jeder Beschwerde die Mahlzeit direkt davor und bei jedem Teil, wann du es zuletzt gegessen hast und ob danach auch Beschwerden kamen. Beschwerde antippen zeigt alles, nach dem Speichern auch über „Ansehen“.",
+   "Getränke-Karte: Koffein zählt nur noch aus Getränken und echten Koffeinquellen (ab 20 mg, z. B. Kaffee beim Frühstück) – nicht mehr Spuren aus Schokolade und Co.",
+   "Plus-Fenster: Vorlagen haben oben einen eigenen Reiter. Welche Reiter oben stehen (Rezept, Vorlagen, Gewicht, Beschwerde), stellst du unter Einstellungen → Leisten & Bereiche → Plus-Fenster ein.",
+   "„Zuletzt gegessen“ sortiert richtig: Uhrzeiten wie 8:05 landeten hinter 18:00, bei gleicher Uhrzeit steht jetzt das zuletzt Eingetragene oben.",
+   "Pfefferminztee gilt bei Beschwerden nicht mehr als „scharf“."
+  ]
+ },
+ {
   "v": "4.5",
   "d": "16.12.2026",
   "t": "KI im Hintergrund, Schnellschalter, Abwandlungen als Rezepte",

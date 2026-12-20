@@ -2500,6 +2500,17 @@ button.more{display:block;width:100%;text-align:center}
 #btnMore svg{width:17px;height:17px}
 .aicbtn{display:block;margin:12px auto 0;font-size:14px}
 .rvof{display:block;font-size:12px;color:var(--muted,#888);margin:2px 0 4px}
+/* 4.6 */
+.tpline{display:flex;gap:6px;align-items:stretch}.tpline .tpb{flex:1;min-width:0}
+.tpnow{flex:none;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--brand);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.tpnow[hidden]{display:none}
+.addseg.many button{font-size:13px;padding-left:2px;padding-right:2px}
+.cwl-m{margin:6px 0 10px}.cwl-h{font-size:13px;color:var(--muted);margin-bottom:4px}
+.cwl-r{display:flex;flex-wrap:wrap;gap:2px 8px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.cwl-r b{flex:1 1 100%;font-weight:600}.cwl-r span{font-size:13px;color:var(--muted)}.cwl-r small{flex:1 1 100%;font-size:12px;color:var(--faint)}
+.cwl-bad{color:var(--bad)!important;font-weight:600}.cwl-ok{color:var(--ok)!important}
+.cwl-s{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.35}
+button.cwl-row{display:flex;width:100%;text-align:left;background:none;border:0;font:inherit;color:var(--ink);cursor:pointer;padding-left:0;padding-right:0}
 </style>
 </head>
 <body>
@@ -2527,7 +2538,7 @@ button.more{display:block;width:100%;text-align:center}
 <div class="toast" id="toast"></div>
 
 <script>
-const NEU_LOG=[{"v": "4.5", "d": "16.12.2026", "t": "KI im Hintergrund, Schnellschalter, Abwandlungen als Rezepte", "items": ["Eintrag antippen → „✨ Werte von der KI prüfen lassen“: Die KI rechnet nach und korrigiert, falls nötig (mit Rückgängig).", "KI-Prüfungen laufen jetzt im Script weiter – du kannst die App gleich schließen. Kam der Auftrag nicht raus (kein Netz), schickt die App ihn beim nächsten Öffnen.", "Oben zwei kleine Symbole (Gemini/Claude) zum schnellen Umschalten, auch bei offenem Fenster – nur wenn beide KIs eingerichtet sind, abschaltbar unter Einstellungen → KI. Das Zahnrad steckt jetzt im Menü „Mehr“.", "Bereiche lassen sich jetzt auch ins Menü „Mehr“ legen: Unten · Oben · Mehr · Aus.", "„+ → Aus Rezept“ hat jetzt Suche und Filter wie unter Rezepte.", "Abgewandelte Rezepte sind jetzt echte Rezepte (ausgeblendet, Filter „Abwandlungen zeigen“): Claude kann sie ändern, und du kannst sie teilen.", "„✨ Makros genau prüfen“ fragt nicht mehr: Rezept wird gespeichert, die KI prüft im Hintergrund und übernimmt. Änderungen siehst du unter „Bearbeiten“ grün."]}, {"v": "4.4", "d": "16.12.2026", "t": "Barcode: falsche Werte erkennen und korrigieren", "items": ["Nach dem Scannen prüft die App still, ob die Werte stimmig sind (z. B. „zero“ oder Süßstoff, aber viel Zucker; kcal passen nicht zu Eiweiß, KH und Fett). Nur wenn etwas deutlich nicht passt, kommt ein gelber Hinweis.", "Immer da: „Werte falsch? Korrigieren“. Dann selbst eintragen, 📷 Nährwerte fotografieren oder ✨ KI machen lassen.", "Die KI prüft im Hintergrund – du kannst gleich eintragen. Danach werden das Lebensmittel und deine Einträge davon automatisch korrigiert."]}, {"v": "4.3", "d": "15.12.2026", "t": "Muskeln in 6 Stufen", "items": ["Das Körperbild beim Training zeigt jetzt 6 Stufen: weiß = nicht trainiert, blau = stabilisiert, hellorange = leicht, rot-orange = trainiert, hellrot = stark, dunkelrot = sehr stark.", "Gerechnet wird nach Sätzen: Hauptmuskel zählt jeden Satz voll, mithelfende Muskeln ein Drittel. Cardio: 10 Minuten = 1 Satz.", "Im offenen Plan: „Sätze je Muskel“ zum Aufklappen. Fläche antippen zeigt Muskel und Stufe."]}, {"v": "4.2", "d": "15.12.2026", "t": "Muskeln als Bild", "items": ["Training: Neben jedem Plan ein Körper von vorne und hinten – dunkelrot = viel trainiert, hellrot = leicht, weiß = gar nicht. Zugeklappt als kleines Bild rechts im Plan.", "Jede Übung (offen im Plan und in der Übungs-Info) zeigt, welche Muskeln sie trainiert: dunkelrot = Hauptmuskeln, hellrot = mittrainiert. Antippen zeigt den Namen."]}, {"v": "4.1", "d": "15.12.2026", "t": "Geplantes anpassen – nur diesmal oder dauerhaft", "items": ["Geplantes Rezept antippen → „✎ Anpassen“: Zutaten tauschen oder ändern, dann „📅 Nur für diesen Tag“ (das Rezept bleibt, wie es ist), „Rezept dauerhaft ändern“ oder „Als neues Rezept speichern“. Die Abwandlung landet auch so in Einkaufsliste und Kochmodus.", "Geplante Vorlage antippen → „✎ Anpassen“: Mengen ändern oder Zutaten rausnehmen – nur für diesen Tag oder die Vorlage dauerhaft.", "Abwandlung zurücknehmen: im geplanten Rezept „Wieder das Original“."]}, {"v": "4.0", "d": "15.12.2026", "t": "Eure Wünsche: Rezepte abwandeln, Muskeln, kcal beim Training", "items": ["Rezepte abwandeln: Zutaten tauschen (z. B. Rinderhack statt Lammhack, Reis statt Kichererbsen) und dann „Nur diesmal essen“ oder „Als neues Rezept speichern“ – der Name passt sich von selbst an. Beim Eintragen eines Rezepts: „Zutaten diesmal ändern …“", "Zutaten im Rezept geändert? Die KI passt die Anleitung an die neuen Zutaten an (sofort oder beim Speichern)", "Geplantes anpassen: Mengen, Uhrzeit, Tag, Mahlzeit und Name ändern oder einzelne Zutaten herausnehmen", "Kopieren in die Zukunft (z. B. Abendessen von gestern auf heute Mittag) wird jetzt als „📅 Geplant“ angelegt statt gleich eingetragen", "Beschwerden: Die Auswertung zeigt die ganzen Mahlzeiten davor und welche am ehesten passt – auch wenn man etwas zum ersten Mal gegessen hat (fettreich, groß, neu …)", "Training: Muskelgruppen je Plan und Übung, dazu „Muskeln in den letzten 7 Tagen“", "Training: grober kcal-Richtwert beim Plan und am Trainingstag (einmal Alter und Geschlecht eintragen, Gewicht kommt von der Waage); in den Training-Einstellungen abschaltbar"]}, {"v": "3.9", "d": "13.12.2026", "t": "Neue Übungen im Katalog", "items": ["Neu im Übungskatalog: Schrägbank-Shrugs (Kurzhantel) und Scapula-Züge am Latzug, mit Abbildung", "Katalog-Übungen können ein Video haben (▶ Video ansehen); es wird beim Hinzufügen zum Plan gleich mitgenommen – auch beim Hammer-Curl am Seilzug"]}, {"v": "3.8", "d": "13.12.2026", "t": "Training: Verschieben repariert", "items": ["Übungen und Pläne lassen sich am Griff ⋮⋮ wieder verschieben (vorher wurde dabei die letzte Übung des Plans gelöscht)", "Nach dem Verschieben gibt es „Rückgängig“"]}, {"v": "3.7", "d": "13.12.2026", "t": "Fehlerkorrekturen", "items": ["Bleibt die App über Nacht offen, springt „Heute“ morgens auf den neuen Tag (vorher landeten neue Einträge auf gestern)", "Geplantes, das du schon anders eingetragen hast (Suche, KI), fragt die App nicht mehr nach und zählt es nicht doppelt", "Datum im Datumswähler gelöscht? Dann gilt der zuletzt gewählte Tag (vorher entstand ein Eintrag ohne Datum, den die App nicht zeigte)", "Aufträge an die KI mit „Getränke“ gehen nicht mehr verloren", "Eintrag → „Nochmal“ → „Zurück“ geht wieder zurück zum Eintrag", "Kleinere Fehler behoben (Suche beim Wechseln der Ansicht, ⚙ beim ersten Laden, Werte vom Etikett übernehmen, Bericht mit leerem Datum)"]}, {"v": "3.6", "d": "13.12.2026", "t": "Einkaufsliste – besser sortiert, bearbeiten, KI sortieren", "items": ["Einkaufsliste sortiert deutlich besser: TK-Ware landet unter Tiefkühl (TK Basilikum, Pommes Botato, Erbsen TK), neue Kategorien „Nüsse, Süßes & Snacks“ und „Drogerie & Haushalt“, Brühpulver, Saucen, Essig & Co. stehen richtig", "Stift an jeder Zutat: Name und Menge ändern, in eine andere Kategorie verschieben (auch mitten im Einkauf), „Diesmal nicht kaufen“ oder „Hab ich immer daheim“", "Abhaken: Erledigtes rutscht nach kurzer Zeit nach unten, oben siehst du, wie viel noch fehlt", "Namen auf der Liste ohne Quellen-Hinweise (BLS, fddb, roh …), gleiche Zutaten mit verschiedenen Namen werden zusammengefasst", "✨ Mit KI sortieren (mit Gemini): ordnet alles neu, kürzt Namen und fasst Doppeltes zusammen – mit Rückgängig", "„Reihenfolge im Laden“ direkt aus der Einkaufsliste einstellen"]}, {"v": "3.5", "d": "12.12.2026", "items": ["Einkaufsliste: Bei Angaben wie „1 Packung (250 g)“ stehen jetzt die Gramm auf der Liste statt „1 Stück“ (auch bei Becher, Portion, EL, „2 große (300 g)“ …). Stück, Dosen und Bund bleiben wie bisher"]}, {"v": "3.4", "d": "12.12.2026", "items": ["Bilder im Planer und in den Listen sind sofort wieder da. Die App holt jedes Bild einzeln, sobald es gebraucht wird, und merkt sich dafür eine kleine Vorschau. Das große Bild kommt nur in der Rezeptansicht", "Einkaufsliste über mehrere Wochen: oben 1, 2 oder 3 Wochen wählen oder einen eigenen Zeitraum von–bis. Die Mengen werden zusammengerechnet", "„Nicht gefunden“ → Nachtragen: Du kannst jetzt auch in den Lebensmitteln suchen. Treffer antippen, die Werte werden auf deine Menge umgerechnet und eingetragen", "Jahr auch im Reiter „Verlauf“ bei Tagen, die älter als 12 Monate sind, und beim Gewicht unter „Aktuell“"]}];
+const NEU_LOG=[{"v": "4.6", "d": "20.12.2026", "t": "Eure Rückmeldungen: Abwandeln, Vorlagen, Beschwerden", "items": ["„📅 Nur für diesen Tag“ (und „Nur diesmal essen“) klappt jetzt beim ersten Tipp: Wer eine Zutat geändert und gleich den Knopf getippt hat, musste bisher zweimal tippen.", "Neben der Uhrzeit ein Knopf „Jetzt“ (nur am heutigen Tag).", "Beschwerden: Zu jeder Beschwerde die Mahlzeit direkt davor und bei jedem Teil, wann du es zuletzt gegessen hast und ob danach auch Beschwerden kamen. Beschwerde antippen zeigt alles, nach dem Speichern auch über „Ansehen“.", "Getränke-Karte: Koffein zählt nur noch aus Getränken und echten Koffeinquellen (ab 20 mg, z. B. Kaffee beim Frühstück) – nicht mehr Spuren aus Schokolade und Co.", "Plus-Fenster: Vorlagen haben oben einen eigenen Reiter. Welche Reiter oben stehen (Rezept, Vorlagen, Gewicht, Beschwerde), stellst du unter Einstellungen → Leisten & Bereiche → Plus-Fenster ein.", "„Zuletzt gegessen“ sortiert richtig: Uhrzeiten wie 8:05 landeten hinter 18:00, bei gleicher Uhrzeit steht jetzt das zuletzt Eingetragene oben.", "Pfefferminztee gilt bei Beschwerden nicht mehr als „scharf“."]}, {"v": "4.5", "d": "16.12.2026", "t": "KI im Hintergrund, Schnellschalter, Abwandlungen als Rezepte", "items": ["Eintrag antippen → „✨ Werte von der KI prüfen lassen“: Die KI rechnet nach und korrigiert, falls nötig (mit Rückgängig).", "KI-Prüfungen laufen jetzt im Script weiter – du kannst die App gleich schließen. Kam der Auftrag nicht raus (kein Netz), schickt die App ihn beim nächsten Öffnen.", "Oben zwei kleine Symbole (Gemini/Claude) zum schnellen Umschalten, auch bei offenem Fenster – nur wenn beide KIs eingerichtet sind, abschaltbar unter Einstellungen → KI. Das Zahnrad steckt jetzt im Menü „Mehr“.", "Bereiche lassen sich jetzt auch ins Menü „Mehr“ legen: Unten · Oben · Mehr · Aus.", "„+ → Aus Rezept“ hat jetzt Suche und Filter wie unter Rezepte.", "Abgewandelte Rezepte sind jetzt echte Rezepte (ausgeblendet, Filter „Abwandlungen zeigen“): Claude kann sie ändern, und du kannst sie teilen.", "„✨ Makros genau prüfen“ fragt nicht mehr: Rezept wird gespeichert, die KI prüft im Hintergrund und übernimmt. Änderungen siehst du unter „Bearbeiten“ grün."]}, {"v": "4.4", "d": "16.12.2026", "t": "Barcode: falsche Werte erkennen und korrigieren", "items": ["Nach dem Scannen prüft die App still, ob die Werte stimmig sind (z. B. „zero“ oder Süßstoff, aber viel Zucker; kcal passen nicht zu Eiweiß, KH und Fett). Nur wenn etwas deutlich nicht passt, kommt ein gelber Hinweis.", "Immer da: „Werte falsch? Korrigieren“. Dann selbst eintragen, 📷 Nährwerte fotografieren oder ✨ KI machen lassen.", "Die KI prüft im Hintergrund – du kannst gleich eintragen. Danach werden das Lebensmittel und deine Einträge davon automatisch korrigiert."]}, {"v": "4.3", "d": "15.12.2026", "t": "Muskeln in 6 Stufen", "items": ["Das Körperbild beim Training zeigt jetzt 6 Stufen: weiß = nicht trainiert, blau = stabilisiert, hellorange = leicht, rot-orange = trainiert, hellrot = stark, dunkelrot = sehr stark.", "Gerechnet wird nach Sätzen: Hauptmuskel zählt jeden Satz voll, mithelfende Muskeln ein Drittel. Cardio: 10 Minuten = 1 Satz.", "Im offenen Plan: „Sätze je Muskel“ zum Aufklappen. Fläche antippen zeigt Muskel und Stufe."]}, {"v": "4.2", "d": "15.12.2026", "t": "Muskeln als Bild", "items": ["Training: Neben jedem Plan ein Körper von vorne und hinten – dunkelrot = viel trainiert, hellrot = leicht, weiß = gar nicht. Zugeklappt als kleines Bild rechts im Plan.", "Jede Übung (offen im Plan und in der Übungs-Info) zeigt, welche Muskeln sie trainiert: dunkelrot = Hauptmuskeln, hellrot = mittrainiert. Antippen zeigt den Namen."]}, {"v": "4.1", "d": "15.12.2026", "t": "Geplantes anpassen – nur diesmal oder dauerhaft", "items": ["Geplantes Rezept antippen → „✎ Anpassen“: Zutaten tauschen oder ändern, dann „📅 Nur für diesen Tag“ (das Rezept bleibt, wie es ist), „Rezept dauerhaft ändern“ oder „Als neues Rezept speichern“. Die Abwandlung landet auch so in Einkaufsliste und Kochmodus.", "Geplante Vorlage antippen → „✎ Anpassen“: Mengen ändern oder Zutaten rausnehmen – nur für diesen Tag oder die Vorlage dauerhaft.", "Abwandlung zurücknehmen: im geplanten Rezept „Wieder das Original“."]}, {"v": "4.0", "d": "15.12.2026", "t": "Eure Wünsche: Rezepte abwandeln, Muskeln, kcal beim Training", "items": ["Rezepte abwandeln: Zutaten tauschen (z. B. Rinderhack statt Lammhack, Reis statt Kichererbsen) und dann „Nur diesmal essen“ oder „Als neues Rezept speichern“ – der Name passt sich von selbst an. Beim Eintragen eines Rezepts: „Zutaten diesmal ändern …“", "Zutaten im Rezept geändert? Die KI passt die Anleitung an die neuen Zutaten an (sofort oder beim Speichern)", "Geplantes anpassen: Mengen, Uhrzeit, Tag, Mahlzeit und Name ändern oder einzelne Zutaten herausnehmen", "Kopieren in die Zukunft (z. B. Abendessen von gestern auf heute Mittag) wird jetzt als „📅 Geplant“ angelegt statt gleich eingetragen", "Beschwerden: Die Auswertung zeigt die ganzen Mahlzeiten davor und welche am ehesten passt – auch wenn man etwas zum ersten Mal gegessen hat (fettreich, groß, neu …)", "Training: Muskelgruppen je Plan und Übung, dazu „Muskeln in den letzten 7 Tagen“", "Training: grober kcal-Richtwert beim Plan und am Trainingstag (einmal Alter und Geschlecht eintragen, Gewicht kommt von der Waage); in den Training-Einstellungen abschaltbar"]}, {"v": "3.9", "d": "13.12.2026", "t": "Neue Übungen im Katalog", "items": ["Neu im Übungskatalog: Schrägbank-Shrugs (Kurzhantel) und Scapula-Züge am Latzug, mit Abbildung", "Katalog-Übungen können ein Video haben (▶ Video ansehen); es wird beim Hinzufügen zum Plan gleich mitgenommen – auch beim Hammer-Curl am Seilzug"]}, {"v": "3.8", "d": "13.12.2026", "t": "Training: Verschieben repariert", "items": ["Übungen und Pläne lassen sich am Griff ⋮⋮ wieder verschieben (vorher wurde dabei die letzte Übung des Plans gelöscht)", "Nach dem Verschieben gibt es „Rückgängig“"]}, {"v": "3.7", "d": "13.12.2026", "t": "Fehlerkorrekturen", "items": ["Bleibt die App über Nacht offen, springt „Heute“ morgens auf den neuen Tag (vorher landeten neue Einträge auf gestern)", "Geplantes, das du schon anders eingetragen hast (Suche, KI), fragt die App nicht mehr nach und zählt es nicht doppelt", "Datum im Datumswähler gelöscht? Dann gilt der zuletzt gewählte Tag (vorher entstand ein Eintrag ohne Datum, den die App nicht zeigte)", "Aufträge an die KI mit „Getränke“ gehen nicht mehr verloren", "Eintrag → „Nochmal“ → „Zurück“ geht wieder zurück zum Eintrag", "Kleinere Fehler behoben (Suche beim Wechseln der Ansicht, ⚙ beim ersten Laden, Werte vom Etikett übernehmen, Bericht mit leerem Datum)"]}, {"v": "3.6", "d": "13.12.2026", "t": "Einkaufsliste – besser sortiert, bearbeiten, KI sortieren", "items": ["Einkaufsliste sortiert deutlich besser: TK-Ware landet unter Tiefkühl (TK Basilikum, Pommes Botato, Erbsen TK), neue Kategorien „Nüsse, Süßes & Snacks“ und „Drogerie & Haushalt“, Brühpulver, Saucen, Essig & Co. stehen richtig", "Stift an jeder Zutat: Name und Menge ändern, in eine andere Kategorie verschieben (auch mitten im Einkauf), „Diesmal nicht kaufen“ oder „Hab ich immer daheim“", "Abhaken: Erledigtes rutscht nach kurzer Zeit nach unten, oben siehst du, wie viel noch fehlt", "Namen auf der Liste ohne Quellen-Hinweise (BLS, fddb, roh …), gleiche Zutaten mit verschiedenen Namen werden zusammengefasst", "✨ Mit KI sortieren (mit Gemini): ordnet alles neu, kürzt Namen und fasst Doppeltes zusammen – mit Rückgängig", "„Reihenfolge im Laden“ direkt aus der Einkaufsliste einstellen"]}, {"v": "3.5", "d": "12.12.2026", "items": ["Einkaufsliste: Bei Angaben wie „1 Packung (250 g)“ stehen jetzt die Gramm auf der Liste statt „1 Stück“ (auch bei Becher, Portion, EL, „2 große (300 g)“ …). Stück, Dosen und Bund bleiben wie bisher"]}, {"v": "3.4", "d": "12.12.2026", "items": ["Bilder im Planer und in den Listen sind sofort wieder da. Die App holt jedes Bild einzeln, sobald es gebraucht wird, und merkt sich dafür eine kleine Vorschau. Das große Bild kommt nur in der Rezeptansicht", "Einkaufsliste über mehrere Wochen: oben 1, 2 oder 3 Wochen wählen oder einen eigenen Zeitraum von–bis. Die Mengen werden zusammengerechnet", "„Nicht gefunden“ → Nachtragen: Du kannst jetzt auch in den Lebensmitteln suchen. Treffer antippen, die Werte werden auf deine Menge umgerechnet und eingetragen", "Jahr auch im Reiter „Verlauf“ bei Tagen, die älter als 12 Monate sind, und beim Gewicht unter „Aktuell“"]}];
 /* ================= Grundlagen ================= */
 const MEALS=['Frühstück','Mittagessen','Abendessen','Snacks / Sonstiges','Getränke'];
 const DRINK_MEAL='Getränke',PLAN_MEALS=MEALS.slice(0,4);   /* 1.4: Getränke = über den Tag getrunken; Wochenplan bleibt bei 4 Mahlzeiten */
@@ -2593,7 +2604,7 @@ function navTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{}
 function topTabs(){const s=(typeof S!=='undefined'&&S.data&&S.data.settings)||{},top=navTopOf(s);return tabOrder(s).filter(key=>tabOn(key,s)&&top.includes(key)).map(key=>ALL_TABS.find(t=>t[0]===key));}
 
 var DEMO_IMG={};
-const APP_VERSION='4.5';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
+const APP_VERSION='4.6';   /* angezeigte Version, ab 28.11.2026 ab 1.0 gezählt (vorher 44) */
 const MIN_SCRIPT=54;   /* so neu muss Code.gs mindestens sein */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2707,6 +2718,7 @@ const toEntry=r=>({row:r[0],date:r[1],time:r[2],meal:MEALS.includes(r[3])?r[3]:M
 function index(){
   const by={},fut={},t=today();   /* 1.19: Einträge in der Zukunft (vorab eingetragen) zählen erst ab ihrem Tag */
   for(const r of S.data.diary){
+    if(typeof r[2]==='string'&&/^\d:\d\d/.test(r[2]))r[2]='0'+r[2];   /* 4.6: „8:05“ sortierte hinter „18:00“ (Zuletzt gegessen, Tagesansicht) */
     const e=toEntry(r);if(!e.date)continue;
     const B=e.date>t?fut:by,d=B[e.date]||(B[e.date]={kcal:0,p:0,c:0,f:0,n:0,meals:{}});
     d.kcal+=e.kcal;d.p+=e.p;d.c+=e.c;d.f+=e.f;d.n++;
@@ -2735,6 +2747,9 @@ function groupItems(items){
 }
 
 /* Bereits Gegessenes: je Produkt bzw. Rezept der letzte Eintrag, mit Häufigkeit */
+/* 4.6 (Kevin: Sortierung stimmte nicht): Uhrzeit immer HH:MM vergleichen, bei gleicher Zeit die später eingetragene Zeile zuerst */
+const recT=t=>{const m=/^(\d{1,2}):(\d{2})/.exec(String(t||''));return m?(m[1].length<2?'0':'')+m[1]+':'+m[2]:String(t||'');};
+const recSeq=id=>{const n=+id;return isFinite(n)?n:1e12;};   /* noch nicht gespeicherte Zeilen (temporäre ID) = neuestes */
 function recentList(){
   if(S.recentCache)return S.recentCache;
   const rows=S.data.diary,groups=new Map();
@@ -2748,12 +2763,12 @@ function recentList(){
   for(const grp of groups.values()){
     const r=grp[0],id=r[10]?'R|'+r[10]:'S|'+r[4]+'|'+r[5];
     const cur=items.get(id)||{count:0,recent:0};
-    const v={recipe:r[10]||'',name:r[4],amount:r[10]?(r[5]||'').split('(')[0].trim():r[5],rows:grp.map(x=>x[0]),kcal:grp.reduce((a,x)=>a+x[6],0),p:grp.reduce((a,x)=>a+x[7],0),last:r[1],time:r[2],meal:r[3]};
-    const isNewer=!cur.last||(r[1]+r[2])>=(cur.last+cur.time);
+    const v={recipe:r[10]||'',name:r[4],amount:r[10]?(r[5]||'').split('(')[0].trim():r[5],rows:grp.map(x=>x[0]),kcal:grp.reduce((a,x)=>a+x[6],0),p:grp.reduce((a,x)=>a+x[7],0),last:r[1],time:recT(r[2]),meal:r[3],seq:Math.max(...grp.map(x=>recSeq(x[0])))};
+    const isNewer=!cur.last||(r[1]+v.time)>(cur.last+cur.time)||((r[1]+v.time)===(cur.last+cur.time)&&v.seq>=cur.seq);
     const n=Object.assign({},isNewer?v:cur,{count:cur.count+1,recent:cur.recent+(r[1]>=from?1:0)});
     items.set(id,n);
   }
-  S.recentCache=[...items.values()].sort((a,b)=>(b.last+b.time).localeCompare(a.last+a.time));
+  S.recentCache=[...items.values()].sort((a,b)=>(b.last+b.time).localeCompare(a.last+a.time)||b.seq-a.seq);   /* 4.6: gleiche Uhrzeit → zuletzt eingetragen zuerst */
   return S.recentCache;
 }
 function frequent(){
@@ -7296,9 +7311,10 @@ function drinkRepHtml(e){
   return `<span class="drep">${p.n>1?`<button data-act="drinkRep" data-row="${esc(String(e.row))}" data-d="-1" aria-label="Einmal weniger">−</button>`:''}<button data-act="drinkRep" data-row="${esc(String(e.row))}" data-d="1" aria-label="Nochmal">＋</button></span>`;
 }
 /* Karte „Getränke“ unter Heute */
+const CAF_MIN_FOOD=20;   /* 4.6 (Kevin): ab so viel mg zählt ein Eintrag außerhalb von „Getränke“ mit (z. B. Kaffee beim Frühstück) */
 function drinksCard(d){
   const m=DRINK_MEAL,md=d.meals[m],its=md?md.items:[],w=waterOf(d),other=its.filter(e=>!isWater(e));
-  const caf=MEALS.flatMap(x=>d.meals[x]?d.meals[x].items:[]).reduce((a,e)=>a+(+e.caffeine||0),0);
+  const caf=MEALS.flatMap(x=>d.meals[x]?d.meals[x].items:[]).reduce((a,e)=>a+((e.meal===m||(+e.caffeine||0)>=CAF_MIN_FOOD)?(+e.caffeine||0):0),0);   /* 4.6: Spuren aus dem Essen (Schokolade, Kakao …) zählen hier nicht */
   const kc=other.reduce((a,e)=>a+(+e.kcal||0),0);
   let lid='';if(w.main){lid='i'+(itemSeq++);S.items[lid]={single:w.main,time:w.main.time};}
   let h=`<div class="card meal drinks" data-meal="${m}" style="--mc:${MEAL_COLOR[m]}"><div class="meal-h"><span class="dot"></span><b>${m}</b>
@@ -12119,7 +12135,7 @@ function cwmTags(m){const t=[];
   if(m.kcal>=900)t.push('große Mahlzeit');
   if(m.before===0)t.push('neu / lange nicht gegessen');else if(m.before===1)t.push('selten');
   if(m.sweet)t.push('Süßstoff');if(m.lac>=5)t.push('Laktose');if(m.caf>=80)t.push('Koffein');
-  if(m.names.some(n=>/chili|sriracha|scharf|curry|kimchi|jalape|pfeffer/i.test(n)))t.push('scharf');
+  if(m.names.some(n=>/chili|sriracha|scharf|curry|kimchi|jalape|pfeffer(?!minz)/i.test(n)))t.push('scharf');   /* 4.6: Pfefferminztee ist nicht scharf */
   return t;}
 /* Punkte: zeitliche Nähe × Größe × fettreich × neu/selten × Süßstoff (Hinweis, kein Beweis) */
 function cwmScore(m,g){
@@ -13249,7 +13265,7 @@ function mealPick(sel,list){return `<div class="mealpick">${(list||MEALS.filter(
 function pickedMeal(){const b=$('#sheet .mealpick button.on');return b?b.dataset.meal:MEALS[3];}
 const val=id=>{const el=document.getElementById(id);if(!el)return '';const v=String(el.value==null?'':el.value).trim();return v||(el.type==='date'&&/Date$/.test(id)?(el.dataset.last||el.defaultValue||''):'');};   /* 3.7: geleertes Datum (Android „Löschen“) → letzter Wert statt Eintrag ohne Datum */
 const numv=id=>{const v=val(id).replace(',','.');return v===''?'':Number(v);};
-const whenFields=(d,t,p)=>`<div class="row2"><label class="f"><span>Datum</span><input class="in-t" type="date" id="${p}Date" value="${d}" max="${addDays(today(),FUT_MAX)}"></label><div class="f"><span>Uhrzeit</span><button type="button" class="in-t tpb num" data-act="tpOpen" data-p="${p}" id="${p}TimeB" aria-label="Uhrzeit ändern">${esc(t)}</button><input type="hidden" id="${p}Time" value="${esc(t)}"></div></div><div class="tpw" id="${p}Tp" hidden></div>${typeof plChkHtml==='function'?plChkHtml(d,t,p):''}`;   /* 1.4: eigener Uhrzeit-Wähler (p_drink.js) statt Android-Uhr */
+const whenFields=(d,t,p)=>`<div class="row2"><label class="f"><span>Datum</span><input class="in-t" type="date" id="${p}Date" value="${d}" max="${addDays(today(),FUT_MAX)}"></label><div class="f"><span>Uhrzeit</span><div class="tpline"><button type="button" class="in-t tpb num" data-act="tpOpen" data-p="${p}" id="${p}TimeB" aria-label="Uhrzeit ändern">${esc(t)}</button><button type="button" class="tpnow" data-act="tpSet" data-p="${p}" data-v="now" id="${p}Now" ${d===today()?'':'hidden'} aria-label="Uhrzeit auf jetzt setzen">Jetzt</button></div><input type="hidden" id="${p}Time" value="${esc(t)}"></div></div><div class="tpw" id="${p}Tp" hidden></div>${typeof plChkHtml==='function'?plChkHtml(d,t,p):''}`;   /* 1.4: eigener Uhrzeit-Wähler (p_drink.js) statt Android-Uhr */
 
 /* ---- Eintragen: Suche → Lebensmittel / schon gegessen / selbst / an Claude ---- */
 function openAdd(meal){
@@ -14110,6 +14126,145 @@ const Demo=(()=>{
     deleteRows:items=>{items.forEach(find);const set=new Set(items.map(i=>i.row));data.diary=data.diary.filter(r=>!set.has(r[0]));return out();}
   };
 })();
+
+/* ================= 4.6: Tinas Bug und Kevins Wünsche (20.12.2026) =================
+   A. Tina: „Rezept nur für den einen Tag anpassen funktioniert nicht.“ Zutat geändert und gleich „📅 Nur für diesen Tag“
+      (oder „Nur diesmal essen“, „Speichern“) getippt: Beim Verlassen des Felds baut die App die Zutatenliste neu und blendet
+      „Zutaten geändert“ ein. Die Knöpfe rutschen weg, der Tipp ging ins Leere – erst ein zweiter Tipp ging.
+      Jetzt: Das Feld bleibt beim Antippen eines Knopfs aktiv, die Änderung wird erst beim Klick übernommen, dann läuft der Knopf.
+   B. Kevin: Vorlagen als eigener Reiter oben im Plus-Fenster (Essen · Rezept · Vorlagen · Gewicht · Beschwerde),
+      welche Reiter da stehen, ist einstellbar (Einstellungen → Leisten & Bereiche → Plus-Fenster).
+   C. Kevin: Beschwerden – „kam das beim letzten Mal auch?“: zu jeder Beschwerde die Mahlzeit direkt davor (und die
+      verdächtigste) mit jedem Teil: wann zuletzt gegessen und ob danach (bis 8 Std.) Beschwerden kamen.
+   D. „Jetzt“-Knopf neben der Uhrzeit nur am heutigen Tag (Datum ändern blendet ihn ein/aus).
+   Außerdem direkt im Code: Koffein in der Getränke-Karte (nur Getränke und echte Koffeinquellen), Sortierung „Zuletzt gegessen“. */
+
+/* ---------- A. Knöpfe im Rezept-Editor reagieren beim ersten Tipp ---------- */
+const reTapBtn=t=>{if(!S.redit||!t||!t.closest)return null;const b=t.closest('#sheet .re-acts [data-act], #sheet .shead-a [data-act]');return b&&!b.disabled?b:null;};
+const reTapField=()=>{const a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.closest&&a.closest('#sheet')?a:null;};
+['pointerdown','mousedown'].forEach(tp=>window.addEventListener(tp,ev=>{if(reTapBtn(ev.target)&&reTapField())ev.preventDefault();},true));
+window.addEventListener('click',ev=>{
+  const b=reTapBtn(ev.target),f=b&&reTapField();if(!f)return;
+  const sh=$('#sheet'),y=sh?sh.scrollTop:0;
+  f.blur();   /* löst „change“ jetzt aus: Zutat wird übernommen, bevor der Knopf läuft */
+  try{if(typeof reAdaptRefresh==='function')reAdaptRefresh();}catch(e){}   /* Name der Abwandlung gleich anpassen (sonst erst nach 30 ms) */
+  if(sh)sh.scrollTop=y;
+},true);
+
+/* ---------- B. Plus-Fenster: Reiter oben, einstellbar ---------- */
+const ADD_SEGS=[['essen','Essen','Suchen, Zuletzt, Häufig – immer da'],['rezept','Rezept','Neues Rezept anlegen'],['vorlagen','Vorlagen','Gespeicherte Vorlagen mit einem Tipp eintragen'],['gewicht','Gewicht','Gewicht eintragen'],['beschwerde','Beschwerde','Beschwerde eintragen']];
+const addSegMod={rezept:'rezepte',gewicht:'gewicht',beschwerde:'beschwerden'};
+function addSegOn(k2){
+  if(k2==='essen')return true;
+  if(addSegMod[k2]&&!mods()[addSegMod[k2]])return false;
+  const o=uiPref('addSegs',null);
+  if(o&&o[k2]!==undefined)return !!o[k2];
+  return true;
+}
+const tplOn=()=>addSegOn('vorlagen')&&(S.data.templates||[]).length>0;
+segHtml=function(){
+  const segs=ADD_SEGS.filter(([k2])=>k2==='vorlagen'?tplOn():addSegOn(k2));
+  if(segs.length<2)return '';
+  return `<div class="seg addseg${segs.length>4?' many':''}">${segs.map(([k2,l])=>`<button data-act="seg" data-seg="${k2}" class="${S.add.seg===k2?'on':''}">${l}</button>`).join('')}</div>`;
+};
+/* Vorlagen stehen im eigenen Reiter, nicht mehr in der Essen-Liste */
+const tplChips460=tplChips;
+tplChips=function(q){return tplOn()?'':tplChips460.apply(this,arguments);};
+function tplListHtml(){
+  const ts=(S.data.templates||[]).map((t,i)=>[t,i]);
+  return `<h2>Vorlage eintragen</h2><p class="sub">Antippen, dann Menge, Mahlzeit und Uhrzeit wählen.</p>
+    <div class="res">${ts.map(([t,i])=>{const kc=t.rows.reduce((a,r)=>a+(+r[5]||0),0),pr=t.rows.reduce((a,r)=>a+(+r[6]||0),0);
+      return `<button class="item" data-act="pickTpl" data-i="${i}"><div class="it-main"><div class="it-name">${esc(t.name)}</div><div class="it-sub">${t.rows.length} ${t.rows.length===1?'Eintrag':'Einträge'} · ${esc(t.rows.slice(0,3).map(r=>r[3]).join(', '))}${t.rows.length>3?' …':''}</div></div><div class="it-val"><b class="num">${k(kc)}</b><small class="num">${g1(pr)} g E</small></div></button>`;}).join('')}</div>
+    <p class="hint">Neue Vorlage: unter Heute Einträge lange antippen (auswählen) → „Als Vorlage speichern“.</p>`;
+}
+const drawAdd460=drawAdd;
+drawAdd=function(){
+  const A=S.add;
+  if(A&&A.seg==='vorlagen'&&(A.step==='search'||!A.step)){if(!tplOn()){A.seg='essen';return drawAdd460.apply(this,arguments);}openSheet(segHtml()+tplListHtml());return;}
+  return drawAdd460.apply(this,arguments);
+};
+/* Einstellungen → Leisten & Bereiche: Plus-Fenster */
+function addSegSetHtml(){
+  return `<div class="rfh" style="margin-top:16px">Plus-Fenster: Reiter oben</div><p class="sub" style="margin-top:0">Was oben im Fenster hinter dem + zur Auswahl steht. „Essen“ ist immer da.</p>`+
+    ADD_SEGS.filter(([k2])=>k2!=='essen').map(([k2,l,d])=>{const off=addSegMod[k2]&&!mods()[addSegMod[k2]];
+      return `<div class="sw${off?' off':''}"><div><b>${l}</b><span>${off?'Bereich ist ausgeschaltet':d}</span></div><label class="tg"><input type="checkbox" data-addseg="${k2}" ${addSegOn(k2)?'checked':''} ${off?'disabled':''}><i></i></label></div>`;}).join('');
+}
+const tabsHtml460=tabsHtml;
+tabsHtml=function(){return tabsHtml460.apply(this,arguments)+addSegSetHtml();};
+document.addEventListener('change',ev=>{const t=ev.target;if(!t||!t.dataset||t.dataset.addseg===undefined)return;
+  const o=Object.assign({},uiPref('addSegs',null)||{});o[t.dataset.addseg]=!!t.checked;uiSet('addSegs',o);});
+
+/* ---------- C. Beschwerden: kam das beim letzten Mal auch? ---------- */
+const cwIsWaterOnly=m=>m.meal===DRINK_MEAL&&m.xs.every(x=>isWater(x.e));
+/* Beschwerden nach Mahlzeit m (bis 8 Std.), nur vor „bis“ */
+function cwCompAfter(m,until){
+  return (S.data.complaints||[]).map(c=>({c,t:cwT(c.date,c.time)})).filter(x=>x.t!==null&&x.t>m.t&&x.t-m.t<=CW_MIN&&(until===undefined||x.t<until)).sort((a,b)=>a.t-b.t);
+}
+/* je Teil der Mahlzeit: frühere Male, das letzte Mal, wie oft danach Beschwerden */
+function cwLastOf(m){
+  const all=cwMeals();
+  return m.names.slice(0,6).map(n=>{
+    const key=plKey(n),prev=all.filter(o=>o!==m&&o.t<m.t-CWM_GAP&&o.names.some(x=>plKey(x)===key));
+    const res=prev.map(o=>({o,after:cwCompAfter(o,m.t)}));
+    return {n,prev:res,last:res[res.length-1]||null,hit:res.filter(x=>x.after.length).length};
+  });
+}
+const cwDay=o=>`${DS[wd(o.d)]} ${shortDate(o.d)}`;
+function cwLastLine(x){
+  if(!x.last)return `<div class="cwl-r new"><b>${esc(x.n)}</b><span>zum ersten Mal (soweit eingetragen)</span></div>`;
+  const a=x.last.after,c=a[0];
+  const last=c?`<span class="cwl-bad">⚠ ${esc(c.c.what)} ${cwGap(c.t-x.last.o.t).replace('vor ','')} danach</span>`:'<span class="cwl-ok">✓ keine Beschwerden danach</span>';
+  const more=x.prev.length>1?`<small>${x.hit} von ${x.prev.length} Mal danach Beschwerden</small>`:'';
+  return `<div class="cwl-r ${c?'bad':'ok'}"><b>${esc(x.n)}</b><span>letztes Mal ${cwDay(x.last.o)} · ${last}</span>${more}</div>`;
+}
+/* Block für eine Beschwerde: Mahlzeit direkt davor (+ verdächtigste, wenn anders) */
+function cwLastHtml(c,compact){
+  const t=cwT(c.date,c.time);if(t===null)return '';
+  const bf=cwMealsBefore(t).filter(x=>!cwIsWaterOnly(x.m));if(!bf.length)return '';
+  const near=bf.slice().sort((a,b)=>a.g-b.g)[0],top=bf[0],ms=[near].concat(top.m!==near.m?[top]:[]);
+  return `<div class="cwl${compact?' compact':''}"><h3 style="margin-top:12px">Beim letzten Mal auch?</h3>${ms.map((x,i)=>{const ls=cwLastOf(x.m);
+    return `<div class="cwl-m"><div class="cwl-h">${i===0?'Direkt davor':'Am ehesten'}: <b>${MEAL_SHORT[x.m.meal]||esc(x.m.meal)} ${esc(x.m.time)}</b> · ${cwGap(x.g)}</div>${ls.map(cwLastLine).join('')}</div>`;}).join('')}
+    <div class="small faint">Ob nach dem letzten Mal (bis 8 Std.) eine Beschwerde eingetragen ist. Ein Hinweis, kein Beweis.</div></div>`;
+}
+/* kurz für die Liste: wie viele Teile der Mahlzeit davor hatten beim letzten Mal auch Beschwerden */
+function cwLastShort(c){
+  const t=cwT(c.date,c.time);if(t===null)return '';
+  const bf=cwMealsBefore(t).filter(x=>!cwIsWaterOnly(x.m)).sort((a,b)=>a.g-b.g)[0];if(!bf)return '';
+  const ls=cwLastOf(bf.m),bad=ls.filter(x=>x.last&&x.last.after.length);
+  const txt=bad.length?`<span class="cwl-bad">⚠ letztes Mal auch: ${esc(bad.slice(0,2).map(x=>x.n).join(', '))}${bad.length>2?' …':''}</span>`:ls.some(x=>x.last)?'<span class="cwl-ok">✓ letztes Mal ohne Beschwerden</span>':'<span>zum ersten Mal</span>';
+  return `<div class="cwl-s">Davor: ${MEAL_SHORT[bf.m.meal]||esc(bf.m.meal)} ${esc(bf.m.time)} · ${esc(cwmName(bf.m))} · ${txt}</div>`;
+}
+function openCwLast(i){
+  const c=S.data.complaints[i];if(!c)return;
+  const h=cwLastHtml(c);
+  openSheet(`<h2>${esc(c.what)}</h2><p class="sub">${DAYS[wd(c.date)]}, ${shortDate(c.date)}${c.time?' um '+esc(c.time):''} · Stärke ${g1(c.strength).replace(',0','')}</p>${h||'<div class="empty">Davor (bis 8 Std.) ist nichts eingetragen.</div>'}${typeof cwmHtml==='function'?cwmHtml(cwT(c.date,c.time)):''}`);
+}
+/* Liste unter „Beschwerden“: je Beschwerde eine Zeile „Davor … letztes Mal …“, antippen = Details */
+vBeschwerden=function(){
+  const cs=S.data.complaints.slice().sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+  let h=`<button class="btn" style="margin-bottom:12px" data-act="complaint">Beschwerde eintragen</button>`;
+  if(!cs.length)return h+'<div class="card faint">Noch keine Beschwerden eingetragen.</div>';
+  return h+'<div class="card">'+cs.map((c,j)=>`<button class="toprow cwl-row" data-act="cwLast" data-i="${S.data.complaints.indexOf(c)}"><span class="n"><b>${esc(c.what)}</b><br><span class="small muted">${DS[wd(c.date)]}, ${shortDate(c.date)} · ${esc(c.time)}${c.note?' · '+esc(c.note):''}</span>${j<30?cwLastShort(c):''}</span><b style="color:var(--bad)">${g1(c.strength).replace(',0','')}</b></button>`).join('')+'</div>';
+};
+/* Auswertung: in jeder Beschwerde-Karte */
+const vAusw460=vAuswertung;
+vAuswertung=function(){
+  return vAusw460.apply(this,arguments).replace(/(data-act="cmpEdit" data-i="(\d+)">Ändern<\/button><\/div>\s*<div class="small muted">[^<]*<\/div>)/g,(m0,a,i)=>{const c=S.data.complaints[+i];return a+(c?cwLastHtml(c):'');});
+};
+document.addEventListener('click',ev=>{const el=ev.target.closest&&ev.target.closest('[data-act=cwLast]');if(!el)return;ev.stopPropagation();openCwLast(+el.dataset.i);},true);
+/* Nach dem Speichern einer Beschwerde: gleich nachsehen können */
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest&&ev.target.closest('[data-act=saveComplaint]');if(!el)return;
+  const n0=(S.data.complaints||[]).length;
+  setTimeout(()=>{const cs=S.data.complaints||[];if(cs.length<=n0)return;const i=cs.length-1,c=cs[i];
+    const s=cwLastShort(c);if(!s)return;
+    const bad=/cwl-bad/.test(s);
+    toast(bad?'⚠ Beschwerde gespeichert. Nach etwas davon kamen beim letzten Mal auch Beschwerden.':'Beschwerde gespeichert.',false,{label:'Ansehen',fn:()=>openCwLast(i)});},400);
+},true);   /* Capture: Anzahl vor dem Speichern lesen */
+
+/* ---------- D. „Jetzt“ nur am heutigen Tag ---------- */
+document.addEventListener('change',ev=>{const t=ev.target;if(!t||t.type!=='date'||!/Date$/.test(t.id))return;
+  const b=document.getElementById(t.id.slice(0,-4)+'Now');if(b)b.hidden=t.value!==today();});
 
 /* ================= Start: sofort den letzten Stand zeigen, dann frisch laden ================= */
 function connectScreen(){
