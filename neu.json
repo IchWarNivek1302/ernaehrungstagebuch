@@ -1,5 +1,15 @@
 [
  {
+  "v": "4.7",
+  "d": "24.12.2026",
+  "t": "Gewicht in allen Berichten",
+  "items": [
+   "Bericht und Export: Das Gewicht ist jetzt auch in der Vorlage „Für den Arzt“ dabei, mit Kurve und Liste.",
+   "Die Übersicht zeigt zusätzlich, wie viel sich im Zeitraum verändert hat. Ohne Wiegung im Zeitraum steht dort das letzte Gewicht mit Datum.",
+   "Bei „Alle Einträge je Tag“ steht das Gewicht in der Überschrift des Tages, wenn du dich gewogen hast."
+  ]
+ },
+ {
   "v": "4.6",
   "d": "20.12.2026",
   "t": "Eure Rückmeldungen: Abwandeln, Vorlagen, Beschwerden",
