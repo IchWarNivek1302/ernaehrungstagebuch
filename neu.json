@@ -1,5 +1,15 @@
 [
  {
+  "v": "4.7",
+  "d": "24.12.2026",
+  "t": "Training im Bericht",
+  "items": [
+   "Bericht und Export: Unter „Inhalt“ lässt sich jetzt „Training“ anhaken. Im PDF steht dann je Trainingstag der Plan mit Übungen, Gewichten, Sätzen und Dauer.",
+   "Mit dem Haken bekommt auch die CSV-Tabelle eine Spalte „Training“.",
+   "Gesetzte Haken bleiben jetzt erhalten, wenn du danach den Zeitraum wechselst."
+  ]
+ },
+ {
   "v": "4.6",
   "d": "20.12.2026",
   "t": "Eure Rückmeldungen: Abwandeln, Vorlagen, Beschwerden",
