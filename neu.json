@@ -1,5 +1,18 @@
 [
  {
+  "v": "4.8",
+  "d": "27.12.2026",
+  "t": "Sehen, was die KI noch bearbeitet",
+  "items": [
+   "Trägt die KI etwas ein, steht es sofort in der Mahlzeit, mit „KI rechnet gerade …“ statt Werten. Die Werte erscheinen dort von selbst.",
+   "Auch alles unter „Wartet auf KI“ steht jetzt in seiner Mahlzeit („wartet auf Werte von der KI“). Antippen zum Ändern oder Löschen.",
+   "Bei den Tageswerten steht, wie viele Einträge in der Summe noch fehlen.",
+   "„Mit KI eintragen“ schließt sofort, du musst nicht mehr auf die KI warten – auch bei Fotos.",
+   "App zu oder Netz weg, während die KI rechnet: Die App schaut danach selbst nach, ob es angekommen ist. Wenn nicht, kannst du es mit einem Tipp nochmal versuchen.",
+   "Lässt du die Werte eines Eintrags prüfen, steht dort so lange „✨ KI prüft …“."
+  ]
+ },
+ {
   "v": "4.7",
   "d": "24.12.2026",
   "t": "Training im Bericht",
