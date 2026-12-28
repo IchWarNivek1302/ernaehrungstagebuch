@@ -1,5 +1,16 @@
 [
  {
+  "v": "4.9",
+  "d": "28.12.2026",
+  "t": "Kopieren mit Menge, Rückblick am Montag",
+  "items": [
+   "Mehrere Einträge kopieren: Neu ist „Menge für alle“ (¼, ½, ¾, 1, 1½, 2× oder selbst eintippen, z. B. 0,6). Alle Mengen und Werte werden beim Kopieren umgerechnet.",
+   "Das geht über Auswählen → „Kopieren“ und auch im Plus-Fenster unter „Kopieren von“.",
+   "Wochenrückblick: Das Fenster kommt am Montag jetzt auch, wenn die App seit letzter Woche im Hintergrund offen war. Bisher fragte sie dann nicht mehr.",
+   "Wochen- und Monatsrückblick gelten erst als gesehen, wenn du „Ja“ oder „Nein“ getippt hast. Vorher reichte es, dass das Fenster kurz da war, z. B. direkt vor einem Update."
+  ]
+ },
+ {
   "v": "4.8",
   "d": "27.12.2026",
   "t": "Sehen, was die KI noch bearbeitet",
